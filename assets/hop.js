@@ -65,7 +65,7 @@ if(f){
 
 // Signalement
 var sg=$("sig");
-if(sg){sg.onsubmit=function(e){e.preventDefault();var c=sg.querySelector("input").value.trim(),mo=sg.querySelector("[name=motif]"),msg=$("sig-msg");
+if(sg){var hc=location.hash.replace(/^#/,"");if(/^[a-z0-9-]{3,40}$/.test(hc))sg.querySelector("input").value="hoplien.fr/"+hc;sg.onsubmit=function(e){e.preventDefault();var c=sg.querySelector("input").value.trim(),mo=sg.querySelector("[name=motif]"),msg=$("sig-msg");
   post({action:"signaler",code:c,motif:mo?mo.value:""}).then(function(j){msg.textContent=j.ok?"Merci, le lien sera examiné rapidement.":j.raison==="inconnu"?"Ce lien Hoplien n'existe pas.":j.raison==="code"?"Collez un lien du type hoplien.fr/ab3k9.":j.raison==="limite"?"Trop de signalements depuis votre connexion, réessayez plus tard.":"Le signalement n'a pas marché, réessayez."}).catch(function(){msg.textContent="Pas de connexion, réessayez."})}}
 
 // Compte

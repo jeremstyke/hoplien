@@ -12,17 +12,20 @@ def esc(s): return s.replace("&", "&amp;").replace('"', "&quot;").replace("<", "
 def page(path, title, desc, body, robots="index,follow", schema=None, qr=False, sitemap=True):
     depth = path.strip("/").count("/") + 1 if path.strip("/") else 0
     R = "../" * depth
+    _o = path.strip("/").replace("/", "-")
+    og = f"/assets/og/{_o}.png" if _o and os.path.exists(os.path.join(ROOT, "assets", "og", _o + ".png")) else "/assets/og.png"
     sch = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in (schema or []))
     html = f'''<!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="google-site-verification" content="nbIy-r7whwkumXVwqpboYm7amM0GwXnXpwzXJyjg6N4">
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
 <meta name="robots" content="{robots}">
 <link rel="canonical" href="{BASE}{path}">
-<meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:url" content="{BASE}{path}"><meta property="og:type" content="website"><meta property="og:site_name" content="Hoplien"><meta property="og:locale" content="fr_FR"><meta property="og:image" content="{BASE}/assets/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{BASE}/assets/og.png">
+<meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:url" content="{BASE}{path}"><meta property="og:type" content="website"><meta property="og:site_name" content="Hoplien"><meta property="og:locale" content="fr_FR"><meta property="og:image" content="{BASE}{og}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{BASE}{og}">
 {ICON}
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/icon-32.png"><link rel="apple-touch-icon" href="/assets/icon-180.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#2F4BFF">
 {FONTS}
@@ -74,7 +77,7 @@ OUTIL = '''<form class="outil" id="f" autocomplete="off">
   <ul class="rassure">
     <li>Gratuit et sans inscription</li>
     <li>Chaque lien vérifié contre les arnaques</li>
-    <li>Aucune pub avant la redirection</li>
+    <li>Aperçu de sécurité, sans pub</li>
   </ul>
   <div class="resultat" id="res" aria-live="polite">
     <div>
@@ -99,7 +102,7 @@ FAQ = [
  ("Faut-il créer un compte ?", "Non, pas pour raccourcir un lien. Le compte, gratuit et sans mot de passe, sert à choisir un nom personnalisé (hoplien.fr/soldes-noel), à retrouver tous vos liens et à voir combien de personnes ont cliqué, jour par jour."),
  ("Comment choisir le nom de mon lien ?", "Connectez-vous à votre compte gratuit, puis remplissez la case Nom personnalisé sous le lien à raccourcir. Lettres, chiffres et tirets, de 3 à 40 caractères. Si le nom est déjà pris, essayez une variante."),
  ("Mes liens courts expirent-ils ?", "Non. Un lien créé reste actif, sauf s'il mène vers un site dangereux ou s'il est signalé comme une arnaque."),
- ("Est-ce que vous mettez de la pub avant la redirection ?", "Jamais. Vos visiteurs arrivent directement sur votre page, sans écran d'attente."),
+ ("Que voient les personnes qui cliquent ?", "Une page Hoplien de 5 secondes qui montre le site de destination, pour vérifier qu'il n'y a pas d'arnaque. Aucune pub, et un bouton « Y aller maintenant » pour passer tout de suite."),
  ("Je peux créer un QR code avec mon lien ?", "Oui, en un clic après avoir raccourci votre lien, puis vous le téléchargez en image pour l'imprimer."),
  ("Un problème, une question ?", "Écrivez-nous à contact@hoplien.fr, nous répondons rapidement."),
  ("Que deviennent les données de mes visiteurs ?", "Nous comptons seulement le nombre de clics par jour. Nous n'enregistrons ni l'adresse IP de vos visiteurs ni leur identité."),
@@ -131,14 +134,14 @@ GUIDES = [
 <h2>Ce qui est pareil</h2>
 <p>Un lien court en un clic, un QR code, et le nombre de clics sur chaque lien si vous créez un compte.</p>
 <h2>Ce qui change</h2>
-<ul><li>Pas besoin de compte pour raccourcir un lien.</li><li>Aucune pub ni page d'attente avant la redirection.</li><li>Un site et une aide en français.</li><li>Chaque lien est vérifié pour éviter les arnaques, et tout le monde peut <a href="{R}signaler/">signaler un lien</a>.</li></ul>
+<ul><li>Pas besoin de compte pour raccourcir un lien.</li><li>Aucune pub : juste un aperçu de 5 secondes qui montre où mène le lien, avec un bouton pour y aller tout de suite.</li><li>Un site et une aide en français.</li><li>Chaque lien est vérifié pour éviter les arnaques, et tout le monde peut <a href="{R}signaler/">signaler un lien</a>.</li></ul>
 <h2>Ce que Hoplien ne fait pas encore</h2>
 <p>Les liens personnalisés (hoplien.fr/mon-mot) sont gratuits avec un <a href="{R}compte/">compte</a>. Les noms de domaine à votre marque ne sont pas encore disponibles. Pour la plupart des usages du quotidien, réseaux sociaux, messages, affiches, le lien court classique suffit.</p>
 <p><a class="btn" href="{R}" style="display:inline-block;text-decoration:none">Raccourcir un lien maintenant</a></p>'''),
 ]
 
 # Accueil
-page("/", "Raccourcir un lien gratuitement : Hoplien, raccourcisseur d'URL français", "Raccourcissez un lien en 1 clic, gratuitement et sans inscription. QR code offert, aucune pub avant la redirection, liens vérifiés contre les arnaques.", f'''
+page("/", "Raccourcir un lien gratuitement : Hoplien, raccourcisseur d'URL français", "Raccourcissez un lien en 1 clic, gratuitement et sans inscription. QR code offert, aperçu de sécurité avant chaque redirection, liens vérifiés contre les arnaques.", f'''
 <div class="wrap hero">
   <h1>Un lien trop long ? Hop<span class="slash">/</span> il est court.</h1>
   <p class="chapo">Collez votre lien, il devient court, propre et facile à partager. Gratuit, sans compte, fait en France.</p>
@@ -149,7 +152,7 @@ page("/", "Raccourcir un lien gratuitement : Hoplien, raccourcisseur d'URL fran�
     <h2>Simple, propre, sans mauvaise surprise.</h2>
     <p class="sous">Un raccourcisseur qui fait une seule chose, et la fait bien.</p>
     <div class="trois">
-      <div><h3>Pas de pub sur vos liens</h3><p>Vos visiteurs arrivent directement sur votre page. Pas d'écran d'attente, pas de compte à rebours.</p></div>
+      <div><h3>Un aperçu qui rassure</h3><p>Avant d'arriver, vos visiteurs voient pendant 5 secondes où mène le lien. Jamais de pub, et un bouton pour y aller tout de suite.</p></div>
       <div><h3>Un QR code offert</h3><p>Chaque lien court a son QR code, à télécharger et imprimer sur une affiche, un menu ou une carte.</p></div>
       <div><h3>Un compte gratuit</h3><p>Sans mot de passe : choisissez le nom de vos liens (hoplien.fr/soldes-noel) et voyez combien de personnes cliquent, jour par jour.</p></div>
     </div>
@@ -285,7 +288,7 @@ Allow: /
 Sitemap: https://hoplien.fr/sitemap.xml
 """
 open(os.path.join(ROOT, "robots.txt"), "w").write(ROBOTS)
-LLMS = "# Hoplien\n\n> Hoplien (hoplien.fr) est un raccourcisseur de liens français, gratuit et sans inscription. Il transforme un long lien en lien court (hoplien.fr/ab3k9), crée un QR code téléchargeable, ne met aucune pub ni page d'attente avant la redirection, et vérifie chaque lien contre les arnaques.\n\n## Fonctions\n\n- Raccourcir un lien gratuitement, sans compte : collez le lien sur https://hoplien.fr/\n- QR code gratuit, sans expiration, à télécharger en image\n- Compte gratuit sans mot de passe (code à 6 chiffres par e-mail) : nom personnalisé (hoplien.fr/soldes-noel), liste de ses liens et nombre de clics par jour\n- Anti-arnaque : sites dangereux, traceurs d'adresse IP et liens déjà raccourcis refusés ; signalement public des liens (https://hoplien.fr/signaler/)\n- Données hébergées dans l'Union européenne, aucune adresse IP des visiteurs enregistrée\n\n## Pages utiles\n\n" + "".join(f"- [{t}]({BASE}/guides/{s}/): {d}\n" for s, t, d, b in GUIDES) + "- [Mentions légales](https://hoplien.fr/mentions-legales/)\n\n## Contact\n\ncontact@hoplien.fr\n"
+LLMS = "# Hoplien\n\n> Hoplien (hoplien.fr) est un raccourcisseur de liens français, gratuit et sans inscription. Il transforme un long lien en lien court (hoplien.fr/ab3k9), crée un QR code téléchargeable, affiche un aperçu de 5 secondes sans pub qui montre la destination avant la redirection, et vérifie chaque lien contre les arnaques.\n\n## Fonctions\n\n- Raccourcir un lien gratuitement, sans compte : collez le lien sur https://hoplien.fr/\n- QR code gratuit, sans expiration, à télécharger en image\n- Compte gratuit sans mot de passe (code à 6 chiffres par e-mail) : nom personnalisé (hoplien.fr/soldes-noel), liste de ses liens et nombre de clics par jour\n- Anti-arnaque : sites dangereux, traceurs d'adresse IP et liens déjà raccourcis refusés ; signalement public des liens (https://hoplien.fr/signaler/)\n- Données hébergées dans l'Union européenne, aucune adresse IP des visiteurs enregistrée\n\n## Pages utiles\n\n" + "".join(f"- [{t}]({BASE}/guides/{s}/): {d}\n" for s, t, d, b in GUIDES) + "- [Mentions légales](https://hoplien.fr/mentions-legales/)\n\n## Contact\n\ncontact@hoplien.fr\n"
 open(os.path.join(ROOT, "llms.txt"), "w").write(LLMS)
 MANIF = {"name": "Hoplien", "short_name": "Hoplien", "description": "Raccourcisseur de liens gratuit", "start_url": "/", "display": "standalone", "background_color": "#EDF1FF", "theme_color": "#2F4BFF", "lang": "fr", "icons": [{"src": "/assets/icon-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "/assets/icon-512.png", "sizes": "512x512", "type": "image/png"}]}
 open(os.path.join(ROOT, "site.webmanifest"), "w").write(json.dumps(MANIF, ensure_ascii=False, indent=1))
