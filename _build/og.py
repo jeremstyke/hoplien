@@ -93,6 +93,14 @@ _SOUS = {
     "raccourcir-un-lien-pour-un-sms": "Moins de caractères, plus de confiance, des modèles prêts.",
     "suivre-les-clics-d-un-lien": "Savoir combien de personnes cliquent, sans espionner personne.",
     "nom-personnalise-pour-un-lien": "hoplien.fr/votre-nom, gratuit avec un compte.",
+    "meilleur-raccourcisseur-de-lien-gratuit": "Bitly, TinyURL, Cuttly, Short.io : ce qui est vraiment gratuit.",
+    "qr-code-avis-google": "Un QR code sur le comptoir qui ouvre la fenêtre d'avis.",
+    "alternative-a-tinyurl": "Comparatif clair, en français, sans limite mensuelle.",
+    "raccourcir-un-lien-whatsapp": "Un lien wa.me court et un QR code pour qu'on vous écrive.",
+    "alternative-a-cuttly": "30 liens par mois chez Cuttly, sans limite chez Hoplien.",
+    "qr-code-menu-restaurant": "Un QR code de table qui survit aux changements de carte.",
+    "raccourcisseur-de-lien-francais": "Données en Europe, aide en français, RGPD.",
+    "raccourcir-un-lien-google-forms-drive": "Inscriptions, sondages, photos : des liens courts et clairs.",
 }
 for _g in _G:
     PAGES["guides/" + _g["slug"]] = (_g["court"], _SOUS.get(_g["slug"], ""), "hoplien.fr/guides", "Guide")

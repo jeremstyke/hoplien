@@ -114,7 +114,7 @@ GUIDES = [
 },
 {
  "slug": "alternative-francaise-a-bitly",
- "date": "2026-11-27", "maj": "2026-11-27",
+ "date": "2026-11-27", "maj": "2026-11-28",
  "titre": "Une alternative française et gratuite à Bitly : comparatif honnête",
  "court": "Alternative française à Bitly",
  "desc": "L'offre gratuite de Bitly est devenue très limitée. Comparatif clair entre Bitly et Hoplien, raccourcisseur français gratuit, pour choisir selon votre usage.",
@@ -125,7 +125,8 @@ GUIDES = [
 
 <h2>Ce qui coince pour un usage courant</h2>
 <ul>
-<li><b>Une offre gratuite très limitée</b> : quelques liens et QR codes par mois seulement, puis il faut passer à un abonnement.</li>
+<li><b>Une offre gratuite très limitée</b> : 5 liens et 2 QR codes par mois, puis il faut passer à un abonnement. La première offre payante est facturée à l'année.</li>
+<li><b>Une page de pub avant la redirection</b> : selon l'aide de Bitly, les personnes qui cliquent sur un lien gratuit voient d'abord une page avec une publicité.</li>
 <li><b>Un compte obligatoire</b>, même pour raccourcir un seul lien.</li>
 <li><b>Un site et une aide en anglais</b>.</li>
 <li><b>Des QR codes liés à l'abonnement</b> : à vérifier avant de les imprimer.</li>
@@ -135,15 +136,15 @@ GUIDES = [
 <h2>Bitly et Hoplien côte à côte</h2>
 <table class="tab"><thead><tr><th></th><th>Bitly (gratuit)</th><th>Hoplien</th></tr></thead><tbody>
 <tr><td>Raccourcir sans compte</td><td>Non</td><td>Oui</td></tr>
-<tr><td>Nombre de liens</td><td>Limité chaque mois</td><td>Usage normal sans limite</td></tr>
-<tr><td>QR code</td><td>Limité</td><td>Gratuit, sans expiration</td></tr>
-<tr><td>Nom personnalisé</td><td>Limité</td><td>Gratuit avec un compte</td></tr>
+<tr><td>Nombre de liens</td><td>5 par mois</td><td>Usage normal sans limite</td></tr>
+<tr><td>QR code</td><td>2 par mois</td><td>Gratuit, sans expiration</td></tr>
+<tr><td>Nom personnalisé</td><td>3 par mois</td><td>Gratuit avec un compte</td></tr>
+<tr><td>Page avant la redirection</td><td>Avec publicité</td><td>Aperçu de 5 secondes, sans pub</td></tr>
 <tr><td>Clics jour par jour</td><td>Oui</td><td>Oui, avec un compte</td></tr>
 <tr><td>Langue</td><td>Anglais</td><td>Français</td></tr>
-<tr><td>Vérification anti-arnaque visible</td><td>Non</td><td>Oui, aperçu de 5 secondes</td></tr>
 <tr><td>Domaine à votre marque</td><td>Payant</td><td>Pas encore disponible</td></tr>
 </tbody></table>
-<p class="petit-txt">Les offres de Bitly changent régulièrement : vérifiez leurs conditions du moment sur leur site.</p>
+<p class="petit-txt">Offre gratuite de Bitly relevée fin novembre 2026. Elle change régulièrement : vérifiez les conditions du moment sur leur site.</p>
 
 <h2>Ce qui change avec Hoplien</h2>
 <p>Hoplien fait une seule chose : rendre vos liens courts, propres et dignes de confiance.</p>
@@ -494,3 +495,6 @@ GUIDES = [
  "liees": ["suivre-les-clics-d-un-lien", "creer-un-qr-code-gratuit", "raccourcir-un-lien-pour-un-sms"],
 },
 ]
+
+from guides_suite import SUITE as _SUITE
+GUIDES += _SUITE
