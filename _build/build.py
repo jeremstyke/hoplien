@@ -22,8 +22,9 @@ def page(path, title, desc, body, robots="index,follow", schema=None, qr=False, 
 <meta name="description" content="{esc(desc)}">
 <meta name="robots" content="{robots}">
 <link rel="canonical" href="{BASE}{path}">
-<meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:url" content="{BASE}{path}"><meta property="og:type" content="website"><meta property="og:site_name" content="Hoplien"><meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:url" content="{BASE}{path}"><meta property="og:type" content="website"><meta property="og:site_name" content="Hoplien"><meta property="og:locale" content="fr_FR"><meta property="og:image" content="{BASE}/assets/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{BASE}/assets/og.png">
 {ICON}
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/icon-32.png"><link rel="apple-touch-icon" href="/assets/icon-180.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#2F4BFF">
 {FONTS}
 <link rel="stylesheet" href="{R}assets/hop.css?v=1">
 {sch}
@@ -255,5 +256,37 @@ page("/guides/", "Guides Hoplien : liens courts et QR codes", "Nos guides pour r
 ''' + "".join(f'<h2><a href="{s}/">{t}</a></h2><p>{d}</p>' for s, t, d, b in GUIDES) + "</article></div>")
 
 open(os.path.join(ROOT, "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{BASE}{p}</loc><lastmod>{AUJ}</lastmod></url>\n" for p in pages) + "</urlset>\n")
-open(os.path.join(ROOT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nDisallow: /compte/\nSitemap: {BASE}/sitemap.xml\n")
+ROBOTS = """User-agent: *
+Allow: /
+Disallow: /compte/
+Disallow: /bloque/
+Disallow: /introuvable/
+
+# Moteurs de réponse et assistants IA : bienvenus
+User-agent: GPTBot
+Allow: /
+User-agent: OAI-SearchBot
+Allow: /
+User-agent: ChatGPT-User
+Allow: /
+User-agent: ClaudeBot
+Allow: /
+User-agent: Claude-SearchBot
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+User-agent: Google-Extended
+Allow: /
+User-agent: Applebot-Extended
+Allow: /
+User-agent: Bingbot
+Allow: /
+
+Sitemap: https://hoplien.fr/sitemap.xml
+"""
+open(os.path.join(ROOT, "robots.txt"), "w").write(ROBOTS)
+LLMS = "# Hoplien\n\n> Hoplien (hoplien.fr) est un raccourcisseur de liens français, gratuit et sans inscription. Il transforme un long lien en lien court (hoplien.fr/ab3k9), crée un QR code téléchargeable, ne met aucune pub ni page d'attente avant la redirection, et vérifie chaque lien contre les arnaques.\n\n## Fonctions\n\n- Raccourcir un lien gratuitement, sans compte : collez le lien sur https://hoplien.fr/\n- QR code gratuit, sans expiration, à télécharger en image\n- Compte gratuit sans mot de passe (code à 6 chiffres par e-mail) : nom personnalisé (hoplien.fr/soldes-noel), liste de ses liens et nombre de clics par jour\n- Anti-arnaque : sites dangereux, traceurs d'adresse IP et liens déjà raccourcis refusés ; signalement public des liens (https://hoplien.fr/signaler/)\n- Données hébergées dans l'Union européenne, aucune adresse IP des visiteurs enregistrée\n\n## Pages utiles\n\n" + "".join(f"- [{t}]({BASE}/guides/{s}/): {d}\n" for s, t, d, b in GUIDES) + "- [Mentions légales](https://hoplien.fr/mentions-legales/)\n\n## Contact\n\ncontact@hoplien.fr\n"
+open(os.path.join(ROOT, "llms.txt"), "w").write(LLMS)
+MANIF = {"name": "Hoplien", "short_name": "Hoplien", "description": "Raccourcisseur de liens gratuit", "start_url": "/", "display": "standalone", "background_color": "#EDF1FF", "theme_color": "#2F4BFF", "lang": "fr", "icons": [{"src": "/assets/icon-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "/assets/icon-512.png", "sizes": "512x512", "type": "image/png"}]}
+open(os.path.join(ROOT, "site.webmanifest"), "w").write(json.dumps(MANIF, ensure_ascii=False, indent=1))
 print("ok", len(pages), "pages")
