@@ -29,7 +29,7 @@ def page(path, title, desc, body, robots="index,follow", schema=None, qr=False, 
 {ICON}
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/icon-32.png"><link rel="apple-touch-icon" href="/assets/icon-180.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#2F4BFF">
 {FONTS}
-<link rel="stylesheet" href="{R}assets/hop.css?v=4">
+<link rel="stylesheet" href="{R}assets/hop.css?v=5">
 {sch}
 </head>
 <body>
@@ -54,7 +54,7 @@ def page(path, title, desc, body, robots="index,follow", schema=None, qr=False, 
 </footer>
 <div class="toast" id="toast" role="status"></div>
 {f'<script src="{R}assets/qrcode.js"></script>' if qr else ''}
-<script src="{R}assets/hop.js?v=4"></script>
+<script src="{R}assets/hop.js?v=5"></script>
 </body>
 </html>
 '''
@@ -177,35 +177,66 @@ page("/", "Raccourcir un lien gratuitement : Hoplien, raccourcisseur d'URL fran�
 
 # Compte
 page("/compte/", "Mon compte Hoplien : mes liens courts et leurs clics", "Retrouvez tous vos liens courts Hoplien et le nombre de clics, jour par jour. Compte gratuit, sans mot de passe.", '''
-<div class="wrap hero" id="compte">
-  <div id="v-co">
-    <h1>Suivez vos liens<span class="slash">/</span></h1>
-    <p class="chapo">Un compte gratuit, sans mot de passe : entrez votre e-mail, vous recevez un code à 6 chiffres. Vous pourrez choisir le nom de vos liens (hoplien.fr/soldes-noel) et suivre leurs clics, jour par jour.</p>
-    <form class="outil" id="co-f">
-      <label for="co-email" class="sr">Votre e-mail</label>
-      <input id="co-email" type="email" inputmode="email" autocomplete="email" placeholder="vous@exemple.fr">
-      <button class="btn" type="submit">Recevoir mon code</button>
-    </form>
-    <form class="outil cache" id="code-f" autocomplete="off">
-      <label for="co-code" class="sr">Code reçu par e-mail</label>
-      <input id="co-code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="Code à 6 chiffres">
-      <button class="btn" type="submit">Me connecter</button>
-    </form>
-    <p class="err" id="co-msg" role="status" style="color:var(--encre)"></p>
-    <ul class="rassure"><li>Gratuit, sans mot de passe</li><li>Les liens créés sur cet appareil s'ajoutent tout seuls</li><li>Aucune pub par e-mail</li></ul>
-    <p class="petit-txt">Les codes sont envoyés par CVLibre (nepasrepondre@cvlibre.com), le service frère de Hoplien. Pensez à regarder dans les indésirables. Un souci ? Écrivez à <a href="mailto:contact@hoplien.fr">contact@hoplien.fr</a>.</p>
+<div class="wrap" id="compte">
+  <div id="v-co" class="co-grille">
+    <div class="co-gauche">
+      <h1>Votre espace Hoplien</h1>
+      <p class="chapo">Gratuit et sans mot de passe. Entrez votre e-mail, recevez un code, c'est tout.</p>
+      <ul class="atouts">
+        <li><b>Des liens à votre nom</b><span>hoplien.fr/soldes-noel plutôt qu'une suite de lettres.</span></li>
+        <li><b>Les clics jour par jour</b><span>Pour savoir si un post, une affiche ou un SMS a marché.</span></li>
+        <li><b>Tous vos liens au même endroit</b><span>Ceux créés sur cet appareil s'ajoutent tout seuls.</span></li>
+      </ul>
+    </div>
+    <div class="co-carte">
+      <ol class="co-etapes" aria-label="Étapes"><li class="on" id="et1">Votre e-mail</li><li id="et2">Le code reçu</li></ol>
+      <form id="co-f">
+        <label for="co-email">Adresse e-mail</label>
+        <input id="co-email" type="email" inputmode="email" autocomplete="email" placeholder="vous@exemple.fr">
+        <button class="btn" type="submit">Recevoir mon code</button>
+      </form>
+      <form class="cache" id="code-f" autocomplete="off">
+        <label for="co-code">Code à 6 chiffres</label>
+        <input id="co-code" class="code6" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="000000">
+        <button class="btn" type="submit">Me connecter</button>
+        <button class="lien-btn" id="co-retour" type="button">Changer d'adresse e-mail</button>
+      </form>
+      <p class="co-msg" id="co-msg" role="status"></p>
+      <p class="co-note">Le code arrive de nepasrepondre@cvlibre.com, le service frère de Hoplien. Rien reçu ? Regardez dans les indésirables. Un souci : <a href="mailto:contact@hoplien.fr">contact@hoplien.fr</a></p>
+    </div>
   </div>
+
   <div id="v-moi" class="cache">
-    <h1>Mes liens</h1>
-    <p class="chapo"><span id="moi-email"></span>. <span id="moi-tot"></span>.</p>
-    <p><a class="btn" href="{R}" style="display:inline-block;text-decoration:none">Raccourcir un nouveau lien</a> <button class="btn clair" id="deco" type="button">Se déconnecter</button></p>
-    <ul class="tableau" id="moi-l"></ul>
+    <div class="tb-tete">
+      <div><h1>Mes liens</h1><p class="tb-mail" id="moi-email"></p></div>
+      <div class="tb-act"><a class="btn" href="{R}">Nouveau lien</a><button class="btn clair" id="deco" type="button">Se déconnecter</button></div>
+    </div>
+    <div class="tb-chiffres">
+      <div><span>Liens</span><strong id="k-liens">0</strong></div>
+      <div><span>Clics au total</span><strong id="k-clics">0</strong></div>
+      <div><span>Clics sur 7 jours</span><strong id="k-7j">0</strong></div>
+      <div><span>Lien le plus cliqué</span><strong class="k-top" id="k-top">-</strong></div>
+    </div>
+    <section class="tb-graph" aria-label="Clics des 30 derniers jours">
+      <div class="tb-graph-t"><h2>Clics des 30 derniers jours</h2><span id="g-tot"></span></div>
+      <div class="barres30" id="g30"></div>
+      <div class="g-axe"><span id="g-debut"></span><span>Aujourd'hui</span></div>
+    </section>
+    <div class="tb-outils">
+      <label class="cache-v" for="filtre">Chercher un lien</label>
+      <input id="filtre" type="search" placeholder="Chercher un lien ou une destination">
+      <select id="tri" aria-label="Trier les liens"><option value="date">Les plus récents</option><option value="clics">Les plus cliqués</option></select>
+    </div>
+    <ul class="tb-liste" id="moi-l"></ul>
     <details class="zone-sup"><summary>Supprimer mon compte</summary>
       <p>Votre compte, votre adresse e-mail et <b>tous vos liens courts</b> sont effacés définitivement. Les liens déjà partagés cesseront de fonctionner. Cette action ne peut pas être annulée.</p>
       <button class="btn rouge" id="sup-compte" type="button">Supprimer définitivement mon compte</button>
     </details>
   </div>
-</div>''', robots="noindex,follow")
+  <div class="qr-modal cache" id="qr-m" role="dialog" aria-modal="true" aria-label="QR code du lien">
+    <div class="qr-boite"><p class="qr-titre" id="qr-t"></p><canvas id="qr-cv" width="240" height="240"></canvas><div class="qr-act"><button class="btn" id="qr-dl" type="button">Télécharger</button><button class="btn clair" id="qr-x" type="button">Fermer</button></div></div>
+  </div>
+</div>''', robots="noindex,follow", qr=True)
 
 # Signaler
 page("/signaler/", "Signaler un lien Hoplien dangereux ou frauduleux", "Un lien hoplien.fr mène vers une arnaque, un virus ou un contenu illégal ? Signalez-le, nous l'examinons rapidement.", '''

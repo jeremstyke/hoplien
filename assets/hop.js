@@ -72,37 +72,72 @@ if(sg){var hc=location.hash.replace(/^#/,"");if(/^[a-z0-9-]{3,40}$/.test(hc))sg.
 // Compte
 var cpt=$("compte");
 if(cpt){
-  function vueConnexion(){$("v-co").classList.remove("cache");$("v-moi").classList.add("cache")}
-  function barres(j){var h="",d=new Date(),max=1,vals=[];for(var i=13;i>=0;i--){var x=new Date(d.getTime()-i*864e5),k=x.toISOString().slice(0,10),v=j[k]||0;vals.push(v);if(v>max)max=v}vals.forEach(function(v){h+='<i style="height:'+Math.max(4,Math.round(v/max*100))+'%" title="'+v+' clic'+(v>1?"s":"")+'"></i>'});return h}
+  var DONNEES=[],emCo="";
+  function vueConnexion(){$("v-co").classList.remove("cache");$("v-moi").classList.add("cache");etape(1)}
+  function etape(n){$("et1").classList.toggle("on",n===1);$("et2").classList.toggle("on",n===2);$("et1").classList.toggle("fait",n===2);$("co-f").classList.toggle("cache",n!==1);$("code-f").classList.toggle("cache",n!==2)}
+  function jour(i){return new Date(Date.now()-i*864e5).toISOString().slice(0,10)}
+  function nb(n){return Number(n||0).toLocaleString("fr-FR")}
+  function hote(u){try{return new URL(u).hostname.replace(/^www\./,"")}catch(e){return u}}
+  function quand(iso){var d=new Date(iso),j=Math.floor((Date.now()-d.getTime())/864e5);return j<1?"aujourd'hui":j<2?"hier":j<30?"il y a "+j+" jours":"le "+d.toLocaleDateString("fr-FR",{day:"numeric",month:"short",year:"numeric"})}
+  function spark(j){var h="",max=1,v=[];for(var i=13;i>=0;i--){var x=j[jour(i)]||0;v.push(x);if(x>max)max=x}v.forEach(function(x){h+='<i style="height:'+Math.max(6,Math.round(x/max*100))+'%" title="'+x+' clic'+(x>1?"s":"")+'"></i>'});return h}
+  function graph(liens){
+    var tot=[],max=1,somme=0;for(var i=29;i>=0;i--){var k=jour(i),s=0;liens.forEach(function(l){s+=(l.jours||{})[k]||0});tot.push([k,s]);somme+=s;if(s>max)max=s}
+    $("g30").innerHTML=tot.map(function(p){var d=new Date(p[0]);return '<div class="b30" title="'+d.toLocaleDateString("fr-FR",{day:"numeric",month:"long"})+" : "+p[1]+' clic'+(p[1]>1?"s":"")+'"><i style="height:'+(p[1]?Math.max(4,Math.round(p[1]/max*100)):0)+'%"></i></div>'}).join("");
+    $("g-tot").textContent=nb(somme)+" clic"+(somme>1?"s":"");
+    $("g-debut").textContent=new Date(tot[0][0]).toLocaleDateString("fr-FR",{day:"numeric",month:"short"});
+  }
+  function chiffres(liens){
+    var tot=0,s7=0,top=null;liens.forEach(function(l){tot+=l.clicks;for(var i=0;i<7;i++)s7+=(l.jours||{})[jour(i)]||0;if(!top||l.clicks>top.clicks)top=l});
+    $("k-liens").textContent=nb(liens.length);$("k-clics").textContent=nb(tot);$("k-7j").textContent=nb(s7);
+    $("k-top").textContent=top&&top.clicks?"/"+top.code:"-";
+  }
+  function liste(){
+    var q=$("filtre").value.trim().toLowerCase(),ul=$("moi-l"),L=DONNEES.slice();
+    if($("tri").value==="clics")L.sort(function(a,b){return b.clicks-a.clicks});
+    if(q)L=L.filter(function(l){return(l.code+" "+l.url).toLowerCase().indexOf(q)>-1});
+    ul.innerHTML="";
+    if(!DONNEES.length){ul.innerHTML='<li class="tb-vide"><b>Aucun lien pour l\'instant.</b><span>Vos liens apparaîtront ici avec leurs clics, jour par jour.</span><a class="btn" href="../">Créer mon premier lien</a></li>';return}
+    if(!L.length){ul.innerHTML='<li class="tb-vide"><span>Aucun lien ne correspond à cette recherche.</span></li>';return}
+    L.forEach(function(l){var li=document.createElement("li");li.className="tb-lien";var h=hote(l.url);
+      li.innerHTML='<div class="tl-ico"><img src="https://www.google.com/s2/favicons?sz=64&domain='+encodeURIComponent(h)+'" alt="" width="22" height="22" loading="lazy"></div>'+
+        '<div class="tl-txt"><a class="tl-court" href="https://hoplien.fr/'+esc(l.code)+'" target="_blank" rel="noopener">hoplien.fr/'+esc(l.code)+'</a>'+(l.statut!=="ok"?' <em class="bl">bloqué</em>':'')+'<span class="tl-dest" title="'+esc(l.url)+'">'+esc(l.url)+'</span><span class="tl-date">Créé '+quand(l.created_at)+'</span></div>'+
+        '<div class="tl-stat"><strong>'+nb(l.clicks)+'</strong><span>clic'+(l.clicks>1?"s":"")+'</span><div class="mini" aria-hidden="true">'+spark(l.jours||{})+'</div></div>'+
+        '<div class="tl-act"><button class="ic c1" type="button">Copier</button><button class="ic c3" type="button">QR code</button><button class="ic ic-sup c2" type="button" aria-label="Supprimer ce lien">Supprimer</button></div>';
+      li.querySelector("img").onerror=function(){this.style.visibility="hidden"};
+      li.querySelector(".c1").onclick=function(){copier("https://hoplien.fr/"+l.code,this)};
+      li.querySelector(".c3").onclick=function(){$("qr-t").textContent="hoplien.fr/"+l.code;dessinerQR($("qr-cv"),"https://hoplien.fr/"+l.code);$("qr-m").classList.remove("cache");$("qr-m").dataset.code=l.code;$("qr-x").focus()};
+      li.querySelector(".c2").onclick=function(){var b=this;if(b.dataset.ok!=="1"){b.dataset.ok="1";b.textContent="Confirmer";b.classList.add("arme");setTimeout(function(){b.dataset.ok="";b.textContent="Supprimer";b.classList.remove("arme")},4000);return}
+        post({action:"supprimer",t:ls("hop_t"),code:l.code}).then(function(j){if(j&&j.liens){DONNEES=j.liens;tout()}else{DONNEES=DONNEES.filter(function(x){return x.code!==l.code});tout()}toast("Lien supprimé")})};
+      ul.appendChild(li)});
+  }
+  function tout(){chiffres(DONNEES);graph(DONNEES);liste()}
   function charger(){
     var t=ls("hop_t");if(!t){vueConnexion();return}
-    $("v-moi").classList.remove("cache");$("v-co").classList.add("cache");$("moi-l").innerHTML='<li>Chargement...</li>';
+    $("v-moi").classList.remove("cache");$("v-co").classList.add("cache");$("moi-l").innerHTML='<li class="tb-vide"><span>Chargement de vos liens...</span></li>';
     post({action:"moi",t:t,liens:liens().map(function(x){return{code:x.code,cle:x.cle}})}).then(function(j){
       if(!j.ok){ls("hop_t",null);vueConnexion();$("co-msg").textContent="Votre connexion a expiré. Recevez un nouveau code.";return}
-      $("moi-email").textContent=j.email;var ul=$("moi-l");ul.innerHTML="";
-      var tot=j.liens.reduce(function(s,x){return s+x.clicks},0);$("moi-tot").textContent=j.liens.length+" lien"+(j.liens.length>1?"s":"")+", "+tot+" clic"+(tot>1?"s":"")+" au total";
-      if(!j.liens.length){ul.innerHTML='<li class="vide">Aucun lien pour l\'instant. <a href="../">Raccourcissez votre premier lien</a>.</li>';return}
-      j.liens.forEach(function(l){var li=document.createElement("li");li.className="ligne";
-        li.innerHTML='<div class="l-txt"><b>hoplien.fr/'+esc(l.code)+'</b>'+(l.statut!=="ok"?' <em class="bl">bloqué</em>':'')+'<span>'+esc(l.url)+'</span></div><div class="l-stat"><strong>'+l.clicks+'</strong> clic'+(l.clicks>1?"s":"")+'<div class="mini" aria-hidden="true">'+barres(l.jours)+'</div></div><div class="l-act"><button class="btn petit clair c1" type="button">Copier</button><button class="btn petit clair c2" type="button" aria-label="Supprimer ce lien">Supprimer</button></div>';
-        li.querySelector(".c1").onclick=function(){copier("https://hoplien.fr/"+l.code,this)};
-        li.querySelector(".c2").onclick=function(){var b=this;if(b.dataset.ok!=="1"){b.dataset.ok="1";b.textContent="Confirmer";return}post({action:"supprimer",t:t,code:l.code}).then(function(){li.remove();toast("Lien supprimé")})};
-        ul.appendChild(li)});
-    }).catch(function(){$("moi-l").innerHTML='<li>Pas de connexion, rechargez la page.</li>'});
+      $("moi-email").textContent="Connecté avec "+j.email;DONNEES=j.liens||[];tout();
+    }).catch(function(){$("moi-l").innerHTML='<li class="tb-vide"><span>Pas de connexion, rechargez la page.</span></li>'});
   }
-  var emCo="";
+  $("filtre").oninput=liste;$("tri").onchange=liste;
+  $("qr-x").onclick=function(){$("qr-m").classList.add("cache")};
+  $("qr-m").onclick=function(e){if(e.target===this)this.classList.add("cache")};
+  document.addEventListener("keydown",function(e){if(e.key==="Escape")$("qr-m").classList.add("cache")});
+  $("qr-dl").onclick=function(){var a=document.createElement("a");a.download="qr-"+$("qr-m").dataset.code+".png";a.href=$("qr-cv").toDataURL("image/png");a.click()};
   $("co-f").onsubmit=function(e){e.preventDefault();var em=$("co-email").value.trim().toLowerCase(),b=this.querySelector("button"),m=$("co-msg");
     if(!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(em)){m.textContent="Cette adresse n'a pas l'air valide.";return}
     b.disabled=true;b.textContent="Envoi...";
     post({action:"connexion",email:em}).then(function(j){b.disabled=false;b.textContent="Recevoir mon code";
-      if(j.ok){emCo=em;m.textContent="Code envoyé à "+em+". Entrez-le ci-dessous (valable 15 minutes).";$("code-f").classList.remove("cache");$("co-code").focus();hit("connexion")}
+      if(j.ok){emCo=em;m.textContent="Code envoyé à "+em+". Il est valable 15 minutes.";etape(2);$("co-code").focus();hit("connexion")}
       else m.textContent=j.raison==="limite"?"Trop de demandes. Réessayez dans une heure.":"L'envoi n'a pas marché, réessayez.";
     }).catch(function(){b.disabled=false;b.textContent="Recevoir mon code";m.textContent="Pas de connexion, réessayez."})};
+  $("co-retour").onclick=function(){$("co-msg").textContent="";etape(1);$("co-email").focus()};
   $("co-code").oninput=function(){this.value=this.value.replace(/\D/g,"").slice(0,6);if(this.value.length===6)$("code-f").requestSubmit()};
-  $("code-f").onsubmit=function(e){e.preventDefault();var c=$("co-code").value,b=this.querySelector("button"),m=$("co-msg");
+  $("code-f").onsubmit=function(e){e.preventDefault();var c=$("co-code").value,b=this.querySelector("button[type=submit]"),m=$("co-msg");
     if(c.length!==6){m.textContent="Le code fait 6 chiffres.";return}
     b.disabled=true;b.textContent="Vérification...";
     post({action:"verifier",email:emCo,code:c}).then(function(j){b.disabled=false;b.textContent="Me connecter";
-      if(j.ok){ls("hop_t",j.t);m.textContent="";$("code-f").classList.add("cache");$("co-code").value="";hit("connecte");charger();return}
+      if(j.ok){ls("hop_t",j.t);m.textContent="";$("co-code").value="";hit("connecte");charger();return}
       m.textContent=j.raison==="code"?"Code incorrect."+(j.reste>0?" Encore "+j.reste+" essai"+(j.reste>1?"s":"")+".":""):j.raison==="essais"?"Trop d'essais. Demandez un nouveau code.":"Ce code a expiré. Demandez-en un nouveau.";
     }).catch(function(){b.disabled=false;b.textContent="Me connecter";m.textContent="Pas de connexion, réessayez."})};
   $("sup-compte").onclick=function(){var b=this;if(b.dataset.ok!=="1"){b.dataset.ok="1";b.textContent="Je confirme : tout supprimer";return}b.disabled=true;post({action:"supprimer_compte",t:ls("hop_t")}).then(function(j){if(!j.ok)throw 0;ls("hop_t",null);ls("hop_liens",null);vueConnexion();toast("Compte supprimé. Vos données sont effacées.")}).catch(function(){b.disabled=false;toast("Erreur, réessayez ou écrivez à contact@hoplien.fr")})};
