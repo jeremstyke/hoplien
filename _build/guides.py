@@ -110,6 +110,7 @@ GUIDES = [
   ("Puis-je mettre un logo au milieu du QR code ?", "Pas encore sur Hoplien. Le QR code est volontairement simple et très contrasté, pour être lu par tous les téléphones, même anciens."),
   ("Quel format pour l'imprimeur ?", "L'image PNG téléchargée est assez nette pour une impression jusqu'au format A4. Pour une très grande affiche, agrandissez-la sans lissage dans votre logiciel de mise en page."),
  ],
+ "produits": [('Papier autocollant imprimable', 'Pour imprimer vos QR codes en étiquettes à coller sur un produit, un colis ou une vitrine.', 'papier autocollant a4 imprimable'), ('Étiqueteuse Bluetooth', 'Imprime des QR codes nets en quelques secondes depuis le téléphone, sans ordinateur.', 'étiqueteuse bluetooth qr code'), ('Présentoir A5 en plexiglas', 'Pour poser une affichette avec QR code sur un comptoir ou un stand.', 'présentoir a5 plexiglas'), ('Plastifieuse A4', "Protège les affiches et menus avec QR code des taches et de l'humidité.", 'plastifieuse a4')],
  "liees": ["nom-personnalise-pour-un-lien", "suivre-les-clics-d-un-lien", "raccourcir-un-lien-amazon"],
 },
 {

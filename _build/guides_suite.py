@@ -108,6 +108,7 @@ SUITE = [
   ("Puis-je mettre le même QR code partout ?", "Oui, mais un lien par support (tables, tickets, factures) vous dit lequel fonctionne le mieux."),
   ("Faut-il un compte Google pour laisser un avis ?", "Oui, le client doit être connecté à un compte Google. La plupart des téléphones Android le sont déjà."),
  ],
+ "produits": [('Plaque avis Google QR code et NFC', "Le client scanne ou approche son téléphone, la page d'avis s'ouvre directement.", 'plaque avis google nfc qr code'), ('Chevalet de comptoir « Laissez un avis »', 'Un support prêt à poser près de la caisse.', 'chevalet avis google comptoir'), ('Autocollants avis Google', 'À coller sur la vitrine, la porte ou le terminal de paiement.', 'autocollant avis google'), ('Cartes de visite avec QR code', "À glisser avec la facture ou le sac de l'achat.", 'cartes de visite qr code')],
  "liees": ["creer-un-qr-code-gratuit", "qr-code-menu-restaurant", "suivre-les-clics-d-un-lien"],
 },
 {
@@ -206,6 +207,7 @@ SUITE = [
   ("Faut-il le + dans le numéro ?", "Non. Le lien wa.me s'écrit avec l'indicatif du pays mais sans le signe +, sans espace et sans le 0 initial."),
   ("Puis-je changer de numéro plus tard ?", "Supprimez le lien dans votre compte Hoplien et recréez-le avec le même nom et le nouveau numéro : vos QR codes imprimés continueront de fonctionner."),
  ],
+ "produits": [('Autocollant vitrine WhatsApp', "Signale aux passants qu'ils peuvent vous écrire sur WhatsApp.", 'autocollant vitrine whatsapp'), ('Plaque NFC et QR code pour réseaux sociaux', 'Un contact en un geste avec le téléphone, à poser sur le comptoir.', 'plaque nfc qr code reseaux sociaux'), ('Magnétique pour véhicule', 'Pour afficher votre QR code WhatsApp sur la voiture ou le camion.', 'magnet publicitaire voiture personnalisé'), ('Cartes de visite avec QR code', 'Pour laisser votre contact WhatsApp après un rendez-vous.', 'cartes de visite qr code')],
  "liees": ["creer-un-qr-code-gratuit", "nom-personnalise-pour-un-lien", "raccourcir-un-lien-pour-un-sms"],
 },
 {
@@ -299,6 +301,7 @@ SUITE = [
   ("Le menu doit-il obligatoirement être en ligne ?", "Non. Le QR code est un plus : gardez toujours quelques cartes papier pour les clients qui préfèrent."),
   ("Peut-on mettre les allergènes dans le menu en ligne ?", "Oui, c'est même pratique. La réglementation impose d'informer les clients sur les allergènes : le menu en ligne peut compléter l'affichage obligatoire."),
  ],
+ "produits": [('Chevalets de table en plexiglas', 'Pour afficher le QR code du menu sur chaque table, faciles à nettoyer.', 'chevalet de table plexiglas a6'), ('Autocollants QR code pour table', 'Résistants, à coller directement sur les tables.', 'autocollant qr code menu table'), ('Porte-menus', 'Pour garder quelques cartes papier à côté du QR code.', 'porte menu restaurant'), ('Plastifieuse A4', 'Pour protéger les affichettes avec QR code en terrasse.', 'plastifieuse a4')],
  "liees": ["qr-code-avis-google", "creer-un-qr-code-gratuit", "nom-personnalise-pour-un-lien"],
 },
 {

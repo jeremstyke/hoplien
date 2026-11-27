@@ -29,7 +29,7 @@ def page(path, title, desc, body, robots="index,follow", schema=None, qr=False, 
 {ICON}
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/icon-32.png"><link rel="apple-touch-icon" href="/assets/icon-180.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#2F4BFF">
 {FONTS}
-<link rel="stylesheet" href="{R}assets/hop.css?v=3">
+<link rel="stylesheet" href="{R}assets/hop.css?v=4">
 {sch}
 </head>
 <body>
@@ -245,6 +245,7 @@ page("/mentions-legales/", "Mentions légales et confidentialité : Hoplien", "M
 <h2>Hébergement</h2><p>Site servi par Cloudflare, Inc. (101 Townsend St, San Francisco, CA 94107, États-Unis) et GitHub, Inc. Base de données hébergée dans l'Union européenne par Supabase.</p>
 <h2>Utilisation du service</h2><p>Hoplien permet de raccourcir des liens. Il est interdit de l'utiliser pour des arnaques, de l'hameçonnage, des logiciels malveillants, du spam, des contenus illégaux ou pour masquer la destination d'un lien de façon trompeuse. Tout lien de ce type est bloqué ou supprimé, sans préavis. Vous pouvez <a href="{R}signaler/">signaler un lien</a> à tout moment.</p>
 <h2>Données personnelles</h2><p>Quand vous créez un lien, nous enregistrons le lien d'origine, la date et une empreinte chiffrée de votre adresse IP (qui ne permet pas de la retrouver), pour limiter les abus. Si vous créez un compte, nous gardons votre adresse e-mail pour vous envoyer vos codes de connexion, et rien d'autre. Pour les clics, nous comptons seulement leur nombre par jour : nous n'enregistrons pas l'adresse IP ni l'identité des personnes qui cliquent. Vous pouvez supprimer vos liens depuis votre compte, et supprimer vous-même votre compte à tout moment (en bas de la page <a href="{R}compte/">Mon compte</a>) : votre adresse e-mail et tous vos liens sont alors effacés immédiatement. Vous pouvez aussi écrire à <a href="mailto:contact@hoplien.fr">contact@hoplien.fr</a> pour exercer vos droits d'accès, de rectification ou d'effacement (RGPD).</p>
+<h2>Liens affiliés</h2><p>Certains guides contiennent des liens vers Amazon. En tant que Partenaire Amazon, Hoplien réalise un bénéfice sur les achats remplissant les conditions requises, sans surcoût pour vous. Les liens courts créés par les visiteurs ne sont jamais modifiés.</p>
 <h2>Mesure d'audience</h2><p>Nous mesurons l'audience du site de façon anonyme (pages vues), sans cookie publicitaire.</p>
 </article></div>''')
 
@@ -257,6 +258,12 @@ def page_guide(g):
         return f'<h2 id="{i}">{t}</h2>'
     corps = _re.sub(r"<h2>(.*?)</h2>", _h2, corps)
     som = "".join(f'<li><a href="#{i}">{t}</a></li>' for i, t in sommaire) + '<li><a href="#questions">Questions fréquentes</a></li>'
+    mat = ""
+    if g.get("produits"):
+        from urllib.parse import quote_plus
+        cartes = "".join(f'<a class="prod" href="https://www.amazon.fr/s?k={quote_plus(r)}&tag=hoplienfr-21" rel="sponsored nofollow noopener" target="_blank"><span class="prod-t">{t}</span><span class="prod-d">{d}</span><span class="prod-v">Voir les modèles sur Amazon</span></a>' for t, d, r in g["produits"])
+        mat = f'<h2 id="materiel">Le matériel utile</h2><p>Quelques accessoires qui facilitent la vie, choisis pour cet usage.</p><div class="prods">{cartes}</div><p class="petit-txt">En tant que Partenaire Amazon, Hoplien réalise un bénéfice sur les achats remplissant les conditions requises. Cela ne change rien au prix pour vous.</p>'
+        som = som.replace('<li><a href="#questions">', '<li><a href="#materiel">Le matériel utile</a></li><li><a href="#questions">')
     faq = "".join(f"<details><summary>{q}</summary><p>{r}</p></details>" for q, r in g["faq"])
     liees = [GPAR[x] for x in g["liees"] if x in GPAR and x != g["slug"]]
     if len(liees) < 3:
@@ -273,6 +280,7 @@ def page_guide(g):
 <article class="g-corps">
 <nav class="g-som" aria-label="Sommaire"><p>Dans ce guide</p><ol>{som}</ol></nav>
 {corps}
+{mat}
 <h2 id="questions">Questions fréquentes</h2>
 {faq}
 </article>
