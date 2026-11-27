@@ -238,6 +238,29 @@ page("/compte/", "Mon compte Hoplien : mes liens courts et leurs clics", "Retrou
   </div>
 </div>''', robots="noindex,follow", qr=True)
 
+# Offre Pro (page de vente provisoire, non indexée tant que l'offre n'est pas ouverte)
+page("/pro/", "Hoplien Pro : liens courts pour les professionnels", "Redirection directe, liens modifiables, QR codes à vos couleurs, statistiques sur un an. 4,90 € par mois ou 39 € par an.", '''
+<div class="g-tete"><div class="wrap">
+<h1>Hoplien Pro</h1>
+<p class="chapo">Le raccourcisseur de liens français pour les pros. Bientôt disponible.</p>
+</div></div>
+<div class="wrap g-index">
+<div class="gcartes">
+<div class="gcarte" style="padding:20px"><span class="gc-t" style="padding:0">Redirection directe</span><span class="gc-d" style="padding:0">Vos visiteurs arrivent tout de suite sur votre page, sans aperçu de 5 secondes.</span></div>
+<div class="gcarte" style="padding:20px"><span class="gc-t" style="padding:0">Liens modifiables</span><span class="gc-d" style="padding:0">Changez la destination sans changer le lien ni réimprimer le QR code.</span></div>
+<div class="gcarte" style="padding:20px"><span class="gc-t" style="padding:0">QR codes à vos couleurs</span><span class="gc-d" style="padding:0">Votre couleur et votre logo au centre du QR code.</span></div>
+<div class="gcarte" style="padding:20px"><span class="gc-t" style="padding:0">Statistiques sur un an</span><span class="gc-d" style="padding:0">D'où viennent vos clics, jour par jour, sur 12 mois.</span></div>
+</div>
+<div class="encart"><p><b>4,90 € par mois, ou 39 € par an.</b> Sans engagement, sans publicité, données hébergées en Europe.</p><p>L'offre ouvre très bientôt. Une question : <a href="mailto:contact@hoplien.fr">contact@hoplien.fr</a></p><a class="btn" href="{R}" style="display:inline-block;text-decoration:none">Utiliser Hoplien gratuitement</a></div>
+</div>''', robots="noindex,follow", sitemap=False)
+page("/pro/bienvenue/", "Bienvenue dans Hoplien Pro", "Merci pour votre confiance.", '''
+<div class="g-tete"><div class="wrap">
+<h1>Merci, bienvenue dans Hoplien Pro</h1>
+<p class="chapo">Votre abonnement est enregistré. Connectez-vous à votre compte avec l'adresse e-mail utilisée pour le paiement : les fonctions Pro y sont activées.</p>
+<p><a class="btn" href="{R}compte/" style="display:inline-block;text-decoration:none">Ouvrir mon compte</a></p>
+<p class="petit-txt">Un souci avec votre abonnement ? Écrivez à <a href="mailto:contact@hoplien.fr">contact@hoplien.fr</a>, nous répondons rapidement.</p>
+</div></div>''', robots="noindex,nofollow", sitemap=False)
+
 # Signaler
 page("/signaler/", "Signaler un lien Hoplien dangereux ou frauduleux", "Un lien hoplien.fr mène vers une arnaque, un virus ou un contenu illégal ? Signalez-le, nous l'examinons rapidement.", '''
 <div class="wrap hero">
