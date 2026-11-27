@@ -188,3 +188,8 @@ footer .wrap span:last-child{display:flex;gap:14px;flex-wrap:wrap}
 .err:empty{min-height:0;margin:0}
 .perso+.err{margin-top:10px}
 .petit-txt{font-size:14px;color:var(--gris);margin-top:12px}#code-f{margin-top:14px}
+.zone-sup{margin-top:40px;border-top:1px solid var(--trait);padding-top:16px;font-size:14px}
+.zone-sup summary{cursor:pointer;color:#5A6185}
+.zone-sup p{max-width:560px}
+.btn.rouge{background:#C62828;color:#fff}
+.btn.rouge:hover{background:#9E1E1E}

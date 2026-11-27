@@ -104,6 +104,7 @@ if(cpt){
       if(j.ok){ls("hop_t",j.t);m.textContent="";$("code-f").classList.add("cache");$("co-code").value="";hit("connecte");charger();return}
       m.textContent=j.raison==="code"?"Code incorrect."+(j.reste>0?" Encore "+j.reste+" essai"+(j.reste>1?"s":"")+".":""):j.raison==="essais"?"Trop d'essais. Demandez un nouveau code.":"Ce code a expiré. Demandez-en un nouveau.";
     }).catch(function(){b.disabled=false;b.textContent="Me connecter";m.textContent="Pas de connexion, réessayez."})};
+  $("sup-compte").onclick=function(){var b=this;if(b.dataset.ok!=="1"){b.dataset.ok="1";b.textContent="Je confirme : tout supprimer";return}b.disabled=true;post({action:"supprimer_compte",t:ls("hop_t")}).then(function(j){if(!j.ok)throw 0;ls("hop_t",null);ls("hop_liens",null);vueConnexion();toast("Compte supprimé. Vos données sont effacées.")}).catch(function(){b.disabled=false;toast("Erreur, réessayez ou écrivez à contact@hoplien.fr")})};
   $("deco").onclick=function(){ls("hop_t",null);vueConnexion();toast("Vous êtes déconnecté")};
   charger();
 }

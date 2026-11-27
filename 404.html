@@ -49,13 +49,24 @@ a{color:var(--bleu)}
 @media (max-width:640px){.trait i:nth-child(1){right:-40px}.trait i:nth-child(2){right:110px}}
 
 header,main,footer{position:relative;z-index:1}
-header{padding:22px 22px 0;max-width:640px;width:100%;margin:0 auto}
+header{padding:22px 22px 0;max-width:640px;width:100%;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.cta-h{background:var(--soleil);color:var(--encre);font:700 15px "Familjen Grotesk",sans-serif;text-decoration:none;padding:10px 14px;border-radius:12px;border:2px solid var(--encre);white-space:nowrap}
+.cta-h:hover{background:#fff}
 .logo{font-weight:700;font-size:24px;text-decoration:none;color:var(--encre)}
 .logo i{font-style:normal;color:var(--bleu);display:inline-block;transform:skewX(-14deg);margin:0 1px}
 main{flex:1;display:flex;flex-direction:column;justify-content:center;max-width:640px;width:100%;margin:0 auto;padding:22px}
 
 .carte{background:#fff;border:2px solid var(--encre);border-radius:28px;box-shadow:10px 10px 0 var(--encre);padding:28px}
-@media (max-width:480px){.carte{padding:22px;box-shadow:6px 6px 0 var(--encre)}}
+@media (max-width:480px){
+  header{padding:14px 16px 0}.logo{font-size:21px}.cta-h{font-size:14px;padding:8px 11px}
+  main{justify-content:flex-start;padding:14px 16px}
+  .carte{padding:18px;box-shadow:6px 6px 0 var(--encre)}
+  .vers{margin-bottom:10px;font-size:14px}.ico{width:48px;height:48px}.url{margin-bottom:14px}
+  .decompte{margin-bottom:14px;gap:14px}.anneau,.anneau svg{width:60px;height:60px}.chiffre{font-size:24px}
+  .decompte p{font-size:14px}.decompte p b{font-size:17px}
+  .btn{padding:13px 18px}.sur{margin-top:14px;padding-top:12px;font-size:13px}
+  .pub{margin-top:16px;padding:16px}.pub p b{font-size:18px}.pub a{width:100%;text-align:center}
+}
 .vers{margin:0 0 14px;color:var(--gris);font-weight:700;font-size:15px}
 .cible{display:flex;align-items:center;gap:16px;margin:0 0 10px;min-width:0}
 .ico{width:60px;height:60px;flex-shrink:0;border-radius:16px;background:var(--ciel);display:grid;place-items:center;border:2px solid var(--trait)}
@@ -112,7 +123,7 @@ html.attente .v-attente,html.go .v-go,html.pause .v-go,html.perdu .v-perdu,html.
 </head>
 <body>
 <div class="trait" aria-hidden="true"><i></i><i></i></div>
-<header><a class="logo" href="/">hop<i>/</i>lien</a></header>
+<header><a class="logo" href="/">hop<i>/</i>lien</a><a class="cta-h" href="/?src=redirection-haut">Créer mon lien gratuit</a></header>
 <main>
   <div class="v v-attente" aria-live="polite"><div class="points" aria-hidden="true"><i></i><i></i><i></i></div><p>On vérifie le lien...</p></div>
 

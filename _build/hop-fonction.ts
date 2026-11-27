@@ -80,6 +80,8 @@ async function lireJeton(t: string) {
   if (!m || +m[2] < Date.now() / 1000) return null;
   const e = deb64u(m[1]).toLowerCase();
   if (!EMAIL.test(e) || (await sha(`hopc|${e}|${m[2]}|${SECRET}`)).slice(0, 32) !== m[3]) return null;
+  const { data: sup } = await sb.from("hop_supprimes").select("at").eq("email_hash", await sha("hope|" + e)).maybeSingle();
+  if (sup && (+m[2] - 180 * 86400) * 1000 <= new Date(sup.at).getTime()) return null;
   return e;
 }
 function cle() { const a = new Uint8Array(12); crypto.getRandomValues(a); return [...a].map((x) => x.toString(16).padStart(2, "0")).join(""); }
@@ -159,6 +161,19 @@ Deno.serve(async (req) => {
     await sb.from("hop_codes").delete().eq("email", em);
     await sb.from("hop_comptes").upsert({ email: em, last_login: new Date().toISOString() }, { onConflict: "email" });
     return J({ ok: true, t: await jeton(em) });
+  }
+  if (b.action === "supprimer_compte") {
+    const em = await lireJeton(b.t);
+    if (!em) return J({ ok: false, raison: "jeton" }, 401);
+    const { data: ls } = await sb.from("hop_links").select("code").eq("compte", em);
+    const codes = (ls || []).map((x) => x.code);
+    if (codes.length) { await sb.from("hop_clicks").delete().in("code", codes); await sb.from("hop_links").delete().in("code", codes); }
+    const eh = await sha("hope|" + em);
+    await sb.from("hop_codes").delete().eq("email", em);
+    await sb.from("hop_envois").delete().eq("email_hash", eh);
+    await sb.from("hop_comptes").delete().eq("email", em);
+    await sb.from("hop_supprimes").upsert({ email_hash: eh, at: new Date().toISOString() }, { onConflict: "email_hash" });
+    return J({ ok: true, liens: codes.length });
   }
   if (b.action === "moi" || b.action === "supprimer") {
     const em = await lireJeton(b.t);

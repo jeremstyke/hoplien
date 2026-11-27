@@ -202,6 +202,10 @@ page("/compte/", "Mon compte Hoplien : mes liens courts et leurs clics", "Retrou
     <p class="chapo"><span id="moi-email"></span>. <span id="moi-tot"></span>.</p>
     <p><a class="btn" href="{R}" style="display:inline-block;text-decoration:none">Raccourcir un nouveau lien</a> <button class="btn clair" id="deco" type="button">Se déconnecter</button></p>
     <ul class="tableau" id="moi-l"></ul>
+    <details class="zone-sup"><summary>Supprimer mon compte</summary>
+      <p>Votre compte, votre adresse e-mail et <b>tous vos liens courts</b> sont effacés définitivement. Les liens déjà partagés cesseront de fonctionner. Cette action ne peut pas être annulée.</p>
+      <button class="btn rouge" id="sup-compte" type="button">Supprimer définitivement mon compte</button>
+    </details>
   </div>
 </div>''', robots="noindex,follow")
 
@@ -242,7 +246,7 @@ page("/mentions-legales/", "Mentions légales et confidentialité : Hoplien", "M
 <h2>Éditeur</h2><p>Hoplien est édité par Jérémy Dacier-Jury, 9 passage des Tisserands, 38790 Charantonnay. Contact : <a href="mailto:contact@hoplien.fr">contact@hoplien.fr</a>.</p>
 <h2>Hébergement</h2><p>Site servi par Cloudflare, Inc. (101 Townsend St, San Francisco, CA 94107, États-Unis) et GitHub, Inc. Base de données hébergée dans l'Union européenne par Supabase.</p>
 <h2>Utilisation du service</h2><p>Hoplien permet de raccourcir des liens. Il est interdit de l'utiliser pour des arnaques, de l'hameçonnage, des logiciels malveillants, du spam, des contenus illégaux ou pour masquer la destination d'un lien de façon trompeuse. Tout lien de ce type est bloqué ou supprimé, sans préavis. Vous pouvez <a href="{R}signaler/">signaler un lien</a> à tout moment.</p>
-<h2>Données personnelles</h2><p>Quand vous créez un lien, nous enregistrons le lien d'origine, la date et une empreinte chiffrée de votre adresse IP (qui ne permet pas de la retrouver), pour limiter les abus. Si vous créez un compte, nous gardons votre adresse e-mail pour vous envoyer vos codes de connexion, et rien d'autre. Pour les clics, nous comptons seulement leur nombre par jour : nous n'enregistrons pas l'adresse IP ni l'identité des personnes qui cliquent. Vous pouvez supprimer vos liens depuis votre compte, et demander la suppression de votre compte en écrivant à <a href="mailto:contact@hoplien.fr">contact@hoplien.fr</a>.</p>
+<h2>Données personnelles</h2><p>Quand vous créez un lien, nous enregistrons le lien d'origine, la date et une empreinte chiffrée de votre adresse IP (qui ne permet pas de la retrouver), pour limiter les abus. Si vous créez un compte, nous gardons votre adresse e-mail pour vous envoyer vos codes de connexion, et rien d'autre. Pour les clics, nous comptons seulement leur nombre par jour : nous n'enregistrons pas l'adresse IP ni l'identité des personnes qui cliquent. Vous pouvez supprimer vos liens depuis votre compte, et supprimer vous-même votre compte à tout moment (en bas de la page <a href="{R}compte/">Mon compte</a>) : votre adresse e-mail et tous vos liens sont alors effacés immédiatement. Vous pouvez aussi écrire à <a href="mailto:contact@hoplien.fr">contact@hoplien.fr</a> pour exercer vos droits d'accès, de rectification ou d'effacement (RGPD).</p>
 <h2>Mesure d'audience</h2><p>Nous mesurons l'audience du site de façon anonyme (pages vues), sans cookie publicitaire.</p>
 </article></div>''')
 
