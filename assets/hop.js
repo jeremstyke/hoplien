@@ -71,15 +71,13 @@ if(sg){sg.onsubmit=function(e){e.preventDefault();var c=sg.querySelector("input"
 // Compte
 var cpt=$("compte");
 if(cpt){
-  var hm=location.hash.match(/t=([A-Za-z0-9_.-]+)/);
-  if(hm){ls("hop_t",hm[1]);history.replaceState(null,"",location.pathname)}
   function vueConnexion(){$("v-co").classList.remove("cache");$("v-moi").classList.add("cache")}
   function barres(j){var h="",d=new Date(),max=1,vals=[];for(var i=13;i>=0;i--){var x=new Date(d.getTime()-i*864e5),k=x.toISOString().slice(0,10),v=j[k]||0;vals.push(v);if(v>max)max=v}vals.forEach(function(v){h+='<i style="height:'+Math.max(4,Math.round(v/max*100))+'%" title="'+v+' clic'+(v>1?"s":"")+'"></i>'});return h}
   function charger(){
     var t=ls("hop_t");if(!t){vueConnexion();return}
     $("v-moi").classList.remove("cache");$("v-co").classList.add("cache");$("moi-l").innerHTML='<li>Chargement...</li>';
     post({action:"moi",t:t,liens:liens().map(function(x){return{code:x.code,cle:x.cle}})}).then(function(j){
-      if(!j.ok){ls("hop_t",null);vueConnexion();$("co-msg").textContent="Votre connexion a expiré. Recevez un nouveau lien.";return}
+      if(!j.ok){ls("hop_t",null);vueConnexion();$("co-msg").textContent="Votre connexion a expiré. Recevez un nouveau code.";return}
       $("moi-email").textContent=j.email;var ul=$("moi-l");ul.innerHTML="";
       var tot=j.liens.reduce(function(s,x){return s+x.clicks},0);$("moi-tot").textContent=j.liens.length+" lien"+(j.liens.length>1?"s":"")+", "+tot+" clic"+(tot>1?"s":"")+" au total";
       if(!j.liens.length){ul.innerHTML='<li class="vide">Aucun lien pour l\'instant. <a href="../">Raccourcissez votre premier lien</a>.</li>';return}
@@ -90,10 +88,22 @@ if(cpt){
         ul.appendChild(li)});
     }).catch(function(){$("moi-l").innerHTML='<li>Pas de connexion, rechargez la page.</li>'});
   }
-  $("co-f").onsubmit=function(e){e.preventDefault();var em=$("co-email").value.trim(),b=this.querySelector("button"),m=$("co-msg");
+  var emCo="";
+  $("co-f").onsubmit=function(e){e.preventDefault();var em=$("co-email").value.trim().toLowerCase(),b=this.querySelector("button"),m=$("co-msg");
     if(!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(em)){m.textContent="Cette adresse n'a pas l'air valide.";return}
     b.disabled=true;b.textContent="Envoi...";
-    post({action:"connexion",email:em}).then(function(j){b.disabled=false;b.textContent="Recevoir mon lien";m.textContent=j.ok?"C'est envoyé ! Ouvrez l'e-mail sur cet appareil et cliquez sur le bouton. Pensez à regarder dans les indésirables.":j.raison==="limite"?"Trop de demandes. Réessayez dans une heure.":"L'envoi n'a pas marché, réessayez.";if(j.ok)hit("connexion")}).catch(function(){b.disabled=false;b.textContent="Recevoir mon lien";m.textContent="Pas de connexion, réessayez."})};
+    post({action:"connexion",email:em}).then(function(j){b.disabled=false;b.textContent="Recevoir mon code";
+      if(j.ok){emCo=em;m.textContent="Code envoyé à "+em+". Entrez-le ci-dessous (valable 15 minutes).";$("code-f").classList.remove("cache");$("co-code").focus();hit("connexion")}
+      else m.textContent=j.raison==="limite"?"Trop de demandes. Réessayez dans une heure.":"L'envoi n'a pas marché, réessayez.";
+    }).catch(function(){b.disabled=false;b.textContent="Recevoir mon code";m.textContent="Pas de connexion, réessayez."})};
+  $("co-code").oninput=function(){this.value=this.value.replace(/\D/g,"").slice(0,6);if(this.value.length===6)$("code-f").requestSubmit()};
+  $("code-f").onsubmit=function(e){e.preventDefault();var c=$("co-code").value,b=this.querySelector("button"),m=$("co-msg");
+    if(c.length!==6){m.textContent="Le code fait 6 chiffres.";return}
+    b.disabled=true;b.textContent="Vérification...";
+    post({action:"verifier",email:emCo,code:c}).then(function(j){b.disabled=false;b.textContent="Me connecter";
+      if(j.ok){ls("hop_t",j.t);m.textContent="";$("code-f").classList.add("cache");$("co-code").value="";hit("connecte");charger();return}
+      m.textContent=j.raison==="code"?"Code incorrect."+(j.reste>0?" Encore "+j.reste+" essai"+(j.reste>1?"s":"")+".":""):j.raison==="essais"?"Trop d'essais. Demandez un nouveau code.":"Ce code a expiré. Demandez-en un nouveau.";
+    }).catch(function(){b.disabled=false;b.textContent="Me connecter";m.textContent="Pas de connexion, réessayez."})};
   $("deco").onclick=function(){ls("hop_t",null);vueConnexion();toast("Vous êtes déconnecté")};
   charger();
 }

@@ -187,3 +187,4 @@ article .chapo{font-size:19px;color:var(--gris)}
 footer .wrap span:last-child{display:flex;gap:14px;flex-wrap:wrap}
 .err:empty{min-height:0;margin:0}
 .perso+.err{margin-top:10px}
+.petit-txt{font-size:14px;color:var(--gris);margin-top:12px}#code-f{margin-top:14px}

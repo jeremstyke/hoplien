@@ -29,14 +29,20 @@
 <div class="wrap hero" id="compte">
   <div id="v-co">
     <h1>Suivez vos liens<span class="slash">/</span></h1>
-    <p class="chapo">Un compte gratuit, sans mot de passe : entrez votre e-mail, vous recevez un lien de connexion. Vous pourrez choisir le nom de vos liens (hoplien.fr/soldes-noel) et suivre leurs clics, jour par jour.</p>
+    <p class="chapo">Un compte gratuit, sans mot de passe : entrez votre e-mail, vous recevez un code à 6 chiffres. Vous pourrez choisir le nom de vos liens (hoplien.fr/soldes-noel) et suivre leurs clics, jour par jour.</p>
     <form class="outil" id="co-f">
       <label for="co-email" class="sr">Votre e-mail</label>
       <input id="co-email" type="email" inputmode="email" autocomplete="email" placeholder="vous@exemple.fr">
-      <button class="btn" type="submit">Recevoir mon lien</button>
+      <button class="btn" type="submit">Recevoir mon code</button>
+    </form>
+    <form class="outil cache" id="code-f" autocomplete="off">
+      <label for="co-code" class="sr">Code reçu par e-mail</label>
+      <input id="co-code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="Code à 6 chiffres">
+      <button class="btn" type="submit">Me connecter</button>
     </form>
     <p class="err" id="co-msg" role="status" style="color:var(--encre)"></p>
     <ul class="rassure"><li>Gratuit, sans mot de passe</li><li>Les liens créés sur cet appareil s'ajoutent tout seuls</li><li>Aucune pub par e-mail</li></ul>
+    <p class="petit-txt">Les codes sont envoyés par CVLibre (nepasrepondre@cvlibre.com), le service frère de Hoplien. Pensez à regarder dans les indésirables.</p>
   </div>
   <div id="v-moi" class="cache">
     <h1>Mes liens</h1>

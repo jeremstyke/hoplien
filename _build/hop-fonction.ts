@@ -84,11 +84,13 @@ async function lireJeton(t: string) {
 }
 function cle() { const a = new Uint8Array(12); crypto.getRandomValues(a); return [...a].map((x) => x.toString(16).padStart(2, "0")).join(""); }
 async function envoyer(to: string, sujet: string, html: string, text: string) {
-  const { data } = await sb.from("tm_cfg").select("v").eq("k", "resend_qoaq").maybeSingle();
-  if (!data?.v) return false;
-  for (const from of ["Hoplien <nepasrepondre@hoplien.fr>", "Hoplien <hoplien@qui-offre-a-qui.fr>"]) {
+  const { data } = await sb.from("tm_cfg").select("k,v").in("k", ["resend_cvlibre", "resend_qoaq"]);
+  const cles: Record<string, string> = {}; (data || []).forEach((x: any) => { cles[x.k] = x.v; });
+  const essais: [string, string][] = [["resend_cvlibre", "Hoplien <nepasrepondre@cvlibre.com>"], ["resend_qoaq", "Hoplien <nepasrepondre@qui-offre-a-qui.fr>"]];
+  for (const [k, from] of essais) {
+    if (!cles[k]) continue;
     try {
-      const r = await fetch("https://api.resend.com/emails", { method: "POST", headers: { Authorization: `Bearer ${data.v}`, "Content-Type": "application/json" }, body: JSON.stringify({ from, to: [to], subject: sujet, html, text }) });
+      const r = await fetch("https://api.resend.com/emails", { method: "POST", headers: { Authorization: `Bearer ${cles[k]}`, "Content-Type": "application/json" }, body: JSON.stringify({ from, to: [to], subject: sujet, html, text }) });
       if (r.ok) return true;
       console.log("resend", from, (await r.text()).slice(0, 200));
     } catch (e) { console.log("resend", String(e).slice(0, 200)); }
@@ -138,10 +140,25 @@ Deno.serve(async (req) => {
     const { count: ne } = await sb.from("hop_envois").select("id", { count: "exact", head: true }).eq("email_hash", eh).gte("at", dep);
     if ((ni || 0) >= 8 || (ne || 0) >= 3) return J({ ok: false, raison: "limite" }, 429);
     await sb.from("hop_envois").insert({ email_hash: eh, ip_hash: ipH });
-    const url = `${SITE}/compte/#t=${await jeton(em)}`;
-    const html = `<!doctype html><html lang="fr"><body style="margin:0;background:#EDF1FF"><div style="font-family:Arial,Helvetica,sans-serif;max-width:520px;margin:0 auto;background:#fff;color:#12173A;padding:28px 24px"><p style="margin:0 0 18px;font-size:22px;font-weight:bold">hop<span style="color:#2F4BFF">/</span>lien</p><h1 style="font-size:22px;margin:0 0 12px">Votre lien de connexion</h1><p style="font-size:15px;line-height:1.5;margin:0 0 20px">Cliquez sur le bouton pour ouvrir votre compte Hoplien : vous y retrouvez tous vos liens courts et leurs clics. Pas de mot de passe à retenir.</p><p style="margin:0 0 24px"><a href="${url}" style="display:inline-block;background:#2F4BFF;color:#fff;text-decoration:none;font-weight:bold;padding:14px 22px;border-radius:12px">Ouvrir mon compte</a></p><p style="font-size:13px;color:#5A6185;line-height:1.5;margin:0">Ce lien reste valable 6 mois sur l'appareil où vous l'ouvrez. Vous n'avez rien demandé ? Ignorez ce message : sans clic, rien ne se passe.</p><p style="font-size:12px;color:#5A6185;margin:16px 0 0">Cet e-mail est envoyé automatiquement, merci de ne pas y répondre.</p></div></body></html>`;
-    const ok = await envoyer(em, "Votre lien de connexion Hoplien", html, `Ouvrez votre compte Hoplien : ${url}\n\nVous n'avez rien demandé ? Ignorez ce message.\n\nE-mail automatique, merci de ne pas y répondre.`);
+    const code = String(100000 + (crypto.getRandomValues(new Uint32Array(1))[0] % 900000));
+    await sb.from("hop_codes").upsert({ email: em, code_hash: await sha(`hopk|${em}|${code}|${SECRET}`), expire: new Date(Date.now() + 15 * 60e3).toISOString(), essais: 0 }, { onConflict: "email" });
+    const html = `<!doctype html><html lang="fr"><body style="margin:0;background:#EDF1FF"><div style="font-family:Arial,Helvetica,sans-serif;max-width:520px;margin:0 auto;background:#fff;color:#12173A;padding:28px 24px"><p style="margin:0 0 18px;font-size:22px;font-weight:bold">hop<span style="color:#2F4BFF">/</span>lien</p><h1 style="font-size:22px;margin:0 0 12px">Votre code de connexion</h1><p style="font-size:15px;line-height:1.5;margin:0 0 16px">Entrez ce code sur Hoplien pour ouvrir votre compte :</p><p style="font-size:36px;font-weight:bold;letter-spacing:8px;margin:0 0 16px;color:#2F4BFF">${code}</p><p style="font-size:13px;color:#5A6185;line-height:1.5;margin:0">Ce code est valable 15 minutes. Vous n'avez rien demandé ? Ignorez ce message : sans le code, personne ne peut entrer.</p><p style="font-size:12px;color:#5A6185;margin:16px 0 0">Hoplien, raccourcisseur de liens gratuit (hoplien.fr), un service de l'éditeur de CVLibre. Cet e-mail est envoyé automatiquement, merci de ne pas y répondre.</p></div></body></html>`;
+    const ok = await envoyer(em, `${code} : votre code de connexion Hoplien`, html, `Votre code de connexion Hoplien : ${code}\n\nValable 15 minutes. Vous n'avez rien demandé ? Ignorez ce message.\n\nE-mail automatique, merci de ne pas y répondre.`);
     return J({ ok });
+  }
+  if (b.action === "verifier") {
+    const em = String(b.email || "").trim().toLowerCase().slice(0, 254);
+    const code = String(b.code || "").replace(/\D/g, "");
+    const { data: c } = await sb.from("hop_codes").select("code_hash,expire,essais").eq("email", em).maybeSingle();
+    if (!c || new Date(c.expire).getTime() < Date.now()) return J({ ok: false, raison: "expire" }, 400);
+    if (c.essais >= 5) return J({ ok: false, raison: "essais" }, 429);
+    if ((await sha(`hopk|${em}|${code}|${SECRET}`)) !== c.code_hash) {
+      await sb.from("hop_codes").update({ essais: c.essais + 1 }).eq("email", em);
+      return J({ ok: false, raison: "code", reste: 4 - c.essais }, 400);
+    }
+    await sb.from("hop_codes").delete().eq("email", em);
+    await sb.from("hop_comptes").upsert({ email: em, last_login: new Date().toISOString() }, { onConflict: "email" });
+    return J({ ok: true, t: await jeton(em) });
   }
   if (b.action === "moi" || b.action === "supprimer") {
     const em = await lireJeton(b.t);

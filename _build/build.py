@@ -177,14 +177,20 @@ page("/compte/", "Mon compte Hoplien : mes liens courts et leurs clics", "Retrou
 <div class="wrap hero" id="compte">
   <div id="v-co">
     <h1>Suivez vos liens<span class="slash">/</span></h1>
-    <p class="chapo">Un compte gratuit, sans mot de passe : entrez votre e-mail, vous recevez un lien de connexion. Vous pourrez choisir le nom de vos liens (hoplien.fr/soldes-noel) et suivre leurs clics, jour par jour.</p>
+    <p class="chapo">Un compte gratuit, sans mot de passe : entrez votre e-mail, vous recevez un code à 6 chiffres. Vous pourrez choisir le nom de vos liens (hoplien.fr/soldes-noel) et suivre leurs clics, jour par jour.</p>
     <form class="outil" id="co-f">
       <label for="co-email" class="sr">Votre e-mail</label>
       <input id="co-email" type="email" inputmode="email" autocomplete="email" placeholder="vous@exemple.fr">
-      <button class="btn" type="submit">Recevoir mon lien</button>
+      <button class="btn" type="submit">Recevoir mon code</button>
+    </form>
+    <form class="outil cache" id="code-f" autocomplete="off">
+      <label for="co-code" class="sr">Code reçu par e-mail</label>
+      <input id="co-code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="Code à 6 chiffres">
+      <button class="btn" type="submit">Me connecter</button>
     </form>
     <p class="err" id="co-msg" role="status" style="color:var(--encre)"></p>
     <ul class="rassure"><li>Gratuit, sans mot de passe</li><li>Les liens créés sur cet appareil s'ajoutent tout seuls</li><li>Aucune pub par e-mail</li></ul>
+    <p class="petit-txt">Les codes sont envoyés par CVLibre (nepasrepondre@cvlibre.com), le service frère de Hoplien. Pensez à regarder dans les indésirables.</p>
   </div>
   <div id="v-moi" class="cache">
     <h1>Mes liens</h1>
@@ -230,7 +236,7 @@ page("/mentions-legales/", "Mentions légales et confidentialité : Hoplien", "M
 <h2>Éditeur</h2><p>Hoplien est édité par Jérémy Dacier-Jury, 9 passage des Tisserands, 38790 Charantonnay. Contact : contact@cvlibre.com.</p>
 <h2>Hébergement</h2><p>Site servi par Cloudflare, Inc. (101 Townsend St, San Francisco, CA 94107, États-Unis) et GitHub, Inc. Base de données hébergée dans l'Union européenne par Supabase.</p>
 <h2>Utilisation du service</h2><p>Hoplien permet de raccourcir des liens. Il est interdit de l'utiliser pour des arnaques, de l'hameçonnage, des logiciels malveillants, du spam, des contenus illégaux ou pour masquer la destination d'un lien de façon trompeuse. Tout lien de ce type est bloqué ou supprimé, sans préavis. Vous pouvez <a href="{R}signaler/">signaler un lien</a> à tout moment.</p>
-<h2>Données personnelles</h2><p>Quand vous créez un lien, nous enregistrons le lien d'origine, la date et une empreinte chiffrée de votre adresse IP (qui ne permet pas de la retrouver), pour limiter les abus. Si vous créez un compte, nous gardons votre adresse e-mail pour vous envoyer vos liens de connexion, et rien d'autre. Pour les clics, nous comptons seulement leur nombre par jour : nous n'enregistrons pas l'adresse IP ni l'identité des personnes qui cliquent. Vous pouvez supprimer vos liens depuis votre compte, et demander la suppression de votre compte en écrivant à contact@cvlibre.com.</p>
+<h2>Données personnelles</h2><p>Quand vous créez un lien, nous enregistrons le lien d'origine, la date et une empreinte chiffrée de votre adresse IP (qui ne permet pas de la retrouver), pour limiter les abus. Si vous créez un compte, nous gardons votre adresse e-mail pour vous envoyer vos codes de connexion, et rien d'autre. Pour les clics, nous comptons seulement leur nombre par jour : nous n'enregistrons pas l'adresse IP ni l'identité des personnes qui cliquent. Vous pouvez supprimer vos liens depuis votre compte, et demander la suppression de votre compte en écrivant à contact@cvlibre.com.</p>
 <h2>Mesure d'audience</h2><p>Nous mesurons l'audience du site de façon anonyme (pages vues), sans cookie publicitaire.</p>
 </article></div>''')
 
