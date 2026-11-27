@@ -45,7 +45,7 @@ def page(path, title, desc, body, robots="index,follow", schema=None, qr=False, 
 <footer>
   <div class="wrap">
     <span><b class="logo" style="font-size:18px;color:var(--encre)">hop<i>/</i>lien</b>, raccourcisseur de liens fait en France.</span>
-    <span><a href="{R}guides/">Guides</a> <a href="{R}mentions-legales/">Mentions légales</a> <a href="{R}signaler/">Signaler un abus</a></span>
+    <span><a href="{R}guides/">Guides</a> <a href="{R}mentions-legales/">Mentions légales</a> <a href="{R}signaler/">Signaler un abus</a> <a href="mailto:contact@hoplien.fr">Contact</a></span>
   </div>
 </footer>
 <div class="toast" id="toast" role="status"></div>
@@ -100,6 +100,7 @@ FAQ = [
  ("Mes liens courts expirent-ils ?", "Non. Un lien créé reste actif, sauf s'il mène vers un site dangereux ou s'il est signalé comme une arnaque."),
  ("Est-ce que vous mettez de la pub avant la redirection ?", "Jamais. Vos visiteurs arrivent directement sur votre page, sans écran d'attente."),
  ("Je peux créer un QR code avec mon lien ?", "Oui, en un clic après avoir raccourci votre lien, puis vous le téléchargez en image pour l'imprimer."),
+ ("Un problème, une question ?", "Écrivez-nous à contact@hoplien.fr, nous répondons rapidement."),
  ("Que deviennent les données de mes visiteurs ?", "Nous comptons seulement le nombre de clics par jour. Nous n'enregistrons ni l'adresse IP de vos visiteurs ni leur identité."),
 ]
 faq_html = "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in FAQ)
@@ -190,7 +191,7 @@ page("/compte/", "Mon compte Hoplien : mes liens courts et leurs clics", "Retrou
     </form>
     <p class="err" id="co-msg" role="status" style="color:var(--encre)"></p>
     <ul class="rassure"><li>Gratuit, sans mot de passe</li><li>Les liens créés sur cet appareil s'ajoutent tout seuls</li><li>Aucune pub par e-mail</li></ul>
-    <p class="petit-txt">Les codes sont envoyés par CVLibre (nepasrepondre@cvlibre.com), le service frère de Hoplien. Pensez à regarder dans les indésirables.</p>
+    <p class="petit-txt">Les codes sont envoyés par CVLibre (nepasrepondre@cvlibre.com), le service frère de Hoplien. Pensez à regarder dans les indésirables. Un souci ? Écrivez à <a href="mailto:contact@hoplien.fr">contact@hoplien.fr</a>.</p>
   </div>
   <div id="v-moi" class="cache">
     <h1>Mes liens</h1>
@@ -213,6 +214,7 @@ page("/signaler/", "Signaler un lien Hoplien dangereux ou frauduleux", "Un lien 
     <button class="btn" type="submit">Signaler ce lien</button>
     <p class="err" id="sig-msg" role="status" style="color:var(--encre)"></p>
   </form>
+  <p class="petit-txt">Une urgence ou une demande officielle ? Écrivez-nous à <a href="mailto:contact@hoplien.fr">contact@hoplien.fr</a>.</p>
 </div>''')
 
 # Lien bloqué et lien introuvable (servis par le Worker)
@@ -233,10 +235,10 @@ page("/introuvable/", "Lien introuvable : Hoplien", "Ce lien court n'existe pas.
 page("/mentions-legales/", "Mentions légales et confidentialité : Hoplien", "Mentions légales, données personnelles et conditions d'utilisation de Hoplien.", '''
 <div class="wrap hero"><article>
 <h1>Mentions légales</h1>
-<h2>Éditeur</h2><p>Hoplien est édité par Jérémy Dacier-Jury, 9 passage des Tisserands, 38790 Charantonnay. Contact : contact@cvlibre.com.</p>
+<h2>Éditeur</h2><p>Hoplien est édité par Jérémy Dacier-Jury, 9 passage des Tisserands, 38790 Charantonnay. Contact : <a href="mailto:contact@hoplien.fr">contact@hoplien.fr</a>.</p>
 <h2>Hébergement</h2><p>Site servi par Cloudflare, Inc. (101 Townsend St, San Francisco, CA 94107, États-Unis) et GitHub, Inc. Base de données hébergée dans l'Union européenne par Supabase.</p>
 <h2>Utilisation du service</h2><p>Hoplien permet de raccourcir des liens. Il est interdit de l'utiliser pour des arnaques, de l'hameçonnage, des logiciels malveillants, du spam, des contenus illégaux ou pour masquer la destination d'un lien de façon trompeuse. Tout lien de ce type est bloqué ou supprimé, sans préavis. Vous pouvez <a href="{R}signaler/">signaler un lien</a> à tout moment.</p>
-<h2>Données personnelles</h2><p>Quand vous créez un lien, nous enregistrons le lien d'origine, la date et une empreinte chiffrée de votre adresse IP (qui ne permet pas de la retrouver), pour limiter les abus. Si vous créez un compte, nous gardons votre adresse e-mail pour vous envoyer vos codes de connexion, et rien d'autre. Pour les clics, nous comptons seulement leur nombre par jour : nous n'enregistrons pas l'adresse IP ni l'identité des personnes qui cliquent. Vous pouvez supprimer vos liens depuis votre compte, et demander la suppression de votre compte en écrivant à contact@cvlibre.com.</p>
+<h2>Données personnelles</h2><p>Quand vous créez un lien, nous enregistrons le lien d'origine, la date et une empreinte chiffrée de votre adresse IP (qui ne permet pas de la retrouver), pour limiter les abus. Si vous créez un compte, nous gardons votre adresse e-mail pour vous envoyer vos codes de connexion, et rien d'autre. Pour les clics, nous comptons seulement leur nombre par jour : nous n'enregistrons pas l'adresse IP ni l'identité des personnes qui cliquent. Vous pouvez supprimer vos liens depuis votre compte, et demander la suppression de votre compte en écrivant à <a href="mailto:contact@hoplien.fr">contact@hoplien.fr</a>.</p>
 <h2>Mesure d'audience</h2><p>Nous mesurons l'audience du site de façon anonyme (pages vues), sans cookie publicitaire.</p>
 </article></div>''')
 
