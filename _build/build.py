@@ -29,7 +29,7 @@ def page(path, title, desc, body, robots="index,follow", schema=None, qr=False, 
 {ICON}
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/icon-32.png"><link rel="apple-touch-icon" href="/assets/icon-180.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#2F4BFF">
 {FONTS}
-<link rel="stylesheet" href="{R}assets/hop.css?v=2">
+<link rel="stylesheet" href="{R}assets/hop.css?v=3">
 {sch}
 </head>
 <body>
@@ -54,7 +54,7 @@ def page(path, title, desc, body, robots="index,follow", schema=None, qr=False, 
 </footer>
 <div class="toast" id="toast" role="status"></div>
 {f'<script src="{R}assets/qrcode.js"></script>' if qr else ''}
-<script src="{R}assets/hop.js?v=2"></script>
+<script src="{R}assets/hop.js?v=4"></script>
 </body>
 </html>
 '''
@@ -136,6 +136,7 @@ page("/", "Raccourcir un lien gratuitement : Hoplien, raccourcisseur d'URL fran√
   <h1>Un lien trop long ? Hop<span class="slash">/</span> il est court.</h1>
   <p class="chapo">Collez votre lien, il devient court, propre et facile √† partager. Gratuit, sans compte, fait en France.</p>
   {OUTIL}
+  <p class="compteur cache" id="compteur"></p>
 </div>
 <section class="blanc">
   <div class="wrap">
