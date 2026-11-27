@@ -12,9 +12,9 @@
 
 ## Pages utiles
 
-- [Raccourcir un lien Amazon : la méthode simple](https://hoplien.fr/guides/raccourcir-un-lien-amazon/): Un lien Amazon fait souvent 300 caractères. Voici comment le raccourcir en 2 secondes, et ce qu'il faut savoir si vous êtes partenaire Amazon.
-- [Créer un QR code gratuit qui ne s'arrête jamais](https://hoplien.fr/guides/creer-un-qr-code-gratuit/): Comment créer un QR code gratuit pour une affiche, un menu ou une carte de visite, sans abonnement caché ni QR code qui expire.
-- [Une alternative française et gratuite à Bitly](https://hoplien.fr/guides/alternative-francaise-a-bitly/): Bitly limite fortement son offre gratuite. Hoplien est un raccourcisseur français, gratuit, sans pub avant la redirection.
+- [Raccourcir un lien Amazon : la méthode simple (et les pièges à éviter)](https://hoplien.fr/guides/raccourcir-un-lien-amazon/): Un lien Amazon fait souvent plus de 300 caractères. Voici comment le nettoyer et le raccourcir en quelques secondes, et ce qu'il faut savoir si vous êtes partenaire Amazon.
+- [Créer un QR code gratuit qui ne s'arrête jamais (affiche, menu, carte de visite)](https://hoplien.fr/guides/creer-un-qr-code-gratuit/): Comment créer un QR code vraiment gratuit, sans abonnement caché ni QR code qui expire au bout de 14 jours, et comment bien l'imprimer sur une affiche, un menu ou une carte.
+- [Une alternative française et gratuite à Bitly : comparatif honnête](https://hoplien.fr/guides/alternative-francaise-a-bitly/): L'offre gratuite de Bitly est devenue très limitée. Comparatif clair entre Bitly et Hoplien, raccourcisseur français gratuit, pour choisir selon votre usage.
 - [Mentions légales](https://hoplien.fr/mentions-legales/)
 
 ## Contact

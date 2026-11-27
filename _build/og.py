@@ -79,10 +79,23 @@ PAGES = {
     "signaler": ("Signaler un lien dangereux", "Arnaque, faux site, virus : dites-le nous, le lien est examiné rapidement.", "hoplien.fr/signaler", "Sécurité"),
     "guides": ("Guides : liens courts et QR codes", "Tout pour partager vos liens plus simplement.", "hoplien.fr/guides", "Guides"),
     "mentions-legales": ("Mentions légales et confidentialité", "Aucune adresse IP des visiteurs enregistrée. Données hébergées en Europe.", "hoplien.fr", None),
-    "guides/raccourcir-un-lien-amazon": ("Raccourcir un lien Amazon", "De 300 caractères à un lien propre en 2 secondes.", "hoplien.fr/guides", "Guide"),
-    "guides/creer-un-qr-code-gratuit": ("Créer un QR code gratuit qui n'expire jamais", "Pour une affiche, un menu ou une carte de visite.", "hoplien.fr/guides", "Guide"),
-    "guides/alternative-francaise-a-bitly": ("Une alternative française et gratuite à Bitly", "Sans compte obligatoire, en français, liens vérifiés.", "hoplien.fr/guides", "Guide"),
 }
+import sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from guides import GUIDES as _G
+_SOUS = {
+    "raccourcir-un-lien-amazon": "De 300 caractères à un lien propre en quelques secondes.",
+    "creer-un-qr-code-gratuit": "Sans abonnement caché, pour une affiche, un menu ou une carte.",
+    "alternative-francaise-a-bitly": "Comparatif honnête : gratuit, en français, liens vérifiés.",
+    "verifier-un-lien-raccourci": "5 méthodes pour voir où il mène, et repérer les arnaques.",
+    "raccourcir-un-lien-youtube": "Lien court, démarrage à la bonne minute et QR code.",
+    "lien-en-bio-instagram-tiktok": "Un lien propre dans votre bio, et les clics jour par jour.",
+    "raccourcir-un-lien-pour-un-sms": "Moins de caractères, plus de confiance, des modèles prêts.",
+    "suivre-les-clics-d-un-lien": "Savoir combien de personnes cliquent, sans espionner personne.",
+    "nom-personnalise-pour-un-lien": "hoplien.fr/votre-nom, gratuit avec un compte.",
+}
+for _g in _G:
+    PAGES["guides/" + _g["slug"]] = (_g["court"], _SOUS.get(_g["slug"], ""), "hoplien.fr/guides", "Guide")
 if __name__ == "__main__":
     for slug, (t, s, p, e) in PAGES.items():
         f = os.path.join(A, "og.png") if not slug else os.path.join(A, "og", slug.replace("/", "-") + ".png")

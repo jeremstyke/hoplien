@@ -29,7 +29,7 @@ def page(path, title, desc, body, robots="index,follow", schema=None, qr=False, 
 {ICON}
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/icon-32.png"><link rel="apple-touch-icon" href="/assets/icon-180.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#2F4BFF">
 {FONTS}
-<link rel="stylesheet" href="{R}assets/hop.css?v=1">
+<link rel="stylesheet" href="{R}assets/hop.css?v=2">
 {sch}
 </head>
 <body>
@@ -54,7 +54,7 @@ def page(path, title, desc, body, robots="index,follow", schema=None, qr=False, 
 </footer>
 <div class="toast" id="toast" role="status"></div>
 {f'<script src="{R}assets/qrcode.js"></script>' if qr else ''}
-<script src="{R}assets/hop.js?v=1"></script>
+<script src="{R}assets/hop.js?v=2"></script>
 </body>
 </html>
 '''
@@ -110,35 +110,25 @@ FAQ = [
 faq_html = "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in FAQ)
 faq_schema = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQ]}
 
-GUIDES = [
- ("raccourcir-un-lien-amazon", "Raccourcir un lien Amazon : la méthode simple", "Un lien Amazon fait souvent 300 caractères. Voici comment le raccourcir en 2 secondes, et ce qu'il faut savoir si vous êtes partenaire Amazon.",
-  '''<p class="chapo">Un lien de produit Amazon traîne souvent des centaines de caractères inutiles : identifiants de recherche, mots-clés, numéros de session. Pour l'envoyer par message ou le mettre dans une story, mieux vaut le raccourcir.</p>
-<h2>Étape 1 : nettoyer le lien</h2>
-<p>Tout ce qui compte dans un lien Amazon, c'est le code produit qui suit <b>/dp/</b> (10 caractères, par exemple B0CXYZ1234). Le lien <b>amazon.fr/dp/B0CXYZ1234</b> mène exactement au même produit que la version de 300 caractères.</p>
-<h2>Étape 2 : le raccourcir avec Hoplien</h2>
-<p>Collez le lien (nettoyé ou non) dans la case en haut de <a href="{R}">la page d'accueil</a> et cliquez sur Raccourcir. Vous obtenez un lien du type hoplien.fr/ab3k9, facile à copier et à dicter.</p>
-<h2>Vous êtes partenaire Amazon ?</h2>
-<p>Attention : le programme Partenaires d'Amazon demande que les liens affiliés restent clairement identifiables comme des liens Amazon. Pour vos liens affiliés, utilisez le raccourcisseur officiel d'Amazon (amzn.to), disponible dans la barre SiteStripe quand vous êtes connecté à votre compte Partenaires. Hoplien convient pour les liens Amazon classiques, sans code affilié.</p>
-<h2>Pour aller plus loin</h2>
-<p>Avec un <a href="{R}compte/">compte Hoplien gratuit</a>, vous voyez combien de personnes ont cliqué sur chaque lien, jour par jour.</p>'''),
- ("creer-un-qr-code-gratuit", "Créer un QR code gratuit qui ne s'arrête jamais", "Comment créer un QR code gratuit pour une affiche, un menu ou une carte de visite, sans abonnement caché ni QR code qui expire.",
-  '''<p class="chapo">Beaucoup de sites proposent des QR codes « gratuits » qui cessent de fonctionner au bout de 14 jours, sauf à payer un abonnement. Avec Hoplien, le QR code mène à votre lien court, qui ne s'arrête pas.</p>
-<h2>Créer le QR code en 3 clics</h2>
-<ul><li>Collez votre lien dans la case de <a href="{R}">la page d'accueil</a> et cliquez sur Raccourcir.</li><li>Cliquez sur QR code.</li><li>Cliquez sur Télécharger : vous obtenez une image prête à imprimer.</li></ul>
-<h2>Bien l'imprimer</h2>
-<p>Gardez au moins 2 cm de côté sur un flyer, 3 cm sur une affiche vue de près, et laissez une marge blanche tout autour. Testez-le toujours avec votre téléphone avant l'impression.</p>
-<h2>Savoir si on le scanne</h2>
-<p>Chaque scan compte comme un clic sur votre lien court. Avec un <a href="{R}compte/">compte gratuit</a>, vous suivez le nombre de scans jour par jour : pratique pour savoir si une affiche marche.</p>'''),
- ("alternative-francaise-a-bitly", "Une alternative française et gratuite à Bitly", "Bitly limite fortement son offre gratuite. Hoplien est un raccourcisseur français, gratuit, sans pub avant la redirection.",
-  '''<p class="chapo">Bitly est le raccourcisseur le plus connu, mais son offre gratuite est devenue très limitée et tout se passe en anglais. Si vous cherchez une solution simple, en français, voici ce que propose Hoplien.</p>
-<h2>Ce qui est pareil</h2>
-<p>Un lien court en un clic, un QR code, et le nombre de clics sur chaque lien si vous créez un compte.</p>
-<h2>Ce qui change</h2>
-<ul><li>Pas besoin de compte pour raccourcir un lien.</li><li>Aucune pub : juste un aperçu de 5 secondes qui montre où mène le lien, avec un bouton pour y aller tout de suite.</li><li>Un site et une aide en français.</li><li>Chaque lien est vérifié pour éviter les arnaques, et tout le monde peut <a href="{R}signaler/">signaler un lien</a>.</li></ul>
-<h2>Ce que Hoplien ne fait pas encore</h2>
-<p>Les liens personnalisés (hoplien.fr/mon-mot) sont gratuits avec un <a href="{R}compte/">compte</a>. Les noms de domaine à votre marque ne sont pas encore disponibles. Pour la plupart des usages du quotidien, réseaux sociaux, messages, affiches, le lien court classique suffit.</p>
-<p><a class="btn" href="{R}" style="display:inline-block;text-decoration:none">Raccourcir un lien maintenant</a></p>'''),
-]
+import sys, re as _re
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from guides import GUIDES as _TOUS
+_PARIS = datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=1)
+JOUR = _PARIS.date().isoformat()
+GUIDES = [g for g in _TOUS if g["date"] <= JOUR]
+GPAR = {g["slug"]: g for g in GUIDES}
+MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"]
+def date_fr(iso):
+    y, m, d = map(int, iso.split("-")); return f"{d} {MOIS[m-1]} {y}"
+def slugid(t):
+    import unicodedata
+    t = unicodedata.normalize("NFD", _re.sub(r"<[^>]+>", "", t)).encode("ascii", "ignore").decode().lower()
+    return _re.sub(r"[^a-z0-9]+", "-", t).strip("-")[:60]
+def minutes(g):
+    n = len(_re.sub(r"<[^>]+>", " ", g["corps"] + " ".join(q + r for q, r in g["faq"])).split())
+    return max(3, round(n / 200))
+def carte_guide(g, R):
+    return f'<a class="gcarte" href="{R}guides/{g["slug"]}/"><img src="{R}assets/og/guides-{g["slug"]}.png" alt="" width="1200" height="630" loading="lazy"><span class="gc-t">{g["court"]}</span><span class="gc-d">{g["desc"]}</span><span class="gc-m">{minutes(g)} min de lecture</span></a>'
 
 # Accueil
 page("/", "Raccourcir un lien gratuitement : Hoplien, raccourcisseur d'URL français", "Raccourcissez un lien en 1 clic, gratuitement et sans inscription. QR code offert, aperçu de sécurité avant chaque redirection, liens vérifiés contre les arnaques.", f'''
@@ -173,7 +163,14 @@ page("/", "Raccourcir un lien gratuitement : Hoplien, raccourcisseur d'URL fran�
   <div class="wrap">
     <h2>Questions fréquentes</h2>
     {faq_html}
-    <div class="guides" aria-label="Guides">{"".join(f'<a href="guides/{s}/">{t.split(":")[0]}</a>' for s, t, d, b in GUIDES)}</div>
+  </div>
+</section>
+<section class="guides-zone">
+  <div class="wrap">
+    <h2>Nos guides</h2>
+    <p class="sous">Partager un lien, imprimer un QR code, éviter les arnaques : nos conseils pas à pas.</p>
+    <div class="gcartes">{"".join(carte_guide(g, "") for g in GUIDES[::-1][:3])}</div>
+    <p><a class="btn" href="guides/" style="display:inline-block;text-decoration:none">Voir tous les guides</a></p>
   </div>
 </section>''', schema=[faq_schema, {"@context": "https://schema.org", "@type": "WebApplication", "name": "Hoplien", "url": BASE + "/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Tous", "inLanguage": "fr", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}], qr=True)
 
@@ -251,16 +248,52 @@ page("/mentions-legales/", "Mentions légales et confidentialité : Hoplien", "M
 </article></div>''')
 
 # Guides
-for slug, titre, desc, corps in GUIDES:
-    page(f"/guides/{slug}/", titre, desc, f'''<div class="wrap hero"><article>
-<p class="fil"><a href="{{R}}">Hoplien</a> / <a href="{{R}}guides/">Guides</a></p>
-<h1>{titre}</h1>
+def page_guide(g):
+    corps = g["corps"]
+    sommaire = []
+    def _h2(m):
+        t = m.group(1); i = slugid(t); sommaire.append((i, _re.sub(r"<[^>]+>", "", t)))
+        return f'<h2 id="{i}">{t}</h2>'
+    corps = _re.sub(r"<h2>(.*?)</h2>", _h2, corps)
+    som = "".join(f'<li><a href="#{i}">{t}</a></li>' for i, t in sommaire) + '<li><a href="#questions">Questions fréquentes</a></li>'
+    faq = "".join(f"<details><summary>{q}</summary><p>{r}</p></details>" for q, r in g["faq"])
+    liees = [GPAR[x] for x in g["liees"] if x in GPAR and x != g["slug"]]
+    if len(liees) < 3:
+        liees += [x for x in GUIDES[::-1] if x["slug"] != g["slug"] and x not in liees][:3 - len(liees)]
+    lire = "".join(carte_guide(x, "{R}") for x in liees[:3])
+    maj = "Publié le " + date_fr(g["date"]) if g["maj"] == g["date"] else "Mis à jour le " + date_fr(g["maj"])
+    body = f"""<div class="g-tete"><div class="wrap">
+<p class="fil"><a href="{{R}}">Hoplien</a> <span aria-hidden="true">/</span> <a href="{{R}}guides/">Guides</a></p>
+<h1>{g["titre"]}</h1>
+<p class="chapo">{g["chapo"]}</p>
+<p class="g-meta">{maj}, {minutes(g)} min de lecture</p>
+</div></div>
+<div class="wrap g-grille">
+<article class="g-corps">
+<nav class="g-som" aria-label="Sommaire"><p>Dans ce guide</p><ol>{som}</ol></nav>
 {corps}
-<div class="encart"><p><b>Raccourcir un lien maintenant</b>, gratuitement et sans compte :</p><a class="btn" href="{{R}}" style="display:inline-block;text-decoration:none">Ouvrir Hoplien</a></div>
-</article></div>''', schema=[{"@context": "https://schema.org", "@type": "Article", "headline": titre, "description": desc, "inLanguage": "fr", "datePublished": "2026-11-27", "author": {"@type": "Organization", "name": "Hoplien"}}])
-page("/guides/", "Guides Hoplien : liens courts et QR codes", "Nos guides pour raccourcir un lien, créer un QR code et partager vos liens plus simplement.", '''<div class="wrap hero"><article>
-<h1>Guides</h1><p class="chapo">Tout pour partager vos liens plus simplement.</p>
-''' + "".join(f'<h2><a href="{s}/">{t}</a></h2><p>{d}</p>' for s, t, d, b in GUIDES) + "</article></div>")
+<h2 id="questions">Questions fréquentes</h2>
+{faq}
+</article>
+<aside class="g-cote">
+<div class="g-cta"><p class="g-cta-t">Raccourcir un lien</p><p>Gratuit, sans compte, QR code offert. Chaque lien est vérifié contre les arnaques.</p>
+<form action="{{R}}" method="get"><label class="cache-v" for="u-cote">Votre lien</label><input id="u-cote" name="u" type="text" inputmode="url" placeholder="Collez votre lien" required><button class="btn" type="submit">Raccourcir</button></form></div>
+</aside>
+</div>
+<section class="g-lire"><div class="wrap"><h2>À lire aussi</h2><div class="gcartes">{lire}</div></div></section>"""
+    url = f"{BASE}/guides/{g['slug']}/"
+    schema = [
+      {"@context": "https://schema.org", "@type": "Article", "headline": g["titre"], "description": g["desc"], "inLanguage": "fr", "datePublished": g["date"], "dateModified": g["maj"], "image": f"{BASE}/assets/og/guides-{g['slug']}.png", "mainEntityOfPage": url, "author": {"@type": "Organization", "name": "Hoplien", "url": BASE + "/"}, "publisher": {"@type": "Organization", "name": "Hoplien", "logo": {"@type": "ImageObject", "url": BASE + "/assets/icon-512.png"}}},
+      {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": r}} for q, r in g["faq"]]},
+      {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Hoplien", "item": BASE + "/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": BASE + "/guides/"}, {"@type": "ListItem", "position": 3, "name": g["court"], "item": url}]},
+    ]
+    page(f"/guides/{g['slug']}/", g["titre"], g["desc"], body, schema=schema)
+for g in GUIDES:
+    page_guide(g)
+page("/guides/", "Guides Hoplien : liens courts, QR codes et sécurité des liens", "Nos guides pas à pas pour raccourcir un lien, créer un QR code gratuit, suivre ses clics et repérer les liens d'arnaque.", """<div class="g-tete"><div class="wrap">
+<h1>Guides</h1><p class="chapo">Raccourcir un lien, imprimer un QR code, suivre ses clics, repérer une arnaque : nos conseils pas à pas, en français.</p>
+</div></div>
+<div class="wrap g-index"><div class="gcartes">""" + "".join(carte_guide(g, "{R}") for g in GUIDES[::-1]) + "</div></div>")
 
 open(os.path.join(ROOT, "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{BASE}{p}</loc><lastmod>{AUJ}</lastmod></url>\n" for p in pages) + "</urlset>\n")
 ROBOTS = """User-agent: *
@@ -292,7 +325,7 @@ Allow: /
 Sitemap: https://hoplien.fr/sitemap.xml
 """
 open(os.path.join(ROOT, "robots.txt"), "w").write(ROBOTS)
-LLMS = "# Hoplien\n\n> Hoplien (hoplien.fr) est un raccourcisseur de liens français, gratuit et sans inscription. Il transforme un long lien en lien court (hoplien.fr/ab3k9), crée un QR code téléchargeable, affiche un aperçu de 5 secondes sans pub qui montre la destination avant la redirection, et vérifie chaque lien contre les arnaques.\n\n## Fonctions\n\n- Raccourcir un lien gratuitement, sans compte : collez le lien sur https://hoplien.fr/\n- QR code gratuit, sans expiration, à télécharger en image\n- Compte gratuit sans mot de passe (code à 6 chiffres par e-mail) : nom personnalisé (hoplien.fr/soldes-noel), liste de ses liens et nombre de clics par jour\n- Anti-arnaque : sites dangereux, traceurs d'adresse IP et liens déjà raccourcis refusés ; signalement public des liens (https://hoplien.fr/signaler/)\n- Données hébergées dans l'Union européenne, aucune adresse IP des visiteurs enregistrée\n\n## Pages utiles\n\n" + "".join(f"- [{t}]({BASE}/guides/{s}/): {d}\n" for s, t, d, b in GUIDES) + "- [Mentions légales](https://hoplien.fr/mentions-legales/)\n\n## Contact\n\ncontact@hoplien.fr\n"
+LLMS = "# Hoplien\n\n> Hoplien (hoplien.fr) est un raccourcisseur de liens français, gratuit et sans inscription. Il transforme un long lien en lien court (hoplien.fr/ab3k9), crée un QR code téléchargeable, affiche un aperçu de 5 secondes sans pub qui montre la destination avant la redirection, et vérifie chaque lien contre les arnaques.\n\n## Fonctions\n\n- Raccourcir un lien gratuitement, sans compte : collez le lien sur https://hoplien.fr/\n- QR code gratuit, sans expiration, à télécharger en image\n- Compte gratuit sans mot de passe (code à 6 chiffres par e-mail) : nom personnalisé (hoplien.fr/soldes-noel), liste de ses liens et nombre de clics par jour\n- Anti-arnaque : sites dangereux, traceurs d'adresse IP et liens déjà raccourcis refusés ; signalement public des liens (https://hoplien.fr/signaler/)\n- Données hébergées dans l'Union européenne, aucune adresse IP des visiteurs enregistrée\n\n## Pages utiles\n\n" + "".join(f"- [{g['titre']}]({BASE}/guides/{g['slug']}/): {g['desc']}\n" for g in GUIDES) + "- [Mentions légales](https://hoplien.fr/mentions-legales/)\n\n## Contact\n\ncontact@hoplien.fr\n"
 open(os.path.join(ROOT, "llms.txt"), "w").write(LLMS)
 MANIF = {"name": "Hoplien", "short_name": "Hoplien", "description": "Raccourcisseur de liens gratuit", "start_url": "/", "display": "standalone", "background_color": "#EDF1FF", "theme_color": "#2F4BFF", "lang": "fr", "icons": [{"src": "/assets/icon-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "/assets/icon-512.png", "sizes": "512x512", "type": "image/png"}]}
 open(os.path.join(ROOT, "site.webmanifest"), "w").write(json.dumps(MANIF, ensure_ascii=False, indent=1))

@@ -36,6 +36,7 @@ if(f){
     L.slice(0,5).forEach(function(x){var li=document.createElement("li");li.innerHTML='<span><b>hoplien.fr/'+esc(x.code)+'</b> '+esc(x.url)+'</span><button class="btn petit clair" type="button">Copier</button>';li.querySelector("button").onclick=function(){copier("https://hoplien.fr/"+x.code,this)};ul.appendChild(li)});
   }
   mesLiens();
+  var pre=/[?&]u=([^&]+)/.exec(location.search);if(pre){try{$("url").value=decodeURIComponent(pre[1].replace(/\+/g," "));setTimeout(function(){f.requestSubmit?f.requestSubmit():f.onsubmit({preventDefault:function(){}})},50)}catch(e){}if(history.replaceState)history.replaceState(null,"",location.pathname)}
   var connecte=!!ls("hop_t");
   if(connecte){var cc=$("cta-compte");if(cc)cc.innerHTML='Connecté : vos liens et leurs clics sont dans <a href="compte/">votre compte</a>.';$("perso-info").textContent="Lettres, chiffres et tirets. Laissez vide pour un lien au hasard."}
   else{$("alias").disabled=true;$("perso").classList.add("off")}
