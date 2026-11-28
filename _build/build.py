@@ -55,7 +55,7 @@ def page(path, title, desc, body, robots="index,follow", schema=None, qr=False, 
 </footer>
 <div class="toast" id="toast" role="status"></div>
 {f'<script src="{R}assets/qrcode.js"></script>' if qr else ''}
-<script src="{R}assets/hop.js?v=19"></script>
+<script src="{R}assets/hop.js?v=20"></script>
 </body>
 </html>
 '''
@@ -278,7 +278,7 @@ page("/pro/", "Hoplien Pro : liens courts pour les professionnels", "Redirection
 page("/pro/bienvenue/", "Bienvenue dans Hoplien Pro", "Merci pour votre confiance.", '''
 <div class="g-tete"><div class="wrap">
 <h1>Merci, bienvenue dans Hoplien Pro</h1>
-<p class="chapo">Votre paiement est bien reçu. Votre compte Pro est validé à la main, sous 24 h : vous recevrez un e-mail dès qu'il est actif. Connectez-vous ensuite avec l'adresse e-mail utilisée pour le paiement.</p>
+<p class="chapo">Votre paiement est bien reçu. Votre compte Pro est validé à la main, sous 24 h : en attendant, votre compte affiche « en attente de validation », et vous recevrez un e-mail dès qu'il est actif. Pas encore connecté ? Ouvrez votre compte avec l'adresse e-mail utilisée pour le paiement.</p>
 <p><a class="btn" href="{R}compte/" style="display:inline-block;text-decoration:none">Ouvrir mon compte</a></p>
 <p class="petit-txt">Un souci avec votre abonnement ? Écrivez à <a href="mailto:contact@hoplien.fr">contact@hoplien.fr</a>, nous répondons rapidement.</p>
 </div></div>''', robots="noindex,nofollow", sitemap=False)

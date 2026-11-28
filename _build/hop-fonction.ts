@@ -189,6 +189,19 @@ Deno.serve(async (req) => {
     }
     return J({ ok: true, url: `https://txvrlvcxfnylnrpdrxtt.supabase.co/functions/v1/hop-mcp/k/${k}` });
   }
+  // Après un paiement 1TPE : le client signale son achat, son compte passe « en attente » jusqu'à la validation manuelle
+  if (b.action === "pro_demande") {
+    const em = await lireJeton(b.t);
+    if (!em) return J({ ok: false, raison: "jeton" }, 401);
+    const { data: k } = await sb.from("hop_comptes").select("pro_jusqu,pro_demande").eq("email", em).maybeSingle();
+    const dejaPro = !!k?.pro_jusqu && new Date(k.pro_jusqu).getTime() > Date.now();
+    const recent = !!k?.pro_demande && Date.now() - new Date(k.pro_demande).getTime() < 3600e3;
+    if (!recent) {
+      await sb.from("hop_comptes").upsert({ email: em, pro_demande: new Date().toISOString() }, { onConflict: "email" });
+      await alerte(`💳 Hoplien Pro : paiement à valider (${em})`, [`Compte : ${em}`, dejaPro ? "Déjà Pro : c'est sans doute un renouvellement." : "Compte gratuit pour l'instant.", "Vérifie la vente sur 1TPE, puis demande à Claude d'activer le compte Pro."]);
+    }
+    return J({ ok: true });
+  }
   if (b.action === "moi" || b.action === "supprimer") {
     const em = await lireJeton(b.t);
     if (!em) return J({ ok: false, raison: "jeton" }, 401);
@@ -200,9 +213,10 @@ Deno.serve(async (req) => {
       const rat = (Array.isArray(b.liens) ? b.liens.slice(0, 100) : []).filter((x: any) => /^[a-z0-9]{5}$/.test(x?.code) && /^[a-f0-9]{24}$/.test(x?.cle));
       for (const x of rat) await sb.from("hop_links").update({ compte: em }).eq("code", x.code).eq("cle", x.cle).is("compte", null);
     }
-    const { data: k } = await sb.from("hop_comptes").select("pro_jusqu").eq("email", em).maybeSingle();
+    const { data: k } = await sb.from("hop_comptes").select("pro_jusqu,pro_demande").eq("email", em).maybeSingle();
     const pro = !!k?.pro_jusqu && new Date(k.pro_jusqu).getTime() > Date.now();
-    return J({ ok: true, email: em, pro, pro_jusqu: pro ? k!.pro_jusqu : null, liens: await mesLiens(em) });
+    const attente = !!k?.pro_demande && Date.now() - new Date(k.pro_demande).getTime() < 30 * 864e5;
+    return J({ ok: true, email: em, pro, pro_jusqu: pro ? k!.pro_jusqu : null, pro_attente: attente && !pro, liens: await mesLiens(em) });
   }
 
   if (b.action !== "creer") return J({ ok: false }, 400);

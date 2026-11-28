@@ -145,7 +145,9 @@ if(cpt){
     $("v-moi").classList.remove("cache");$("v-co").classList.add("cache");$("moi-l").innerHTML='<li class="tb-vide"><span>Chargement de vos liens...</span></li>';
     post({action:"moi",t:t,liens:liens().map(function(x){return{code:x.code,cle:x.cle}})}).then(function(j){
       if(!j.ok){ls("hop_t",null);ls("hop_pro",null);vueConnexion();$("co-msg").textContent="Votre connexion a expiré. Recevez un nouveau code.";return}
-      ls("hop_pro",j.pro?"1":null);if(j.pro)LOGO_PRO=true;$("moi-email").textContent="Connecté avec "+j.email+(j.pro?" · Hoplien Pro jusqu'au "+new Date(j.pro_jusqu).toLocaleDateString("fr-FR"):"");DONNEES=j.liens||[];tout();
+      ls("hop_pro",j.pro?"1":null);if(j.pro){LOGO_PRO=true;ls("hop_pro_dem",null)}
+      if(!j.pro&&ls("hop_pro_dem")==="1"){post({action:"pro_demande",t:t});ls("hop_pro_dem",null);j.pro_attente=true}
+      $("moi-email").textContent="Connecté avec "+j.email+(j.pro?" · Hoplien Pro actif":j.pro_attente?" · Hoplien Pro : en attente de validation (sous 24 h)":"");DONNEES=j.liens||[];tout();
     }).catch(function(){$("moi-l").innerHTML='<li class="tb-vide"><span>Pas de connexion, rechargez la page.</span></li>'});
   }
   $("filtre").oninput=liste;$("tri").onchange=liste;
@@ -183,6 +185,8 @@ if(cpt){
 }
 
 // Compteur de liens : affiché seulement à partir de 1 000 liens (avant, il ferait l'effet inverse)
+// Page de remerciement après paiement : la demande Pro est envoyée tout de suite si le client est connecté, sinon à sa prochaine connexion
+(function(){if(location.pathname.indexOf("/pro/bienvenue")!==0)return;ls("hop_pro_dem","1");var t=ls("hop_t");if(t)post({action:"pro_demande",t:t}).then(function(j){if(j.ok)ls("hop_pro_dem",null)})})();
 (function(){var c=document.getElementById("compteur");if(!c)return;
 fetch("https://txvrlvcxfnylnrpdrxtt.supabase.co/rest/v1/rpc/hop_compteur",{method:"POST",headers:{apikey:KEY,"Content-Type":"application/json"},body:"{}"}).then(function(r){return r.json()}).then(function(n){n=+n;if(n>=1000||ls("aff_moi")==="1"){c.textContent=n.toLocaleString("fr-FR")+" liens raccourcis avec Hoplien";c.classList.remove("cache")}}).catch(function(){})})();
 
