@@ -1,9 +1,47 @@
 {
- "name": "Hoplien",
+ "id": "/",
+ "name": "Hoplien : raccourcisseur de liens",
  "short_name": "Hoplien",
- "description": "Raccourcisseur de liens gratuit",
- "start_url": "/",
+ "description": "Raccourcisseur de liens gratuit, QR codes et clics",
+ "start_url": "/?pwa=1",
+ "scope": "/",
  "display": "standalone",
+ "orientation": "portrait",
+ "categories": [
+  "utilities",
+  "productivity"
+ ],
+ "share_target": {
+  "action": "/",
+  "method": "GET",
+  "params": {
+   "title": "t",
+   "text": "x",
+   "url": "u"
+  }
+ },
+ "shortcuts": [
+  {
+   "name": "Mes liens",
+   "url": "/compte/",
+   "icons": [
+    {
+     "src": "/assets/icon-192.png",
+     "sizes": "192x192"
+    }
+   ]
+  },
+  {
+   "name": "Connecteur IA",
+   "url": "/ia/",
+   "icons": [
+    {
+     "src": "/assets/icon-192.png",
+     "sizes": "192x192"
+    }
+   ]
+  }
+ ],
  "background_color": "#EDF1FF",
  "theme_color": "#2F4BFF",
  "lang": "fr",

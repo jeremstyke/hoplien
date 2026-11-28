@@ -29,7 +29,7 @@ def page(path, title, desc, body, robots="index,follow", schema=None, qr=False, 
 {ICON}
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/icon-32.png"><link rel="apple-touch-icon" href="/assets/icon-180.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#2F4BFF">
 {FONTS}
-<link rel="stylesheet" href="{R}assets/hop.css?v=8">
+<link rel="stylesheet" href="{R}assets/hop.css?v=9">
 {sch}
 </head>
 <body>
@@ -55,7 +55,7 @@ def page(path, title, desc, body, robots="index,follow", schema=None, qr=False, 
 </footer>
 <div class="toast" id="toast" role="status"></div>
 {f'<script src="{R}assets/qrcode.js"></script>' if qr else ''}
-<script src="{R}assets/hop.js?v=8"></script>
+<script src="{R}assets/hop.js?v=9"></script>
 </body>
 </html>
 '''
@@ -139,6 +139,7 @@ page("/", "Raccourcir un lien gratuitement : Hoplien, raccourcisseur d'URL fran�
   <p class="chapo">Collez votre lien, il devient court, propre et facile à partager. Gratuit, sans compte, fait en France.</p>
   {OUTIL}
   <p class="compteur cache" id="compteur"></p>
+  <p class="install"><button class="btn petit clair cache" id="installer" type="button">Installer l'appli Hoplien</button><span class="cache petit-txt" id="installer-ios">Sur iPhone : touchez Partager, puis « Sur l'écran d'accueil » pour installer Hoplien. Vous pourrez ensuite raccourcir un lien depuis le menu Partager de vos applis.</span></p>
 </div>
 <section class="blanc">
   <div class="wrap">
@@ -473,6 +474,6 @@ Sitemap: https://hoplien.fr/sitemap.xml
 open(os.path.join(ROOT, "robots.txt"), "w").write(ROBOTS)
 LLMS = "# Hoplien\n\n> Hoplien (hoplien.fr) est un raccourcisseur de liens français, gratuit et sans inscription. Il transforme un long lien en lien court (hoplien.fr/ab3k9), crée un QR code téléchargeable, affiche un aperçu de 5 secondes sans pub qui montre la destination avant la redirection, et vérifie chaque lien contre les arnaques.\n\n## Fonctions\n\n- Raccourcir un lien gratuitement, sans compte : collez le lien sur https://hoplien.fr/\n- QR code gratuit, sans expiration, à télécharger en image\n- Compte gratuit sans mot de passe (code à 6 chiffres par e-mail) : nom personnalisé (hoplien.fr/soldes-noel), liste de ses liens et nombre de clics par jour\n- Anti-arnaque : sites dangereux, traceurs d'adresse IP et liens déjà raccourcis refusés ; signalement public des liens (https://hoplien.fr/signaler/)\n- Connecteur IA (MCP) pour Claude, ChatGPT et Le Chat : https://hoplien.fr/ia/ (adresse personnelle dans Mon compte, compte gratuit requis ; transport HTTP ; outils raccourcir_lien, qr_code, mes_liens)\n- Données hébergées dans l'Union européenne, aucune adresse IP des visiteurs enregistrée\n\n## Pages utiles\n\n" + "".join(f"- [{g['titre']}]({BASE}/guides/{g['slug']}/): {g['desc']}\n" for g in GUIDES) + "- [Mentions légales](https://hoplien.fr/mentions-legales/)\n\n## Contact\n\ncontact@hoplien.fr\n"
 open(os.path.join(ROOT, "llms.txt"), "w").write(LLMS)
-MANIF = {"name": "Hoplien", "short_name": "Hoplien", "description": "Raccourcisseur de liens gratuit", "start_url": "/", "display": "standalone", "background_color": "#EDF1FF", "theme_color": "#2F4BFF", "lang": "fr", "icons": [{"src": "/assets/icon-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "/assets/icon-512.png", "sizes": "512x512", "type": "image/png"}]}
+MANIF = {"id": "/", "name": "Hoplien : raccourcisseur de liens", "short_name": "Hoplien", "description": "Raccourcisseur de liens gratuit, QR codes et clics", "start_url": "/?pwa=1", "scope": "/", "display": "standalone", "orientation": "portrait", "categories": ["utilities", "productivity"], "share_target": {"action": "/", "method": "GET", "params": {"title": "t", "text": "x", "url": "u"}}, "shortcuts": [{"name": "Mes liens", "url": "/compte/", "icons": [{"src": "/assets/icon-192.png", "sizes": "192x192"}]}, {"name": "Connecteur IA", "url": "/ia/", "icons": [{"src": "/assets/icon-192.png", "sizes": "192x192"}]}], "background_color": "#EDF1FF", "theme_color": "#2F4BFF", "lang": "fr", "icons": [{"src": "/assets/icon-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "/assets/icon-512.png", "sizes": "512x512", "type": "image/png"}]}
 open(os.path.join(ROOT, "site.webmanifest"), "w").write(json.dumps(MANIF, ensure_ascii=False, indent=1))
 print("ok", len(pages), "pages")

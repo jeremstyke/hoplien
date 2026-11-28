@@ -36,7 +36,7 @@ if(f){
     L.slice(0,5).forEach(function(x){var li=document.createElement("li");li.innerHTML='<span><b>hoplien.fr/'+esc(x.code)+'</b> '+esc(x.url)+'</span><button class="btn petit clair" type="button">Copier</button>';li.querySelector("button").onclick=function(){copier("https://hoplien.fr/"+x.code,this)};ul.appendChild(li)});
   }
   mesLiens();
-  var pre=/[?&]u=([^&]+)/.exec(location.search);if(pre){try{$("url").value=decodeURIComponent(pre[1].replace(/\+/g," "));setTimeout(function(){f.requestSubmit?f.requestSubmit():f.onsubmit({preventDefault:function(){}})},50)}catch(e){}if(history.replaceState)history.replaceState(null,"",location.pathname)}
+  var pre=/[?&]u=([^&]+)/.exec(location.search)||/[?&]x=([^&]+)/.exec(location.search);if(pre){try{var pv=decodeURIComponent(pre[1].replace(/\+/g," "));var pm=/https?:\/\/\S+/.exec(pv);$("url").value=pm?pm[0]:pv;setTimeout(function(){f.requestSubmit?f.requestSubmit():f.onsubmit({preventDefault:function(){}})},50)}catch(e){}if(history.replaceState)history.replaceState(null,"",location.pathname)}
   var connecte=!!ls("hop_t");
   if(connecte){var cc=$("cta-compte");if(cc)cc.innerHTML='Connecté : vos liens et leurs clics sont dans <a href="compte/">votre compte</a>.';$("perso-info").textContent="Lettres, chiffres et tirets. Laissez vide pour un lien au hasard."}
   else{$("alias").disabled=true;$("perso").classList.add("off")}
@@ -167,4 +167,10 @@ if(iap&&ls("hop_t")){
 }
 // Retour vers /ia/ après connexion depuis cette page
 window.hopRetour=function(){if(/[?&]retour=ia/.test(location.search)){location.href="../ia/";return true}return false};
+// Appli installable (PWA)
+if("serviceWorker" in navigator)window.addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})});
+var invite=null,bi=$("installer");
+window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();invite=e;if(bi)bi.classList.remove("cache")});
+if(bi)bi.onclick=function(){if(!invite)return;invite.prompt();invite.userChoice.then(function(c){if(c.outcome==="accepted"){hit("pwa_installee");bi.classList.add("cache")}invite=null})};
+var ios=$("installer-ios");if(ios&&/iphone|ipad/i.test(navigator.userAgent)&&!navigator.standalone)ios.classList.remove("cache");
 })();

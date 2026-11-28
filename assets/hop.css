@@ -360,3 +360,4 @@ ol.pas li::before{content:counter(pas);position:absolute;left:14px;top:12px;widt
 pre.code{white-space:pre;overflow-x:auto;word-break:normal}
 .g-cta-bas{margin-top:32px;padding:20px;border-radius:16px;background:var(--blanc);border:2px solid var(--trait);display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .g-cta-bas p{margin:0}
+.install{text-align:center;margin:10px 0 0}.install .petit-txt{display:inline-block;max-width:420px}
