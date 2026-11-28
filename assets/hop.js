@@ -140,6 +140,11 @@ if(cpt){
       ul.appendChild(li)});
   }
   function tout(){chiffres(DONNEES);graph(DONNEES);liste()}
+  // Newsletter depuis le compte : inscription en un clic (adresse déjà vérifiée)
+  function nlCompte(on){var z=$("tb-nl");if(!z)return;z.classList.remove("cache");z.classList.toggle("inscrit",on);
+    $("tb-nl-t").innerHTML=on?"Vous recevez les nouveautés Hoplien.":"<b>Recevoir les nouveautés Hoplien ?</b> Nouvelles fonctions et astuces, 2 e-mails par mois au maximum.";
+    var b=$("tb-nl-b");b.textContent=on?"Se désinscrire":"Oui, je m'inscris";b.className=on?"btn petit clair":"btn petit";
+    b.onclick=function(){b.disabled=true;post({action:"nl_compte",t:ls("hop_t"),on:!on}).then(function(j){b.disabled=false;if(j.ok){nlCompte(j.nl);toast(j.nl?"Inscription confirmée":"Vous êtes désinscrit");if(j.nl)hit("lead","newsletter")}}).catch(function(){b.disabled=false})}}
   // Statistiques détaillées (Pro) : 12 mois, sources, appareils
   var NOMS_SRC={direct:"Accès direct",facebook:"Facebook",instagram:"Instagram",x:"X (Twitter)",linkedin:"LinkedIn",youtube:"YouTube",tiktok:"TikTok",pinterest:"Pinterest",whatsapp:"WhatsApp",telegram:"Telegram",google:"Google",moteur:"Autres moteurs",email:"E-mail"};
   var SP=null;
@@ -166,7 +171,7 @@ if(cpt){
       ls("hop_pro",j.pro?"1":null);if(j.pro){LOGO_PRO=true;ls("hop_pro_dem",null)}
       if(!j.pro&&ls("hop_pro_dem")==="1"){post({action:"pro_demande",t:t});ls("hop_pro_dem",null);j.pro_attente=true}
       if(ls("hop_suite")==="pro"){ls("hop_suite",null);location.href="/pro/#payer";return}
-      $("moi-email").textContent="Connecté avec "+j.email+(j.pro?" · Hoplien Pro actif":j.pro_attente?" · Hoplien Pro : en attente de validation (sous 24 h)":"");DONNEES=j.liens||[];tout();statsPro(j.pro||LOGO_PRO);
+      $("moi-email").textContent="Connecté avec "+j.email+(j.pro?" · Hoplien Pro actif":j.pro_attente?" · Hoplien Pro : en attente de validation (sous 24 h)":"");DONNEES=j.liens||[];tout();statsPro(j.pro||LOGO_PRO);nlCompte(!!j.nl);
     }).catch(function(){$("moi-l").innerHTML='<li class="tb-vide"><span>Pas de connexion, rechargez la page.</span></li>'});
   }
   $("filtre").oninput=liste;$("tri").onchange=liste;
@@ -210,6 +215,16 @@ if(cpt){
   if(t&&em){b.href="https://www.1tpe.net/checkout.php?u=juryjeremy&p=1";b.target="_blank";b.rel="noopener";b.textContent="Passer à Hoplien Pro";
     var q=document.getElementById("pro-qui");if(q)q.textContent="Compte qui passera en Pro : "+em+". Utilisez cette même adresse e-mail au moment du paiement."}
   else b.onclick=function(){ls("hop_suite","pro")}})();
+// Newsletter : formulaire (pied de page et page dédiée), confirmation et désinscription
+document.querySelectorAll(".nl-f").forEach(function(f){f.onsubmit=function(e){e.preventDefault();var i=f.querySelector("input"),b=f.querySelector("button"),m=f.querySelector(".nl-msg"),em=i.value.trim().toLowerCase();
+  if(!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(em)){m.textContent="Cette adresse n'a pas l'air valide.";return}
+  b.disabled=true;post({action:"nl_inscrire",email:em,src:f.dataset.src||"site"}).then(function(j){b.disabled=false;
+    m.textContent=j.deja?"Vous êtes déjà inscrit, merci !":j.ok?"Presque fini : cliquez sur le lien reçu par e-mail pour confirmer.":j.raison==="limite"?"Trop d'essais, réessayez dans une heure.":"Oups, réessayez dans un instant.";if(j.ok){i.value="";hit("lead","newsletter")}}).catch(function(){b.disabled=false;m.textContent="Pas de connexion, réessayez."})}});
+(function(){if(location.pathname.indexOf("/newsletter")!==0)return;var q=new URLSearchParams(location.search),c=q.get("c"),st=q.get("stop");if(!c&&!st)return;
+  var t=document.getElementById("nl-titre"),x=document.getElementById("nl-texte"),f=document.querySelector(".g-tete .nl-f");
+  post({action:c?"nl_confirmer":"nl_stop",j:c||st}).then(function(j){if(!j.ok){t.textContent="Lien expiré ou invalide";x.textContent="Inscrivez-vous de nouveau ci-dessous si besoin.";return}
+    if(f)f.classList.add("cache");if(c){t.textContent="C'est confirmé, merci !";x.textContent="Vous recevrez les nouveautés Hoplien, 2 e-mails par mois au maximum. Un lien de désinscription est dans chaque e-mail."}
+    else{t.textContent="Vous êtes désinscrit";x.textContent="Vous ne recevrez plus nos e-mails. À bientôt sur Hoplien."}})})();
 // Page de remerciement après paiement : la demande Pro est envoyée tout de suite si le client est connecté, sinon à sa prochaine connexion
 (function(){if(location.pathname.indexOf("/pro/bienvenue")!==0)return;ls("hop_pro_dem","1");var t=ls("hop_t");if(t)post({action:"pro_demande",t:t}).then(function(j){if(j.ok)ls("hop_pro_dem",null)})})();
 (function(){var c=document.getElementById("compteur");if(!c)return;

@@ -29,7 +29,7 @@ def page(path, title, desc, body, robots="index,follow", schema=None, qr=False, 
 {ICON}
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/icon-32.png"><link rel="apple-touch-icon" href="/assets/icon-180.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#2F4BFF">
 {FONTS}
-<link rel="stylesheet" href="{R}assets/hop.css?v=17">
+<link rel="stylesheet" href="{R}assets/hop.css?v=18">
 {sch}
 </head>
 <body>
@@ -48,6 +48,9 @@ def page(path, title, desc, body, robots="index,follow", schema=None, qr=False, 
 {body.replace("{R}", R)}
 </main>
 <footer>
+  <div class="wrap nl-pied">
+    <form class="nl-f" data-src="pied"><label for="nl-email"><b>Les nouveautés Hoplien</b>, 2 e-mails par mois au maximum. Désinscription en un clic.</label><div class="nl-l"><input id="nl-email" type="email" required placeholder="votre@email.fr" autocomplete="email"><button class="btn" type="submit">S'inscrire</button></div><p class="nl-msg" role="status"></p></form>
+  </div>
   <div class="wrap">
     <span><b class="logo" style="font-size:18px;color:var(--encre)">hop<i>/</i>lien</b>, raccourcisseur de liens fait en France.</span>
     <span><a href="{R}guides/">Guides</a> <a href="{R}ia/">Connecteur IA</a> <a href="{R}appli/">Installer l'appli</a> <a href="{R}mentions-legales/">Mentions légales</a> <a href="{R}signaler/">Signaler un abus</a> <a href="mailto:contact@hoplien.fr">Contact</a></span>
@@ -55,7 +58,7 @@ def page(path, title, desc, body, robots="index,follow", schema=None, qr=False, 
 </footer>
 <div class="toast" id="toast" role="status"></div>
 {f'<script src="{R}assets/qrcode.js"></script>' if qr else ''}
-<script src="{R}assets/hop.js?v=23"></script>
+<script src="{R}assets/hop.js?v=24"></script>
 </body>
 </html>
 '''
@@ -238,6 +241,7 @@ page("/compte/", "Mon compte Hoplien : mes liens courts et leurs clics", "Retrou
       <div class="g-axe"><span id="g-debut"></span><span>Aujourd'hui</span></div>
     </section>
     <section class="tb-pro" id="pro-stats" aria-label="Statistiques détaillées"></section>
+    <section class="tb-nl cache" id="tb-nl"><p id="tb-nl-t"></p><button class="btn petit" id="tb-nl-b" type="button"></button></section>
     <div class="tb-outils">
       <label class="cache-v" for="filtre">Chercher un lien</label>
       <input id="filtre" type="search" placeholder="Chercher un lien ou une destination">
@@ -283,6 +287,13 @@ page("/pro/bienvenue/", "Bienvenue dans Hoplien Pro", "Merci pour votre confianc
 <p><a class="btn" href="{R}compte/" style="display:inline-block;text-decoration:none">Ouvrir mon compte</a></p>
 <p class="petit-txt">Un souci avec votre abonnement ? Écrivez à <a href="mailto:contact@hoplien.fr">contact@hoplien.fr</a>, nous répondons rapidement.</p>
 </div></div>''', robots="noindex,nofollow", sitemap=False)
+
+page("/newsletter/", "Newsletter Hoplien", "Inscription et désinscription aux nouveautés Hoplien.", '''
+<div class="g-tete"><div class="wrap">
+<h1 id="nl-titre">Les nouveautés Hoplien</h1>
+<p class="chapo" id="nl-texte">Recevez les nouvelles fonctions et nos astuces pour vos liens, 2 e-mails par mois au maximum.</p>
+<form class="nl-f" data-src="page" style="max-width:520px"><div class="nl-l"><input type="email" required placeholder="votre@email.fr" autocomplete="email" aria-label="Votre adresse e-mail"><button class="btn" type="submit">S'inscrire</button></div><p class="nl-msg" role="status"></p></form>
+</div></div>''', robots="noindex,follow", sitemap=False)
 
 # Connecteur IA (MCP)
 MCP_URL = "https://txvrlvcxfnylnrpdrxtt.supabase.co/functions/v1/hop-mcp"

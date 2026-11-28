@@ -175,6 +175,7 @@ Deno.serve(async (req) => {
     await sb.from("hop_codes").delete().eq("email", em);
     await sb.from("hop_envois").delete().eq("email_hash", eh);
     await sb.from("hop_comptes").delete().eq("email", em);
+    await sb.from("hop_abonnes").delete().eq("email", em);
     await sb.from("hop_supprimes").upsert({ email_hash: eh, at: new Date().toISOString() }, { onConflict: "email_hash" });
     return J({ ok: true, liens: codes.length });
   }
@@ -188,6 +189,41 @@ Deno.serve(async (req) => {
       await sb.from("hop_comptes").upsert({ email: em, mcp_cle: k }, { onConflict: "email" });
     }
     return J({ ok: true, url: `https://txvrlvcxfnylnrpdrxtt.supabase.co/functions/v1/hop-mcp/k/${k}` });
+  }
+  // Newsletter : inscription avec confirmation par e-mail (double opt-in), désinscription en un clic
+  if (b.action === "nl_inscrire") {
+    const em = String(b.email || "").trim().toLowerCase().slice(0, 254);
+    if (!EMAIL.test(em)) return J({ ok: false, raison: "email" }, 400);
+    const { data: deja } = await sb.from("hop_abonnes").select("confirme,actif,jeton").eq("email", em).maybeSingle();
+    if (deja?.confirme && deja.actif) return J({ ok: true, deja: true });
+    const eh = await sha("hopnl|" + em), dep = new Date(Date.now() - 3600e3).toISOString();
+    const { count: ni } = await sb.from("hop_envois").select("id", { count: "exact", head: true }).eq("ip_hash", ipH).gte("at", dep);
+    const { count: ne } = await sb.from("hop_envois").select("id", { count: "exact", head: true }).eq("email_hash", eh).gte("at", dep);
+    if ((ni || 0) >= 8 || (ne || 0) >= 2) return J({ ok: false, raison: "limite" }, 429);
+    await sb.from("hop_envois").insert({ email_hash: eh, ip_hash: ipH });
+    const j = deja?.jeton || cle() + cle();
+    await sb.from("hop_abonnes").upsert({ email: em, jeton: j, actif: true, source: String(b.src || "site").slice(0, 30) }, { onConflict: "email" });
+    const lien = `${SITE}/newsletter/?c=${j}`;
+    const html = `<!doctype html><html lang="fr"><body style="margin:0;background:#EDF1FF"><div style="font-family:Arial,Helvetica,sans-serif;max-width:520px;margin:0 auto;background:#fff;color:#12173A;padding:28px 24px"><p style="margin:0 0 18px;font-size:22px;font-weight:bold">hop<span style="color:#2F4BFF">/</span>lien</p><h1 style="font-size:22px;margin:0 0 12px">Confirmez votre inscription</h1><p style="font-size:15px;line-height:1.5;margin:0 0 18px">Un clic pour recevoir les nouveautés et astuces Hoplien, au maximum 2 e-mails par mois.</p><p style="margin:0 0 18px"><a href="${lien}" style="display:inline-block;background:#2F4BFF;color:#fff;text-decoration:none;font-weight:bold;padding:13px 20px;border-radius:12px">Oui, je confirme</a></p><p style="font-size:12px;color:#5A6185;margin:0">Vous n'avez rien demandé ? Ignorez ce message : sans clic, vous ne recevrez rien.</p></div></body></html>`;
+    const ok = await envoyer(em, "Confirmez votre inscription aux nouveautés Hoplien", html, `Confirmez votre inscription aux nouveautés Hoplien : ${lien}\n\nVous n'avez rien demandé ? Ignorez ce message.`);
+    return J({ ok });
+  }
+  // Depuis le compte : l'adresse est déjà vérifiée par le code de connexion, l'inscription est donc directe
+  if (b.action === "nl_compte") {
+    const em = await lireJeton(b.t);
+    if (!em) return J({ ok: false, raison: "jeton" }, 401);
+    if (b.on) {
+      const { data: d } = await sb.from("hop_abonnes").select("jeton").eq("email", em).maybeSingle();
+      await sb.from("hop_abonnes").upsert({ email: em, jeton: d?.jeton || cle() + cle(), confirme: true, actif: true, confirme_at: new Date().toISOString(), source: "compte" }, { onConflict: "email" });
+    } else await sb.from("hop_abonnes").update({ actif: false }).eq("email", em);
+    return J({ ok: true, nl: !!b.on });
+  }
+  if (b.action === "nl_confirmer" || b.action === "nl_stop") {
+    const j = String(b.j || "");
+    if (!/^[a-f0-9]{48}$/.test(j)) return J({ ok: false, raison: "lien" }, 400);
+    const maj = b.action === "nl_confirmer" ? { confirme: true, actif: true, confirme_at: new Date().toISOString() } : { actif: false };
+    const { data } = await sb.from("hop_abonnes").update(maj).eq("jeton", j).select("email");
+    return J({ ok: !!(data && data.length) });
   }
   // Statistiques détaillées (offre Pro, et compte de Jérémy) : 12 mois, sources des clics, appareils
   if (b.action === "stats_pro") {
@@ -237,7 +273,8 @@ Deno.serve(async (req) => {
     const { data: k } = await sb.from("hop_comptes").select("pro_jusqu,pro_demande").eq("email", em).maybeSingle();
     const pro = !!k?.pro_jusqu && new Date(k.pro_jusqu).getTime() > Date.now();
     const attente = !!k?.pro_demande && Date.now() - new Date(k.pro_demande).getTime() < 30 * 864e5;
-    return J({ ok: true, email: em, pro, pro_jusqu: pro ? k!.pro_jusqu : null, pro_attente: attente && !pro, liens: await mesLiens(em) });
+    const { data: ab } = await sb.from("hop_abonnes").select("confirme,actif").eq("email", em).maybeSingle();
+    return J({ ok: true, email: em, pro, pro_jusqu: pro ? k!.pro_jusqu : null, pro_attente: attente && !pro, nl: !!(ab?.confirme && ab.actif), liens: await mesLiens(em) });
   }
 
   if (b.action !== "creer") return J({ ok: false }, 400);
