@@ -114,6 +114,32 @@ Deno.serve(async (req) => {
   const J = (o: unknown, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { ...H, "Content-Type": "application/json", "Cache-Control": "no-store" } });
   if (req.method === "OPTIONS") return new Response(null, { headers: H });
   if (req.method !== "POST") return J({ ok: false }, 405);
+  // Ping Gumroad (relayé par gumroad-ping) : Hoplien Pro s'active tout seul.
+  // La clé secrète est dans tm_cfg (hop_ping_key), jamais dans ce fichier.
+  const pk = new URL(req.url).searchParams.get("gumroad");
+  if (pk) {
+    const { data: kc } = await sb.from("tm_cfg").select("v").eq("k", "hop_ping_key").maybeSingle();
+    if (!kc?.v || pk !== kc.v) return J({ ok: false }, 403);
+    const f = new URLSearchParams(await req.text());
+    const perm = `${f.get("product_permalink") || ""} ${f.get("permalink") || ""} ${f.get("product_name") || ""}`;
+    if (!/hoplien-pro|ulcabp|Hoplien Pro/i.test(perm)) return J({ ok: true, skip: true });
+    const body: Record<string, string> = {}; f.forEach((v, k) => { body[k] = v; });
+    await sb.from("hop_pings").insert({ body });
+    const gid = f.get("url_params[hop]") || "";
+    const mail = String(f.get("email") || "").toLowerCase().trim();
+    let k: any = null;
+    if (/^[0-9a-f-]{36}$/.test(gid)) k = (await sb.from("hop_comptes").select("email,pro_jusqu").eq("gid", gid).maybeSingle()).data;
+    if (!k && EMAIL.test(mail)) k = (await sb.from("hop_comptes").select("email,pro_jusqu").eq("email", mail).maybeSingle()).data;
+    if (!k) { await alerte("⚠️ Hoplien Pro : paiement sans compte trouvé", [`E-mail Gumroad : ${mail}`, "Demande à Claude d'activer le bon compte."]); return J({ ok: false }); }
+    const avant = k.pro_jusqu ? new Date(k.pro_jusqu).getTime() : 0;
+    if (avant > Date.parse("2090-01-01")) return J({ ok: true });
+    const rembourse = f.get("refunded") === "true" || f.get("disputed") === "true" || f.get("chargebacked") === "true";
+    const essai = Number(f.get("price") || "1") === 0 || !!f.get("free_trial_ends_at") || f.get("is_free_trial_purchase") === "true";
+    const jusqu = rembourse ? Date.now() : Math.max(avant, Date.now() + (essai ? 8 : 35) * 864e5);
+    await sb.from("hop_comptes").update({ pro_jusqu: new Date(jusqu).toISOString(), pro_demande: null }).eq("email", k.email);
+    await alerte(rembourse ? `↩️ Hoplien Pro : remboursement (${k.email})` : essai ? `🆓 Hoplien Pro : essai gratuit démarré (${k.email})` : `💶 Hoplien Pro : paiement reçu (${k.email})`, [`Compte : ${k.email}`, `Pro jusqu'au : ${new Date(jusqu).toLocaleDateString("fr-FR")}`, "Activation automatique, rien à faire."]);
+    return J({ ok: true });
+  }
   let b: any;
   try { b = await req.json(); } catch { return J({ ok: false, raison: "format" }, 400); }
   const ip = req.headers.get("cf-connecting-ip") || req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "?";
@@ -273,11 +299,11 @@ Deno.serve(async (req) => {
       const rat = (Array.isArray(b.liens) ? b.liens.slice(0, 100) : []).filter((x: any) => /^[a-z0-9]{5}$/.test(x?.code) && /^[a-f0-9]{24}$/.test(x?.cle));
       for (const x of rat) await sb.from("hop_links").update({ compte: em }).eq("code", x.code).eq("cle", x.cle).is("compte", null);
     }
-    const { data: k } = await sb.from("hop_comptes").select("pro_jusqu,pro_demande").eq("email", em).maybeSingle();
+    const { data: k } = await sb.from("hop_comptes").select("pro_jusqu,pro_demande,gid").eq("email", em).maybeSingle();
     const pro = !!k?.pro_jusqu && new Date(k.pro_jusqu).getTime() > Date.now();
     const attente = !!k?.pro_demande && Date.now() - new Date(k.pro_demande).getTime() < 30 * 864e5;
     const { data: ab } = await sb.from("hop_abonnes").select("confirme,actif").eq("email", em).maybeSingle();
-    return J({ ok: true, email: em, pro, pro_jusqu: pro ? k!.pro_jusqu : null, pro_attente: attente && !pro, nl: !!(ab?.confirme && ab.actif), liens: await mesLiens(em) });
+    return J({ ok: true, email: em, gid: k?.gid || null, pro, pro_jusqu: pro ? k!.pro_jusqu : null, pro_attente: attente && !pro, nl: !!(ab?.confirme && ab.actif), liens: await mesLiens(em) });
   }
 
   if (b.action !== "creer") return J({ ok: false }, 400);

@@ -58,7 +58,7 @@ def page(path, title, desc, body, robots="index,follow", schema=None, qr=False, 
 </footer>
 <div class="toast" id="toast" role="status"></div>
 {f'<script src="{R}assets/qrcode.js"></script>' if qr else ''}
-<script src="{R}assets/hop.js?v=25"></script>
+<script src="{R}assets/hop.js?v=26"></script>
 </body>
 </html>
 '''
@@ -265,8 +265,8 @@ page("/compte/", "Mon compte Hoplien : mes liens courts et leurs clics", "Retrou
   </div>
 </div>''', robots="noindex,follow", qr=True)
 
-# Offre Pro (ouverte le 28 nov 2026, activation manuelle sous 24 h)
-page("/pro/", "Hoplien Pro : liens courts pour les professionnels", "Redirection directe, liens modifiables, QR codes à votre logo, votre propre domaine, statistiques détaillées. 7 € HT par mois.", '''
+# Offre Pro (28 nov 2026) : abonnement Gumroad avec 7 jours d'essai, activation automatique par le ping
+page("/pro/", "Hoplien Pro : liens courts pour les professionnels", "Redirection directe, liens modifiables, QR codes à votre logo, votre propre domaine, statistiques détaillées. 7 jours gratuits, puis 7 € HT par mois.", '''
 <div class="g-tete"><div class="wrap">
 <h1>Hoplien Pro</h1>
 <p class="chapo">Le raccourcisseur de liens français pour les pros.</p>
@@ -279,12 +279,12 @@ page("/pro/", "Hoplien Pro : liens courts pour les professionnels", "Redirection
 <div class="gcarte" style="padding:20px"><span class="gc-t" style="padding:0">Votre propre domaine <small>(bientôt)</small></span><span class="gc-d" style="padding:0">Des liens à votre nom, comme go.votresite.fr/promo, au lieu de hoplien.fr.</span></div>
 <div class="gcarte" style="padding:20px"><span class="gc-t" style="padding:0">Statistiques détaillées</span><span class="gc-d" style="padding:0">D'où viennent vos clics (Facebook, Google, e-mail...), mobile ou ordinateur, et l'évolution mois par mois sur un an.</span></div>
 </div>
-<div class="encart"><p><b>7 € HT par mois.</b> Sans engagement, sans publicité, données hébergées en Europe.</p><p><b>Important : l'activation est manuelle.</b> Payez avec l'adresse e-mail de votre compte Hoplien. Une fois votre paiement reçu, nous validons votre compte Pro à la main, sous 24 h. Vous recevez un e-mail de confirmation dès qu'il est actif. Les fonctions marquées « bientôt » s'ajoutent sans supplément dès leur sortie.</p><p id="payer"><a class="btn" id="pro-payer" href="{R}compte/" style="display:inline-block;text-decoration:none">Créer mon compte ou me connecter</a></p><p class="petit-txt" id="pro-qui">Un compte Hoplien gratuit est nécessaire avant de payer : c'est lui qui passera en Pro.</p><p class="petit-txt">Paiement sécurisé. Une question : <a href="mailto:contact@hoplien.fr">contact@hoplien.fr</a></p><p><a href="{R}" style="text-decoration:none">Ou continuer avec Hoplien gratuit</a></p></div>
+<div class="encart"><p><b>7 jours gratuits, puis 7 € HT par mois.</b> Sans engagement : arrêtez quand vous voulez, même pendant l'essai. Sans publicité, données hébergées en Europe.</p><p>Votre compte passe en Pro tout seul, quelques secondes après la validation. Les fonctions marquées « bientôt » s'ajoutent sans supplément dès leur sortie.</p><p id="payer"><a class="btn" id="pro-payer" href="{R}compte/" style="display:inline-block;text-decoration:none">Créer mon compte ou me connecter</a></p><p class="petit-txt" id="pro-qui">Un compte Hoplien gratuit est nécessaire avant de payer : c'est lui qui passera en Pro.</p><p class="petit-txt">Paiement sécurisé. Une question : <a href="mailto:contact@hoplien.fr">contact@hoplien.fr</a></p><p><a href="{R}" style="text-decoration:none">Ou continuer avec Hoplien gratuit</a></p></div>
 </div>''')
 page("/pro/bienvenue/", "Bienvenue dans Hoplien Pro", "Merci pour votre confiance.", '''
 <div class="g-tete"><div class="wrap">
 <h1>Merci, bienvenue dans Hoplien Pro</h1>
-<p class="chapo">Votre paiement est bien reçu. Votre compte Pro est validé à la main, sous 24 h : en attendant, votre compte affiche « en attente de validation », et vous recevrez un e-mail dès qu'il est actif. Pas encore connecté ? Ouvrez votre compte avec l'adresse e-mail utilisée pour le paiement.</p>
+<p class="chapo">Votre compte Hoplien est maintenant Pro : redirection directe, statistiques détaillées de chaque lien et QR codes à votre logo sont actifs. Vous recevez le reçu par e-mail, avec le lien pour gérer ou arrêter votre abonnement.</p>
 <p><a class="btn" href="{R}compte/" style="display:inline-block;text-decoration:none">Ouvrir mon compte</a></p>
 <p class="petit-txt">Un souci avec votre abonnement ? Écrivez à <a href="mailto:contact@hoplien.fr">contact@hoplien.fr</a>, nous répondons rapidement.</p>
 </div></div>''', robots="noindex,nofollow", sitemap=False)

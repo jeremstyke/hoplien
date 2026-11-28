@@ -194,10 +194,9 @@ if(cpt){
     $("v-moi").classList.remove("cache");$("v-co").classList.add("cache");$("moi-l").innerHTML='<li class="tb-vide"><span>Chargement de vos liens...</span></li>';
     post({action:"moi",t:t,liens:liens().map(function(x){return{code:x.code,cle:x.cle}})}).then(function(j){
       if(!j.ok){ls("hop_t",null);ls("hop_pro",null);vueConnexion();$("co-msg").textContent="Votre connexion a expiré. Recevez un nouveau code.";return}
-      ls("hop_pro",j.pro?"1":null);if(j.pro){LOGO_PRO=true;ls("hop_pro_dem",null)}
-      if(!j.pro&&ls("hop_pro_dem")==="1"){post({action:"pro_demande",t:t});ls("hop_pro_dem",null);j.pro_attente=true}
+      ls("hop_pro",j.pro?"1":null);if(j.pro)LOGO_PRO=true;
       if(ls("hop_suite")==="pro"){ls("hop_suite",null);location.href="/pro/#payer";return}
-      $("moi-email").textContent="Connecté avec "+j.email+(j.pro?" · Hoplien Pro actif":j.pro_attente?" · Hoplien Pro : en attente de validation (sous 24 h)":"");DONNEES=j.liens||[];tout();statsPro(j.pro||LOGO_PRO);nlCompte(!!j.nl);
+      $("moi-email").textContent="Connecté avec "+j.email+(j.pro?" · Hoplien Pro actif":"");DONNEES=j.liens||[];tout();statsPro(j.pro||LOGO_PRO);nlCompte(!!j.nl);
     }).catch(function(){$("moi-l").innerHTML='<li class="tb-vide"><span>Pas de connexion, rechargez la page.</span></li>'});
   }
   $("filtre").oninput=liste;$("tri").onchange=liste;
@@ -235,12 +234,19 @@ if(cpt){
 }
 
 // Compteur de liens : affiché seulement à partir de 1 000 liens (avant, il ferait l'effet inverse)
-// Page Pro : le bouton de paiement n'apparaît qu'une fois connecté (le paiement doit correspondre à un compte)
-(function(){var b=document.getElementById("pro-payer");if(!b)return;var t=ls("hop_t"),em="";
-  try{em=decodeURIComponent(escape(atob((t||"").split(".")[0].replace(/-/g,"+").replace(/_/g,"/"))))}catch(e){}
-  if(t&&em){b.href="https://www.1tpe.net/checkout.php?u=juryjeremy&p=1";b.target="_blank";b.rel="noopener";b.textContent="Passer à Hoplien Pro";
-    var q=document.getElementById("pro-qui");if(q)q.textContent="Compte qui passera en Pro : "+em+". Utilisez cette même adresse e-mail au moment du paiement."}
-  else b.onclick=function(){ls("hop_suite","pro")}})();
+// Page Pro : paiement Gumroad en fenêtre par-dessus la page. Le lien porte l'identifiant du compte (hop=gid),
+// le ping Gumroad active le Pro tout seul. On surveille le compte jusqu'à ce qu'il passe Pro.
+(function(){var b=document.getElementById("pro-payer");if(!b)return;var t=ls("hop_t"),q=document.getElementById("pro-qui");
+  if(!t){b.onclick=function(){ls("hop_suite","pro")};return}
+  b.textContent="Chargement...";
+  post({action:"moi",t:t,liens:[]}).then(function(j){if(!j.ok||!j.gid){ls("hop_t",null);b.textContent="Créer mon compte ou me connecter";b.onclick=function(){ls("hop_suite","pro")};return}
+    if(j.pro){b.textContent="Votre compte est déjà Pro";b.href="/compte/";if(q)q.textContent="Compte Pro : "+j.email;return}
+    b.href="https://jeremstyke.gumroad.com/l/hoplien-pro?wanted=true&hop="+encodeURIComponent(j.gid);b.className+=" gumroad-button";b.textContent="Démarrer mes 7 jours gratuits";
+    if(q)q.textContent="Compte qui passera en Pro : "+j.email+".";
+    var g=document.createElement("script");g.src="https://gumroad.com/js/gumroad.js";document.head.appendChild(g);
+    b.addEventListener("click",function(){hit("lead","pro_paiement");var n=0,iv=setInterval(function(){if(++n>120){clearInterval(iv);return}
+      post({action:"moi",t:t,liens:[]}).then(function(k){if(k.ok&&k.pro){clearInterval(iv);ls("hop_pro","1");location.href="/pro/bienvenue/"}})},5000)});
+  }).catch(function(){b.textContent="Pas de connexion, rechargez la page."})})();
 // Newsletter : formulaire (pied de page et page dédiée), confirmation et désinscription
 document.querySelectorAll(".nl-f").forEach(function(f){f.onsubmit=function(e){e.preventDefault();var i=f.querySelector("input"),b=f.querySelector("button"),m=f.querySelector(".nl-msg"),em=i.value.trim().toLowerCase();
   if(!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(em)){m.textContent="Cette adresse n'a pas l'air valide.";return}
@@ -251,8 +257,6 @@ document.querySelectorAll(".nl-f").forEach(function(f){f.onsubmit=function(e){e.
   post({action:c?"nl_confirmer":"nl_stop",j:c||st}).then(function(j){if(!j.ok){t.textContent="Lien expiré ou invalide";x.textContent="Inscrivez-vous de nouveau ci-dessous si besoin.";return}
     if(f)f.classList.add("cache");if(c){t.textContent="C'est confirmé, merci !";x.textContent="Vous recevrez les nouveautés Hoplien, 2 e-mails par mois au maximum. Un lien de désinscription est dans chaque e-mail."}
     else{t.textContent="Vous êtes désinscrit";x.textContent="Vous ne recevrez plus nos e-mails. À bientôt sur Hoplien."}})})();
-// Page de remerciement après paiement : la demande Pro est envoyée tout de suite si le client est connecté, sinon à sa prochaine connexion
-(function(){if(location.pathname.indexOf("/pro/bienvenue")!==0)return;ls("hop_pro_dem","1");var t=ls("hop_t");if(t)post({action:"pro_demande",t:t}).then(function(j){if(j.ok)ls("hop_pro_dem",null)})})();
 (function(){var c=document.getElementById("compteur");if(!c)return;
 fetch("https://txvrlvcxfnylnrpdrxtt.supabase.co/rest/v1/rpc/hop_compteur",{method:"POST",headers:{apikey:KEY,"Content-Type":"application/json"},body:"{}"}).then(function(r){return r.json()}).then(function(n){n=+n;if(n>=1000||ls("aff_moi")==="1"){c.innerHTML="<b>"+n.toLocaleString("fr-FR")+"</b> liens déjà raccourcis";c.classList.remove("cache")}}).catch(function(){})})();
 
