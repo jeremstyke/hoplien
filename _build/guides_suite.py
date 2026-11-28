@@ -7,7 +7,7 @@ NOTE_PRIX = '<p class="petit-txt">Offres relevées fin novembre 2026 sur les sit
 SUITE = [
 {
  "slug": "meilleur-raccourcisseur-de-lien-gratuit",
- "date": "2026-12-08", "maj": "2026-12-08",
+ "date": "2026-11-28", "maj": "2026-11-28",
  "titre": "Meilleur raccourcisseur de lien gratuit : le comparatif 2026",
  "court": "Comparatif des raccourcisseurs gratuits",
  "desc": "Bitly, TinyURL, Cuttly, Rebrandly, Short.io, Dub, Hoplien : ce que chaque raccourcisseur de lien offre vraiment gratuitement, et lequel choisir selon votre usage.",
@@ -60,7 +60,7 @@ SUITE = [
 },
 {
  "slug": "qr-code-avis-google",
- "date": "2026-12-09", "maj": "2026-12-09",
+ "date": "2026-11-28", "maj": "2026-11-28",
  "titre": "Créer un QR code pour les avis Google de votre commerce",
  "court": "QR code pour les avis Google",
  "desc": "Comment trouver le lien pour laisser un avis Google sur votre établissement, le raccourcir et en faire un QR code à poser sur le comptoir, les tables ou les tickets.",
@@ -113,7 +113,7 @@ SUITE = [
 },
 {
  "slug": "alternative-a-tinyurl",
- "date": "2026-12-10", "maj": "2026-12-10",
+ "date": "2026-11-28", "maj": "2026-11-28",
  "titre": "Alternative à TinyURL : un raccourcisseur gratuit en français",
  "court": "Alternative à TinyURL",
  "desc": "TinyURL est simple et historique, mais limité à 30 liens par mois avec un compte gratuit et entièrement en anglais. Comparatif avec Hoplien pour choisir.",
@@ -165,7 +165,7 @@ SUITE = [
 },
 {
  "slug": "raccourcir-un-lien-whatsapp",
- "date": "2026-12-11", "maj": "2026-12-11",
+ "date": "2026-11-28", "maj": "2026-11-28",
  "titre": "Créer un lien WhatsApp court (wa.me) pour qu'on vous écrive en un clic",
  "court": "Lien WhatsApp court",
  "desc": "Comment créer un lien wa.me qui ouvre une conversation WhatsApp avec vous, avec un message déjà écrit, puis le raccourcir et en faire un QR code.",
@@ -212,7 +212,7 @@ SUITE = [
 },
 {
  "slug": "alternative-a-cuttly",
- "date": "2026-12-14", "maj": "2026-12-14",
+ "date": "2026-11-28", "maj": "2026-11-28",
  "titre": "Alternative à Cuttly (cutt.ly) : comparatif avec un raccourcisseur sans limite mensuelle",
  "court": "Alternative à Cuttly",
  "desc": "Cuttly offre 30 liens par mois et 3 noms personnalisés en gratuit. Comparatif clair avec Hoplien, raccourcisseur français gratuit sans limite mensuelle.",
@@ -257,7 +257,7 @@ SUITE = [
 },
 {
  "slug": "qr-code-menu-restaurant",
- "date": "2026-12-15", "maj": "2026-12-15",
+ "date": "2026-11-28", "maj": "2026-11-28",
  "titre": "QR code pour le menu d'un restaurant : la méthode gratuite et durable",
  "court": "QR code menu restaurant",
  "desc": "Comment mettre votre menu en ligne et créer un QR code de table gratuit qui ne s'arrête jamais, que vous pourrez garder même quand la carte change.",
@@ -306,7 +306,7 @@ SUITE = [
 },
 {
  "slug": "raccourcisseur-de-lien-francais",
- "date": "2026-12-16", "maj": "2026-12-16",
+ "date": "2026-11-28", "maj": "2026-11-28",
  "titre": "Raccourcisseur de lien français : pourquoi et lequel choisir",
  "court": "Raccourcisseur de lien français",
  "desc": "Données en Europe, site et aide en français, RGPD : pourquoi choisir un raccourcisseur de lien français, et les options gratuites ou professionnelles.",
@@ -349,7 +349,7 @@ SUITE = [
 },
 {
  "slug": "raccourcir-un-lien-google-forms-drive",
- "date": "2026-12-17", "maj": "2026-12-17",
+ "date": "2026-11-28", "maj": "2026-11-28",
  "titre": "Raccourcir un lien Google Forms ou Google Drive",
  "court": "Lien Google Forms ou Drive",
  "desc": "Un formulaire Google Forms ou un dossier Drive à partager ? Comment régler le partage, raccourcir le lien, lui donner un nom clair et en faire un QR code.",

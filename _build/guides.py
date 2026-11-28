@@ -175,7 +175,7 @@ GUIDES = [
 },
 {
  "slug": "verifier-un-lien-raccourci",
- "date": "2026-11-30", "maj": "2026-11-30",
+ "date": "2026-11-28", "maj": "2026-11-28",
  "titre": "Comment savoir où mène un lien raccourci avant de cliquer",
  "court": "Vérifier un lien raccourci",
  "desc": "Un lien court reçu par SMS ou sur les réseaux peut cacher une arnaque. 5 méthodes simples pour voir où il mène avant de cliquer, et les signes qui doivent vous alerter.",
@@ -230,7 +230,7 @@ GUIDES = [
 },
 {
  "slug": "raccourcir-un-lien-youtube",
- "date": "2026-12-01", "maj": "2026-12-01",
+ "date": "2026-11-28", "maj": "2026-11-28",
  "titre": "Raccourcir un lien YouTube (et le faire démarrer au bon moment)",
  "court": "Raccourcir un lien YouTube",
  "desc": "Comment obtenir un lien YouTube court, le faire démarrer à une minute précise et le partager proprement par message, sur une affiche ou dans une présentation.",
@@ -285,7 +285,7 @@ GUIDES = [
 },
 {
  "slug": "lien-en-bio-instagram-tiktok",
- "date": "2026-12-02", "maj": "2026-12-02",
+ "date": "2026-11-28", "maj": "2026-11-28",
  "titre": "Lien en bio Instagram et TikTok : le raccourcir et savoir qui clique",
  "court": "Lien en bio Instagram et TikTok",
  "desc": "Comment mettre un lien propre dans votre bio Instagram ou TikTok, le changer sans perdre vos abonnés en route et savoir combien de personnes cliquent vraiment.",
@@ -341,7 +341,7 @@ GUIDES = [
 },
 {
  "slug": "raccourcir-un-lien-pour-un-sms",
- "date": "2026-12-03", "maj": "2026-12-03",
+ "date": "2026-11-28", "maj": "2026-11-28",
  "titre": "Raccourcir un lien pour un SMS : gagner de la place et inspirer confiance",
  "court": "Raccourcir un lien pour un SMS",
  "desc": "Dans un SMS, chaque caractère compte et les liens douteux font fuir. Comment raccourcir un lien pour un SMS, éviter qu'il soit pris pour une arnaque et suivre les clics.",
@@ -393,7 +393,7 @@ GUIDES = [
 },
 {
  "slug": "suivre-les-clics-d-un-lien",
- "date": "2026-12-04", "maj": "2026-12-04",
+ "date": "2026-11-28", "maj": "2026-11-28",
  "titre": "Suivre les clics d'un lien : savoir combien de personnes ont cliqué",
  "court": "Suivre les clics d'un lien",
  "desc": "Comment savoir combien de personnes ont cliqué sur un lien que vous avez partagé : sur un réseau social, dans un SMS, sur une affiche ou un CV. Gratuit et sans outil compliqué.",
@@ -444,7 +444,7 @@ GUIDES = [
 },
 {
  "slug": "nom-personnalise-pour-un-lien",
- "date": "2026-12-07", "maj": "2026-12-07",
+ "date": "2026-11-28", "maj": "2026-11-28",
  "titre": "Créer un lien personnalisé gratuit : hoplien.fr/votre-nom",
  "court": "Créer un lien personnalisé",
  "desc": "Comment créer gratuitement un lien court personnalisé (hoplien.fr/soldes-noel), bien choisir son nom et l'utiliser sur un flyer, une vidéo ou une carte de visite.",
