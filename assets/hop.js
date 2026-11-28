@@ -32,10 +32,12 @@ function dessinerQR(cv,txt){
   }
   c.font="bold 18px Arial,sans-serif";c.textAlign="center";c.fillStyle="#2F4BFF";c.fillText("Créé avec hoplien.fr",cv.width/2,cv.height-16);
 }
-if(ls("hop_logo"))chargerLogo(ls("hop_logo")).then(function(){if(dernierQR)dessinerQR(dernierQR[0],dernierQR[1])});
+if(LOGO_PRO&&ls("hop_logo"))chargerLogo(ls("hop_logo")).then(function(){if(dernierQR)dessinerQR(dernierQR[0],dernierQR[1])});
 // Bloc « Ajouter mon logo » sous un QR code
+// Réservé à la future offre payante (décision du 28 nov 2026) : désactivé tant qu'elle n'existe pas
+var LOGO_PRO=false;
 function logoUI(parent,redessiner){
-  if(!parent||parent.querySelector(".qr-logo"))return;
+  if(!LOGO_PRO||!parent||parent.querySelector(".qr-logo"))return;
   var d=document.createElement("div");d.className="qr-logo";parent.appendChild(d);
   function maj(){
     if(!ls("hop_t")){d.innerHTML='<a href="/compte/">Mettre votre logo au centre du QR code</a> <span>(compte gratuit)</span>';return}
