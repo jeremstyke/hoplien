@@ -200,7 +200,9 @@ Deno.serve(async (req) => {
       const rat = (Array.isArray(b.liens) ? b.liens.slice(0, 100) : []).filter((x: any) => /^[a-z0-9]{5}$/.test(x?.code) && /^[a-f0-9]{24}$/.test(x?.cle));
       for (const x of rat) await sb.from("hop_links").update({ compte: em }).eq("code", x.code).eq("cle", x.cle).is("compte", null);
     }
-    return J({ ok: true, email: em, liens: await mesLiens(em) });
+    const { data: k } = await sb.from("hop_comptes").select("pro_jusqu").eq("email", em).maybeSingle();
+    const pro = !!k?.pro_jusqu && new Date(k.pro_jusqu).getTime() > Date.now();
+    return J({ ok: true, email: em, pro, pro_jusqu: pro ? k!.pro_jusqu : null, liens: await mesLiens(em) });
   }
 
   if (b.action !== "creer") return J({ ok: false }, 400);

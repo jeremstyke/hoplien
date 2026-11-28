@@ -55,7 +55,7 @@ def page(path, title, desc, body, robots="index,follow", schema=None, qr=False, 
 </footer>
 <div class="toast" id="toast" role="status"></div>
 {f'<script src="{R}assets/qrcode.js"></script>' if qr else ''}
-<script src="{R}assets/hop.js?v=18"></script>
+<script src="{R}assets/hop.js?v=19"></script>
 </body>
 </html>
 '''
@@ -259,26 +259,26 @@ page("/compte/", "Mon compte Hoplien : mes liens courts et leurs clics", "Retrou
   </div>
 </div>''', robots="noindex,follow", qr=True)
 
-# Offre Pro (page de vente provisoire, non indexée tant que l'offre n'est pas ouverte)
+# Offre Pro (ouverte le 28 nov 2026, activation manuelle sous 24 h)
 page("/pro/", "Hoplien Pro : liens courts pour les professionnels", "Redirection directe, liens modifiables, QR codes à votre logo, votre propre domaine, statistiques sur un an. 4,90 € par mois ou 39 € par an.", '''
 <div class="g-tete"><div class="wrap">
 <h1>Hoplien Pro</h1>
-<p class="chapo">Le raccourcisseur de liens français pour les pros. Bientôt disponible.</p>
+<p class="chapo">Le raccourcisseur de liens français pour les pros.</p>
 </div></div>
 <div class="wrap g-index">
 <div class="gcartes">
 <div class="gcarte" style="padding:20px"><span class="gc-t" style="padding:0">Redirection directe</span><span class="gc-d" style="padding:0">Vos visiteurs arrivent tout de suite sur votre page, sans aperçu de 5 secondes.</span></div>
-<div class="gcarte" style="padding:20px"><span class="gc-t" style="padding:0">Liens modifiables</span><span class="gc-d" style="padding:0">Changez la destination sans changer le lien ni réimprimer le QR code.</span></div>
-<div class="gcarte" style="padding:20px"><span class="gc-t" style="padding:0">QR codes à vos couleurs</span><span class="gc-d" style="padding:0">Votre couleur et votre logo au centre du QR code.</span></div>
-<div class="gcarte" style="padding:20px"><span class="gc-t" style="padding:0">Votre propre domaine</span><span class="gc-d" style="padding:0">Des liens à votre nom, comme go.votresite.fr/promo, au lieu de hoplien.fr.</span></div>
-<div class="gcarte" style="padding:20px"><span class="gc-t" style="padding:0">Statistiques sur un an</span><span class="gc-d" style="padding:0">D'où viennent vos clics, jour par jour, sur 12 mois.</span></div>
+<div class="gcarte" style="padding:20px"><span class="gc-t" style="padding:0">Liens modifiables <small>(bientôt)</small></span><span class="gc-d" style="padding:0">Changez la destination sans changer le lien ni réimprimer le QR code.</span></div>
+<div class="gcarte" style="padding:20px"><span class="gc-t" style="padding:0">QR codes à votre logo</span><span class="gc-d" style="padding:0">Votre logo au centre du QR code, prêt à imprimer.</span></div>
+<div class="gcarte" style="padding:20px"><span class="gc-t" style="padding:0">Votre propre domaine <small>(bientôt)</small></span><span class="gc-d" style="padding:0">Des liens à votre nom, comme go.votresite.fr/promo, au lieu de hoplien.fr.</span></div>
+<div class="gcarte" style="padding:20px"><span class="gc-t" style="padding:0">Statistiques sur un an <small>(bientôt)</small></span><span class="gc-d" style="padding:0">D'où viennent vos clics, jour par jour, sur 12 mois.</span></div>
 </div>
-<div class="encart"><p><b>4,90 € par mois, ou 39 € par an.</b> Sans engagement, sans publicité, données hébergées en Europe.</p><p>L'offre ouvre très bientôt. Une question : <a href="mailto:contact@hoplien.fr">contact@hoplien.fr</a></p><a class="btn" href="{R}" style="display:inline-block;text-decoration:none">Utiliser Hoplien gratuitement</a></div>
-</div>''', robots="noindex,follow", sitemap=False)
+<div class="encart"><p><b>4,90 € par mois, ou 39 € par an.</b> Sans engagement, sans publicité, données hébergées en Europe.</p><p>Payez avec l'adresse e-mail de votre compte Hoplien : votre compte passe en Pro sous 24 h, et les fonctions marquées « bientôt » s'ajoutent sans supplément dès leur sortie.</p><p><a href="https://www.1tpe.net/checkout.php?u=juryjeremy&amp;p=1" target="_blank" rel="noopener"><img src="https://img.1tpe.com/ha/ha32.png" alt="Passer à Hoplien Pro" style="border:0;max-width:100%"></a></p><p class="petit-txt">Paiement sécurisé par 1TPE. Une question : <a href="mailto:contact@hoplien.fr">contact@hoplien.fr</a></p><p><a href="{R}" style="text-decoration:none">Ou continuer avec Hoplien gratuit</a></p></div>
+</div>''')
 page("/pro/bienvenue/", "Bienvenue dans Hoplien Pro", "Merci pour votre confiance.", '''
 <div class="g-tete"><div class="wrap">
 <h1>Merci, bienvenue dans Hoplien Pro</h1>
-<p class="chapo">Votre abonnement est enregistré. Connectez-vous à votre compte avec l'adresse e-mail utilisée pour le paiement : les fonctions Pro y sont activées.</p>
+<p class="chapo">Votre abonnement est enregistré. Votre compte Hoplien passe en Pro sous 24 h : connectez-vous avec l'adresse e-mail utilisée pour le paiement pour en profiter.</p>
 <p><a class="btn" href="{R}compte/" style="display:inline-block;text-decoration:none">Ouvrir mon compte</a></p>
 <p class="petit-txt">Un souci avec votre abonnement ? Écrivez à <a href="mailto:contact@hoplien.fr">contact@hoplien.fr</a>, nous répondons rapidement.</p>
 </div></div>''', robots="noindex,nofollow", sitemap=False)

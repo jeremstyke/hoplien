@@ -34,8 +34,8 @@ function dessinerQR(cv,txt){
 }
 if(LOGO_PRO&&ls("hop_logo"))chargerLogo(ls("hop_logo")).then(function(){if(dernierQR)dessinerQR(dernierQR[0],dernierQR[1])});
 // Bloc « Ajouter mon logo » sous un QR code
-// Réservé à la future offre payante (décision du 28 nov 2026) : désactivé tant qu'elle n'existe pas
-var LOGO_PRO=(function(){try{var s=(ls("hop_t")||"").split(".")[0].replace(/-/g,"+").replace(/_/g,"/");return decodeURIComponent(escape(atob(s)))==="juryjeremy@gmail.com"}catch(e){return false}})();
+// Réservé à l'offre Pro (compte Pro) et au compte de Jérémy
+var LOGO_PRO=(function(){try{var s=(ls("hop_t")||"").split(".")[0].replace(/-/g,"+").replace(/_/g,"/");return decodeURIComponent(escape(atob(s)))==="juryjeremy@gmail.com"||ls("hop_pro")==="1"}catch(e){return false}})();
 function logoUI(parent,redessiner){
   if(!LOGO_PRO||!parent||parent.querySelector(".qr-logo"))return;
   var d=document.createElement("div");d.className="qr-logo";parent.appendChild(d);
@@ -144,8 +144,8 @@ if(cpt){
     var t=ls("hop_t");if(!t){vueConnexion();return}
     $("v-moi").classList.remove("cache");$("v-co").classList.add("cache");$("moi-l").innerHTML='<li class="tb-vide"><span>Chargement de vos liens...</span></li>';
     post({action:"moi",t:t,liens:liens().map(function(x){return{code:x.code,cle:x.cle}})}).then(function(j){
-      if(!j.ok){ls("hop_t",null);vueConnexion();$("co-msg").textContent="Votre connexion a expiré. Recevez un nouveau code.";return}
-      $("moi-email").textContent="Connecté avec "+j.email;DONNEES=j.liens||[];tout();
+      if(!j.ok){ls("hop_t",null);ls("hop_pro",null);vueConnexion();$("co-msg").textContent="Votre connexion a expiré. Recevez un nouveau code.";return}
+      ls("hop_pro",j.pro?"1":null);if(j.pro)LOGO_PRO=true;$("moi-email").textContent="Connecté avec "+j.email+(j.pro?" · Hoplien Pro jusqu'au "+new Date(j.pro_jusqu).toLocaleDateString("fr-FR"):"");DONNEES=j.liens||[];tout();
     }).catch(function(){$("moi-l").innerHTML='<li class="tb-vide"><span>Pas de connexion, rechargez la page.</span></li>'});
   }
   $("filtre").oninput=liste;$("tri").onchange=liste;
@@ -169,7 +169,7 @@ if(cpt){
       if(j.ok){ls("hop_t",j.t);m.textContent="";$("co-code").value="";hit("connecte");if(window.hopRetour&&hopRetour())return;charger();return}
       m.textContent=j.raison==="code"?"Code incorrect."+(j.reste>0?" Encore "+j.reste+" essai"+(j.reste>1?"s":"")+".":""):j.raison==="essais"?"Trop d'essais. Demandez un nouveau code.":"Ce code a expiré. Demandez-en un nouveau.";
     }).catch(function(){b.disabled=false;b.textContent="Me connecter";m.textContent="Pas de connexion, réessayez."})};
-  $("sup-compte").onclick=function(){var b=this;if(b.dataset.ok!=="1"){b.dataset.ok="1";b.textContent="Je confirme : tout supprimer";return}b.disabled=true;post({action:"supprimer_compte",t:ls("hop_t")}).then(function(j){if(!j.ok)throw 0;ls("hop_t",null);ls("hop_liens",null);vueConnexion();toast("Compte supprimé. Vos données sont effacées.")}).catch(function(){b.disabled=false;toast("Erreur, réessayez ou écrivez à contact@hoplien.fr")})};
+  $("sup-compte").onclick=function(){var b=this;if(b.dataset.ok!=="1"){b.dataset.ok="1";b.textContent="Je confirme : tout supprimer";return}b.disabled=true;post({action:"supprimer_compte",t:ls("hop_t")}).then(function(j){if(!j.ok)throw 0;ls("hop_t",null);ls("hop_pro",null);ls("hop_liens",null);vueConnexion();toast("Compte supprimé. Vos données sont effacées.")}).catch(function(){b.disabled=false;toast("Erreur, réessayez ou écrivez à contact@hoplien.fr")})};
   function iaAfficher(act){var z=$("ia-zone");z.innerHTML='<p class="petit-txt">Chargement...</p>';
     post({action:act,t:ls("hop_t")}).then(function(j){if(!j.ok)throw 0;
       z.innerHTML='<div class="ia-url"><code id="ia-u"></code><button class="ic" id="ia-copier" type="button">Copier</button></div>'+boutonsIA(j.url)+'<ul class="ia-etapes"><li><b>Claude</b> : Paramètres, Connecteurs, ajouter un connecteur personnalisé, puis coller l\'adresse.</li><li><b>ChatGPT</b> : Paramètres, Applications et connecteurs, mode développeur, créer un connecteur avec cette adresse (sans authentification).</li><li><b>Le Chat (Mistral)</b> : Connecteurs, ajouter un connecteur MCP, puis coller l\'adresse.</li><li><b>Gemini</b> : sur gemini.google.com, Paramètres, Applications connectées, ajouter une application personnalisée, puis coller l\'adresse.</li></ul><button class="lien-btn" id="ia-neuf" type="button">Générer une nouvelle adresse</button>';
@@ -178,7 +178,7 @@ if(cpt){
       $("ia-neuf").onclick=function(){var b=this;if(b.dataset.ok!=="1"){b.dataset.ok="1";b.textContent="Confirmer : l'ancienne adresse cessera de marcher";return}iaAfficher("cle_ia_nouvelle");toast("Nouvelle adresse créée")};
     }).catch(function(){z.innerHTML='<p class="petit-txt">Impossible de récupérer l\'adresse, réessayez.</p>'})}
   $("ia-voir").onclick=function(){iaAfficher("cle_ia")};
-  $("deco").onclick=function(){ls("hop_t",null);vueConnexion();toast("Vous êtes déconnecté")};
+  $("deco").onclick=function(){ls("hop_t",null);ls("hop_pro",null);vueConnexion();toast("Vous êtes déconnecté")};
   charger();
 }
 
@@ -194,7 +194,7 @@ function boutonsIA(u){var e=encodeURIComponent,cfg=btoa(JSON.stringify({url:u}))
   +(mobile?'<p class="petit-txt">Cursor et VS Code sont des logiciels pour ordinateur : ouvrez cette page sur votre PC pour les ajouter en un clic. ChatGPT, Gemini et Le Chat : copiez l\'adresse et suivez les étapes (sur ordinateur pour ChatGPT et Gemini).</p>':'<p class="petit-txt">ChatGPT, Gemini et Le Chat n\'ont pas encore d\'ajout en un clic : copiez l\'adresse et suivez les étapes.</p>')}
 var iap=$("ia-perso");
 if(iap&&ls("hop_t")){
-  post({action:"cle_ia",t:ls("hop_t")}).then(function(j){if(!j.ok){if(j._s===401||j._s===403)ls("hop_t",null);return}
+  post({action:"cle_ia",t:ls("hop_t")}).then(function(j){if(!j.ok){if(j._s===401||j._s===403)ls("hop_t",null);ls("hop_pro",null);return}
     iap.innerHTML='<p>Ajoutez Hoplien en un clic, ou copiez votre adresse et collez-la dans les réglages de votre IA (étapes plus bas).</p>'+boutonsIA(j.url)+'<div class="ia-url"><code id="ia-u"></code><button class="btn petit" id="ia-c" type="button">Copier</button></div><p class="petit-txt">Besoin d\'une nouvelle adresse ? Rendez-vous dans <a href="../compte/">Mon compte</a>, rubrique Hoplien dans votre IA.</p>';
     $("ia-u").textContent=j.url;$("ia-c").onclick=function(){copier(j.url,this)};
   }).catch(function(){});

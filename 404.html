@@ -27,7 +27,7 @@ var HOP={url:null,code:null};
   HOP.req=fetch("https://txvrlvcxfnylnrpdrxtt.supabase.co/rest/v1/rpc/hop_go",{method:"POST",headers:{"apikey":"sb_publishable_7aA-njoU5fU2ialO0ExwQQ_REHjAEIe","Content-Type":"application/json"},body:JSON.stringify({c:p})})
     .then(function(r){return r.json()})
     .then(function(j){var l=Array.isArray(j)&&j[0];
-      if(l&&l.statut==="ok"&&/^https?:\/\//i.test(l.url)){HOP.url=l.url;return "ok"}
+      if(l&&l.statut==="ok"&&/^https?:\/\//i.test(l.url)){HOP.url=l.url;if(l.direct){location.replace(l.url);return "direct"}return "ok"}
       return l?"bloque":"perdu"})
     .catch(function(){return "erreur"});
 })();
