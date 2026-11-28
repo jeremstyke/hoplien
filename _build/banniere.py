@@ -12,8 +12,8 @@ VARIANTES = {
                         "points": ["Sans inscription, sans pub", "QR code offert", "Liens vérifiés anti-arnaque"],
                         "prix": ("100 % gratuit", ""), "bouton": "Raccourcir"},
     "hoplien-pro": {"badge": "PRO", "l1": "Vos liens courts,", "l2": "version pro.",
-                    "points": ["Sans page d'attente ni pub", "Liens modifiables, QR codes", "Fait en France"],
-                    "prix": ("4,90 €", "/ mois"), "bouton": "Essayer"},
+                    "points": ["Sans page d'attente ni pub", "QR codes à votre logo", "Fait en France"],
+                    "prix": ("6,99 € HT", "/ mois"), "bouton": "Essayer"},
 }
 
 def dessiner(nom, v):
