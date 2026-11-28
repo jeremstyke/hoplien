@@ -29,7 +29,7 @@ def page(path, title, desc, body, robots="index,follow", schema=None, qr=False, 
 {ICON}
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/icon-32.png"><link rel="apple-touch-icon" href="/assets/icon-180.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#2F4BFF">
 {FONTS}
-<link rel="stylesheet" href="{R}assets/hop.css?v=10">
+<link rel="stylesheet" href="{R}assets/hop.css?v=11">
 {sch}
 </head>
 <body>
@@ -55,7 +55,7 @@ def page(path, title, desc, body, robots="index,follow", schema=None, qr=False, 
 </footer>
 <div class="toast" id="toast" role="status"></div>
 {f'<script src="{R}assets/qrcode.js"></script>' if qr else ''}
-<script src="{R}assets/hop.js?v=10"></script>
+<script src="{R}assets/hop.js?v=11"></script>
 </body>
 </html>
 '''
@@ -246,7 +246,7 @@ page("/compte/", "Mon compte Hoplien : mes liens courts et leurs clics", "Retrou
     <section class="tb-ia" aria-labelledby="ia-t">
       <div class="tb-ia-txt"><h2 id="ia-t">Hoplien dans votre IA</h2>
       <p>Raccourcissez vos liens, créez des QR codes et voyez vos clics directement depuis Claude, ChatGPT ou Le Chat, en écrivant simplement « raccourcis ce lien ». Ajoutez votre adresse personnelle comme connecteur (MCP) dans les réglages de votre IA.</p></div>
-      <div class="tb-ia-zone" id="ia-zone"><button class="btn" id="ia-voir" type="button">Afficher mon adresse de connecteur</button></div>
+      <div class="tb-ia-zone" id="ia-zone"><button class="btn" id="ia-voir" type="button">Afficher mon adresse</button></div>
       <p class="petit-txt">Cette adresse donne accès à votre compte : ne la partagez pas. En cas de doute, générez-en une nouvelle, l'ancienne cessera de fonctionner.</p>
     </section>
     <details class="zone-sup"><summary>Supprimer mon compte</summary>

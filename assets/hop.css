@@ -362,3 +362,4 @@ pre.code{white-space:pre;overflow-x:auto;word-break:normal}
 .g-cta-bas p{margin:0}
 .install{text-align:center;margin:10px 0 0}.install .petit-txt{display:inline-block;max-width:420px}
 .appli{padding:48px 0}.appli .etapes{margin-top:18px}.install-gros{margin:14px 0 0}
+.tb-ia .btn,.g-tete .btn,.appli .btn{white-space:normal;max-width:100%}
