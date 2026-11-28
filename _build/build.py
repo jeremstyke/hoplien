@@ -50,7 +50,7 @@ def page(path, title, desc, body, robots="index,follow", schema=None, qr=False, 
 <footer>
   <div class="wrap">
     <span><b class="logo" style="font-size:18px;color:var(--encre)">hop<i>/</i>lien</b>, raccourcisseur de liens fait en France.</span>
-    <span><a href="{R}guides/">Guides</a> <a href="{R}ia/">Connecteur IA</a> <a href="/#appli">Installer l'appli</a> <a href="{R}mentions-legales/">Mentions légales</a> <a href="{R}signaler/">Signaler un abus</a> <a href="mailto:contact@hoplien.fr">Contact</a></span>
+    <span><a href="{R}guides/">Guides</a> <a href="{R}ia/">Connecteur IA</a> <a href="{R}appli/">Installer l'appli</a> <a href="{R}mentions-legales/">Mentions légales</a> <a href="{R}signaler/">Signaler un abus</a> <a href="mailto:contact@hoplien.fr">Contact</a></span>
   </div>
 </footer>
 <div class="toast" id="toast" role="status"></div>
@@ -173,7 +173,7 @@ page("/", "Raccourcir un lien gratuitement : Hoplien, raccourcisseur d'URL fran�
   <div class="wrap">
     <h2>Hoplien sur votre téléphone et votre ordinateur</h2>
     <p class="sous">Installez Hoplien comme une appli, gratuitement et sans passer par un store : une icône sur votre écran, et vos liens à portée de main.</p>
-    <p class="install-gros"><button class="btn cache" id="installer2" type="button">Installer Hoplien maintenant</button></p>
+    <p class="install-gros"><button class="btn cache" id="installer2" type="button">Installer Hoplien maintenant</button> <a href="appli/">Toutes les explications</a></p>
     <div class="etapes">
       <div><h3>Android</h3><p>Dans Chrome, touchez le menu ⋮ puis « Installer l'application ». Ensuite, Hoplien apparaît dans le menu Partager de vos applis : partagez une page, elle est raccourcie aussitôt.</p></div>
       <div><h3>iPhone et iPad</h3><p>Dans Safari, touchez le bouton Partager puis « Sur l'écran d'accueil ». Hoplien s'ouvre ensuite en plein écran, comme une appli.</p></div>
@@ -357,6 +357,65 @@ page("/ia/", "Connecteur IA Hoplien : raccourcir un lien depuis Claude, ChatGPT 
  {"@context": "https://schema.org", "@type": "HowTo", "name": "Ajouter le connecteur Hoplien à Claude", "step": [{"@type": "HowToStep", "text": t} for t in ["Ouvrez Paramètres, puis Connecteurs.", "Cliquez sur Ajouter un connecteur personnalisé.", "Nommez-le Hoplien, collez l'adresse du connecteur et validez.", "Activez Hoplien dans une conversation et demandez de raccourcir un lien."]]},
  {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": BASE + "/"}, {"@type": "ListItem", "position": 2, "name": "Connecteur IA", "item": BASE + "/ia/"}]}])
 
+# Appli (PWA)
+APP_FAQ = [
+ ("L'appli Hoplien est-elle gratuite ?", "Oui, entièrement. Elle s'installe directement depuis le site, sans passer par l'App Store ni le Play Store, sans pub et sans inscription."),
+ ("Pourquoi Hoplien n'est pas sur le Play Store ou l'App Store ?", "Hoplien est une appli web installable (PWA). Elle s'installe depuis le navigateur, prend très peu de place et se met à jour toute seule, sans téléchargement."),
+ ("Comment raccourcir un lien depuis une autre appli ?", "Sur Android, une fois Hoplien installé, ouvrez la page à raccourcir (YouTube, Amazon, un article...), touchez Partager puis Hoplien : le lien court est créé tout de suite. Sur iPhone, copiez le lien et collez-le dans l'appli Hoplien."),
+ ("L'appli marche-t-elle sans connexion ?", "Elle s'ouvre même sans réseau, mais il faut une connexion pour créer un lien court, puisque le lien doit être enregistré sur nos serveurs."),
+ ("Comment désinstaller Hoplien ?", "Comme n'importe quelle appli : appui long sur l'icône puis Supprimer sur téléphone. Sur ordinateur, ouvrez Hoplien, cliquez sur le menu de la fenêtre puis Désinstaller."),
+ ("Mes liens sont-ils synchronisés entre le téléphone et l'ordinateur ?", "Oui, si vous êtes connecté à votre compte gratuit sur les deux : vos liens et leurs clics apparaissent partout."),
+]
+page("/appli/", "Appli Hoplien : raccourcir un lien depuis votre téléphone ou votre PC", "Installez gratuitement l'appli Hoplien sur Android, iPhone, Windows ou Mac, sans store. Raccourcissez un lien depuis le menu Partager de vos applis.", '''
+<div class="g-tete"><div class="wrap">
+<p class="fil"><a href="{R}">Hoplien</a> <span aria-hidden="true">/</span> Appli</p>
+<h1>L'appli Hoplien, sur téléphone et ordinateur</h1>
+<p class="chapo">Une icône Hoplien sur votre écran, et vos liens courts en deux secondes. L'appli est gratuite, sans pub et s'installe directement depuis le site, sans passer par un store.</p>
+<p class="install-gros"><button class="btn cache" id="installer2" type="button">Installer Hoplien maintenant</button></p>
+</div></div>
+<div class="wrap g-index ia-page">
+<article class="g-corps ia-corps">
+<h2>Ce que l'appli change</h2>
+<ul class="ia-ex">
+<li>Hoplien s'ouvre en plein écran, comme une vraie appli, depuis son icône.</li>
+<li>Sur Android, Hoplien apparaît dans le menu Partager : partagez une page, elle est raccourcie aussitôt.</li>
+<li>Un appui long sur l'icône donne accès à Mes liens et au connecteur IA.</li>
+<li>Elle pèse presque rien et se met à jour toute seule.</li>
+</ul>
+
+<h2>Installer Hoplien sur Android</h2>
+<ol class="pas">
+<li>Ouvrez <b>hoplien.fr</b> dans Chrome.</li>
+<li>Touchez le bouton <b>Installer Hoplien maintenant</b> en haut de cette page, ou le menu <b>⋮</b> puis <b>Installer l'application</b>.</li>
+<li>Confirmez : l'icône Hoplien apparaît sur votre écran d'accueil.</li>
+<li>Pour raccourcir un lien depuis une autre appli, touchez <b>Partager</b> puis <b>Hoplien</b>.</li>
+</ol>
+
+<h2>Installer Hoplien sur iPhone et iPad</h2>
+<ol class="pas">
+<li>Ouvrez <b>hoplien.fr</b> dans Safari.</li>
+<li>Touchez le bouton <b>Partager</b> (le carré avec une flèche vers le haut).</li>
+<li>Faites défiler et choisissez <b>Sur l'écran d'accueil</b>, puis <b>Ajouter</b>.</li>
+</ol>
+<p class="astuce">Sur iPhone, Apple ne permet pas aux applis web d'apparaître dans le menu Partager. Copiez simplement le lien et collez-le dans Hoplien.</p>
+
+<h2>Installer Hoplien sur ordinateur (Windows, Mac, Linux)</h2>
+<ol class="pas">
+<li>Ouvrez <b>hoplien.fr</b> dans Chrome ou Edge.</li>
+<li>Cliquez sur l'icône d'installation à droite de la barre d'adresse, ou sur le bouton <b>Installer Hoplien maintenant</b>.</li>
+<li>Hoplien s'ouvre dans sa propre fenêtre. Vous le retrouvez dans le menu Démarrer, le Dock ou le lanceur d'applis.</li>
+</ol>
+<p class="astuce">Sur Mac avec Safari, utilisez le menu <b>Fichier</b> puis <b>Ajouter au Dock</b>.</p>
+
+<h2>Questions fréquentes</h2>
+''' + "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in APP_FAQ) + '''
+<div class="g-cta-bas"><p>Vous préférez votre IA ? Hoplien marche aussi dans Claude, ChatGPT et Le Chat.</p><a class="btn" href="{R}ia/" style="display:inline-block;text-decoration:none">Connecteur IA</a></div>
+</article>
+</div>''', schema=[
+ {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in APP_FAQ]},
+ {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Hoplien", "url": BASE + "/appli/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Android, iOS, Windows, macOS, Linux", "inLanguage": "fr", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}},
+ {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": BASE + "/"}, {"@type": "ListItem", "position": 2, "name": "Appli", "item": BASE + "/appli/"}]}])
+
 # Signaler
 page("/signaler/", "Signaler un lien Hoplien dangereux ou frauduleux", "Un lien hoplien.fr mène vers une arnaque, un virus ou un contenu illégal ? Signalez-le, nous l'examinons rapidement.", '''
 <div class="wrap hero">
@@ -484,7 +543,7 @@ Allow: /
 Sitemap: https://hoplien.fr/sitemap.xml
 """
 open(os.path.join(ROOT, "robots.txt"), "w").write(ROBOTS)
-LLMS = "# Hoplien\n\n> Hoplien (hoplien.fr) est un raccourcisseur de liens français, gratuit et sans inscription. Il transforme un long lien en lien court (hoplien.fr/ab3k9), crée un QR code téléchargeable, affiche un aperçu de 5 secondes sans pub qui montre la destination avant la redirection, et vérifie chaque lien contre les arnaques.\n\n## Fonctions\n\n- Raccourcir un lien gratuitement, sans compte : collez le lien sur https://hoplien.fr/\n- QR code gratuit, sans expiration, à télécharger en image\n- Compte gratuit sans mot de passe (code à 6 chiffres par e-mail) : nom personnalisé (hoplien.fr/soldes-noel), liste de ses liens et nombre de clics par jour\n- Anti-arnaque : sites dangereux, traceurs d'adresse IP et liens déjà raccourcis refusés ; signalement public des liens (https://hoplien.fr/signaler/)\n- Connecteur IA (MCP) pour Claude, ChatGPT et Le Chat : https://hoplien.fr/ia/ (adresse personnelle dans Mon compte, compte gratuit requis ; transport HTTP ; outils raccourcir_lien, qr_code, mes_liens)\n- Données hébergées dans l'Union européenne, aucune adresse IP des visiteurs enregistrée\n\n## Pages utiles\n\n" + "".join(f"- [{g['titre']}]({BASE}/guides/{g['slug']}/): {g['desc']}\n" for g in GUIDES) + "- [Mentions légales](https://hoplien.fr/mentions-legales/)\n\n## Contact\n\ncontact@hoplien.fr\n"
+LLMS = "# Hoplien\n\n> Hoplien (hoplien.fr) est un raccourcisseur de liens français, gratuit et sans inscription. Il transforme un long lien en lien court (hoplien.fr/ab3k9), crée un QR code téléchargeable, affiche un aperçu de 5 secondes sans pub qui montre la destination avant la redirection, et vérifie chaque lien contre les arnaques.\n\n## Fonctions\n\n- Raccourcir un lien gratuitement, sans compte : collez le lien sur https://hoplien.fr/\n- QR code gratuit, sans expiration, à télécharger en image\n- Compte gratuit sans mot de passe (code à 6 chiffres par e-mail) : nom personnalisé (hoplien.fr/soldes-noel), liste de ses liens et nombre de clics par jour\n- Anti-arnaque : sites dangereux, traceurs d'adresse IP et liens déjà raccourcis refusés ; signalement public des liens (https://hoplien.fr/signaler/)\n- Connecteur IA (MCP) pour Claude, ChatGPT et Le Chat : https://hoplien.fr/ia/ (adresse personnelle dans Mon compte, compte gratuit requis ; transport HTTP ; outils raccourcir_lien, qr_code, mes_liens)\n- Appli installable (PWA) sur Android, iPhone et ordinateur, avec partage de lien depuis le menu Partager sur Android : https://hoplien.fr/appli/\n- Données hébergées dans l'Union européenne, aucune adresse IP des visiteurs enregistrée\n\n## Pages utiles\n\n" + "".join(f"- [{g['titre']}]({BASE}/guides/{g['slug']}/): {g['desc']}\n" for g in GUIDES) + "- [Mentions légales](https://hoplien.fr/mentions-legales/)\n\n## Contact\n\ncontact@hoplien.fr\n"
 open(os.path.join(ROOT, "llms.txt"), "w").write(LLMS)
 MANIF = {"id": "/", "name": "Hoplien : raccourcisseur de liens", "short_name": "Hoplien", "description": "Raccourcisseur de liens gratuit, QR codes et clics", "start_url": "/?pwa=1", "scope": "/", "display": "standalone", "orientation": "portrait", "categories": ["utilities", "productivity"], "share_target": {"action": "/", "method": "GET", "params": {"title": "t", "text": "x", "url": "u"}}, "shortcuts": [{"name": "Mes liens", "url": "/compte/", "icons": [{"src": "/assets/icon-192.png", "sizes": "192x192"}]}, {"name": "Connecteur IA", "url": "/ia/", "icons": [{"src": "/assets/icon-192.png", "sizes": "192x192"}]}], "background_color": "#EDF1FF", "theme_color": "#2F4BFF", "lang": "fr", "icons": [{"src": "/assets/icon-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "/assets/icon-512.png", "sizes": "512x512", "type": "image/png"}]}
 open(os.path.join(ROOT, "site.webmanifest"), "w").write(json.dumps(MANIF, ensure_ascii=False, indent=1))

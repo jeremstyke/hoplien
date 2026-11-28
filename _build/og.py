@@ -79,6 +79,7 @@ PAGES = {
     "signaler": ("Signaler un lien dangereux", "Arnaque, faux site, virus : dites-le nous, le lien est examiné rapidement.", "hoplien.fr/signaler", "Sécurité"),
     "guides": ("Guides : liens courts et QR codes", "Tout pour partager vos liens plus simplement.", "hoplien.fr/guides", "Guides"),
     "ia": ("Raccourcir un lien depuis votre IA", "Claude, ChatGPT, Le Chat : « raccourcis ce lien », et hop.", "hoplien.fr/ia", "Connecteur IA"),
+    "appli": ("L'appli Hoplien", "Android, iPhone, PC : installée en un clic, sans store.", "hoplien.fr/appli", "Appli"),
     "mentions-legales": ("Mentions légales et confidentialité", "Aucune adresse IP des visiteurs enregistrée. Données hébergées en Europe.", "hoplien.fr", None),
 }
 import sys
