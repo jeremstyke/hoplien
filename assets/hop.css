@@ -365,3 +365,6 @@ pre.code{white-space:pre;overflow-x:auto;word-break:normal}
 .tb-ia .btn,.g-tete .btn,.appli .btn{white-space:normal;max-width:100%}
 .install .btn{display:inline-block;text-decoration:none;background:var(--blanc);color:var(--encre);border:2px solid var(--encre);white-space:normal;max-width:100%;font-size:15px;padding:10px 18px}
 .ia-boutons{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.ia-boutons .btn{text-decoration:none;display:inline-block}
+
+.qr-logo{margin-top:12px;font-size:14px;color:var(--gris)}.qr-logo a{color:var(--bleu)}
+.qr-logo-btn{background:none;border:0;padding:0;color:var(--bleu);font:inherit;font-size:14px;cursor:pointer;text-decoration:underline}

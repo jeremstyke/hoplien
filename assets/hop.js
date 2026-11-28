@@ -16,13 +16,40 @@ if(/[?&]moi=1/.test(location.search))ls("aff_moi","1");
 hit("view");
 window.hopHit=hit;
 
-// QR code réel (bibliothèque qrcode-generator) avec mention hoplien.fr dessous
+// QR code réel (bibliothèque qrcode-generator) avec mention hoplien.fr dessous, et logo au centre (compte gratuit)
+var logoImg=null,dernierQR=null;
+function chargerLogo(src){return new Promise(function(ok){if(!src){logoImg=null;return ok()}var i=new Image();i.onload=function(){logoImg=i;ok()};i.onerror=function(){logoImg=null;ok()};i.src=src})}
 function dessinerQR(cv,txt){
-  var q=qrcode(0,"M");q.addData(txt);q.make();var n=q.getModuleCount(),t=8,m=4*t,pied=34;
+  dernierQR=[cv,txt];
+  var q=qrcode(0,logoImg?"H":"M");q.addData(txt);q.make();var n=q.getModuleCount(),t=8,m=4*t,pied=34;
   cv.width=n*t+2*m;cv.height=n*t+2*m+pied;var c=cv.getContext("2d");
   c.fillStyle="#fff";c.fillRect(0,0,cv.width,cv.height);c.fillStyle="#12173A";
   for(var y=0;y<n;y++)for(var x=0;x<n;x++)if(q.isDark(y,x))c.fillRect(m+x*t,m+y*t,t,t);
+  if(logoImg){
+    var cote=Math.round(n*t*0.22),cx=m+n*t/2,cy=m+n*t/2,pad=Math.round(t*0.8),r=Math.min(logoImg.width/logoImg.height,4),lw=r>=1?cote:cote*r,lh=r>=1?cote/r:cote;
+    c.fillStyle="#fff";c.beginPath();if(c.roundRect)c.roundRect(cx-lw/2-pad,cy-lh/2-pad,lw+2*pad,lh+2*pad,t);else c.rect(cx-lw/2-pad,cy-lh/2-pad,lw+2*pad,lh+2*pad);c.fill();
+    c.drawImage(logoImg,cx-lw/2,cy-lh/2,lw,lh);
+  }
   c.font="bold 18px Arial,sans-serif";c.textAlign="center";c.fillStyle="#2F4BFF";c.fillText("Créé avec hoplien.fr",cv.width/2,cv.height-16);
+}
+if(ls("hop_logo"))chargerLogo(ls("hop_logo")).then(function(){if(dernierQR)dessinerQR(dernierQR[0],dernierQR[1])});
+// Bloc « Ajouter mon logo » sous un QR code
+function logoUI(parent,redessiner){
+  if(!parent||parent.querySelector(".qr-logo"))return;
+  var d=document.createElement("div");d.className="qr-logo";parent.appendChild(d);
+  function maj(){
+    if(!ls("hop_t")){d.innerHTML='<a href="/compte/">Mettre votre logo au centre du QR code</a> <span>(compte gratuit)</span>';return}
+    d.innerHTML='<label class="qr-logo-btn">'+(ls("hop_logo")?"Changer mon logo":"Ajouter mon logo")+'<input type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" hidden></label>'+(ls("hop_logo")?' <button type="button" class="qr-logo-btn" data-x="1">Retirer</button>':'');
+    var inp=d.querySelector("input");
+    inp.onchange=function(){var f=inp.files&&inp.files[0];if(!f)return;if(f.size>5e6){toast("Image trop lourde (5 Mo maximum)");return}
+      var rd=new FileReader();rd.onload=function(){var im=new Image();im.onload=function(){
+        var s=Math.min(1,256/Math.max(im.width,im.height)),cv=document.createElement("canvas");cv.width=Math.max(1,Math.round(im.width*s));cv.height=Math.max(1,Math.round(im.height*s));
+        cv.getContext("2d").drawImage(im,0,0,cv.width,cv.height);var u=cv.toDataURL("image/png");ls("hop_logo",u);
+        chargerLogo(u).then(function(){redessiner();maj();toast("Logo ajouté au QR code");hit("qr","logo")})};
+        im.onerror=function(){toast("Cette image ne peut pas être lue")};im.src=rd.result};rd.readAsDataURL(f)};
+    var x=d.querySelector("[data-x]");if(x)x.onclick=function(){ls("hop_logo",null);chargerLogo(null).then(function(){redessiner();maj()})};
+  }
+  maj();
 }
 
 // Accueil : création d'un lien
@@ -60,7 +87,7 @@ if(f){
     }).catch(function(){bt.disabled=false;bt.textContent="Raccourcir";$("err").textContent="Pas de connexion. Vérifiez votre réseau et réessayez."});
   };
   $("copier").onclick=function(){copier(court,this);hit("copie")};
-  $("voirqr").onclick=function(){var q=$("qr");q.classList.toggle("on");if(q.classList.contains("on")){dessinerQR($("cv"),court);hit("qr")}};
+  $("voirqr").onclick=function(){var q=$("qr");q.classList.toggle("on");if(q.classList.contains("on")){dessinerQR($("cv"),court);hit("qr");logoUI(q.querySelector("div"),function(){dessinerQR($("cv"),court)})}};
   $("dlqr").onclick=function(){var a=document.createElement("a");a.download="qr-"+court.split("/").pop()+".png";a.href=$("cv").toDataURL("image/png");a.click()};
 }
 
@@ -105,7 +132,7 @@ if(cpt){
         '<div class="tl-act"><button class="ic c1" type="button">Copier</button><button class="ic c3" type="button">QR code</button><button class="ic ic-sup c2" type="button" aria-label="Supprimer ce lien">Supprimer</button></div>';
       li.querySelector("img").onerror=function(){this.style.visibility="hidden"};
       li.querySelector(".c1").onclick=function(){copier("https://hoplien.fr/"+l.code,this)};
-      li.querySelector(".c3").onclick=function(){$("qr-t").textContent="hoplien.fr/"+l.code;dessinerQR($("qr-cv"),"https://hoplien.fr/"+l.code);$("qr-m").classList.remove("cache");$("qr-m").dataset.code=l.code;$("qr-x").focus()};
+      li.querySelector(".c3").onclick=function(){$("qr-t").textContent="hoplien.fr/"+l.code;dessinerQR($("qr-cv"),"https://hoplien.fr/"+l.code);$("qr-m").classList.remove("cache");$("qr-m").dataset.code=l.code;logoUI($("qr-m").querySelector(".qr-boite"),function(){dessinerQR($("qr-cv"),"https://hoplien.fr/"+$("qr-m").dataset.code)});$("qr-x").focus()};
       li.querySelector(".c2").onclick=function(){var b=this;if(b.dataset.ok!=="1"){b.dataset.ok="1";b.textContent="Confirmer";b.classList.add("arme");setTimeout(function(){b.dataset.ok="";b.textContent="Supprimer";b.classList.remove("arme")},4000);return}
         post({action:"supprimer",t:ls("hop_t"),code:l.code}).then(function(j){if(j&&j.liens){DONNEES=j.liens;tout()}else{DONNEES=DONNEES.filter(function(x){return x.code!==l.code});tout()}toast("Lien supprimé")})};
       ul.appendChild(li)});

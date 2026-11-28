@@ -29,7 +29,7 @@ def page(path, title, desc, body, robots="index,follow", schema=None, qr=False, 
 {ICON}
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/icon-32.png"><link rel="apple-touch-icon" href="/assets/icon-180.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#2F4BFF">
 {FONTS}
-<link rel="stylesheet" href="{R}assets/hop.css?v=13">
+<link rel="stylesheet" href="{R}assets/hop.css?v=14">
 {sch}
 </head>
 <body>
@@ -55,7 +55,7 @@ def page(path, title, desc, body, robots="index,follow", schema=None, qr=False, 
 </footer>
 <div class="toast" id="toast" role="status"></div>
 {f'<script src="{R}assets/qrcode.js"></script>' if qr else ''}
-<script src="{R}assets/hop.js?v=15"></script>
+<script src="{R}assets/hop.js?v=16"></script>
 </body>
 </html>
 '''
@@ -148,7 +148,7 @@ page("/", "Raccourcir un lien gratuitement : Hoplien, raccourcisseur d'URL fran�
     <div class="trois">
       <div><h3>Un aperçu qui rassure</h3><p>Avant d'arriver, vos visiteurs voient pendant 5 secondes où mène le lien. Jamais de pub, et un bouton pour y aller tout de suite.</p></div>
       <div><h3>Un QR code offert</h3><p>Chaque lien court a son QR code, à télécharger et imprimer sur une affiche, un menu ou une carte.</p></div>
-      <div><h3>Un compte gratuit</h3><p>Sans mot de passe : choisissez le nom de vos liens (hoplien.fr/soldes-noel) et voyez combien de personnes cliquent, jour par jour.</p></div>
+      <div><h3>Un compte gratuit</h3><p>Sans mot de passe : choisissez le nom de vos liens (hoplien.fr/soldes-noel) voyez combien de personnes cliquent, jour par jour, et mettez votre logo au centre de vos QR codes.</p></div>
     </div>
   </div>
 </section>
