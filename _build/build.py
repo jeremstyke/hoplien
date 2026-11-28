@@ -29,7 +29,7 @@ def page(path, title, desc, body, robots="index,follow", schema=None, qr=False, 
 {ICON}
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/icon-32.png"><link rel="apple-touch-icon" href="/assets/icon-180.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#2F4BFF">
 {FONTS}
-<link rel="stylesheet" href="{R}assets/hop.css?v=12">
+<link rel="stylesheet" href="{R}assets/hop.css?v=13">
 {sch}
 </head>
 <body>
@@ -55,7 +55,7 @@ def page(path, title, desc, body, robots="index,follow", schema=None, qr=False, 
 </footer>
 <div class="toast" id="toast" role="status"></div>
 {f'<script src="{R}assets/qrcode.js"></script>' if qr else ''}
-<script src="{R}assets/hop.js?v=12"></script>
+<script src="{R}assets/hop.js?v=13"></script>
 </body>
 </html>
 '''
@@ -287,7 +287,7 @@ MCP_URL = "https://txvrlvcxfnylnrpdrxtt.supabase.co/functions/v1/hop-mcp"
 IA_FAQ = [
  ("C'est quoi un connecteur MCP ?", "MCP (Model Context Protocol) est la norme qui permet à une IA comme Claude, ChatGPT ou Le Chat d'utiliser un service extérieur. Une fois le connecteur Hoplien ajouté, votre IA peut créer de vrais liens courts hoplien.fr au lieu d'inventer une adresse."),
  ("Le connecteur est-il gratuit ?", "Oui, comme Hoplien. Il faut juste un compte Hoplien gratuit, sans mot de passe, pour obtenir votre adresse personnelle. Vos liens arrivent ensuite dans votre tableau de bord."),
- ("Faut-il un abonnement payant à l'IA ?", "Ça dépend de l'IA. Sur Claude, ajouter un connecteur personnalisé demande une offre payante (Pro, Max, Team ou Enterprise). Sur ChatGPT, il faut activer le mode développeur, réservé à certaines offres. Le Chat de Mistral accepte aussi les connecteurs MCP."),
+ ("Faut-il un abonnement payant à l'IA ?", "Ça dépend de l'IA. Sur Claude, toutes les offres acceptent les connecteurs personnalisés, avec un seul connecteur personnalisé sur l'offre gratuite. Sur ChatGPT, il faut activer le mode développeur, réservé à certaines offres. Le Chat de Mistral accepte aussi les connecteurs MCP."),
  ("Mes liens créés depuis l'IA sont-ils vérifiés ?", "Oui. Ils passent par les mêmes contrôles anti-arnaque que sur le site : sites dangereux, traceurs d'adresse IP et liens déjà raccourcis sont refusés."),
  ("L'IA voit-elle mes données ?", "L'IA ne voit que ce que le connecteur lui renvoie : le lien court créé, le QR code, ou la liste de vos liens et de leurs clics. Votre adresse e-mail n'est jamais transmise."),
  ("J'ai partagé mon adresse personnelle par erreur, que faire ?", "Allez dans Mon compte, rubrique Hoplien dans votre IA, et cliquez sur Générer une nouvelle adresse. L'ancienne cesse de fonctionner tout de suite."),
@@ -320,8 +320,8 @@ page("/ia/", "Connecteur IA Hoplien : raccourcir un lien depuis Claude, ChatGPT 
 
 <h2>Ajouter Hoplien à Claude</h2>
 <ol class="pas">
-<li>Sur claude.ai ou dans l'application, ouvrez <b>Paramètres</b>, puis <b>Connecteurs</b>.</li>
-<li>Cliquez sur <b>Ajouter un connecteur personnalisé</b>.</li>
+<li>Le plus simple : connectez-vous plus haut et cliquez sur <b>Ajouter à Claude</b>, la fenêtre d'ajout s'ouvre déjà remplie.</li>
+<li>Sinon, sur claude.ai, ouvrez <b>Personnaliser</b>, puis <b>Connecteurs</b>, et cliquez sur <b>Ajouter un connecteur personnalisé</b>.</li>
 <li>Nommez-le Hoplien et collez votre adresse de connecteur, puis validez.</li>
 <li>Dans une conversation, vérifiez que Hoplien est activé dans le menu des outils, et demandez « raccourcis ce lien ».</li>
 </ol>

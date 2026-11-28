@@ -364,3 +364,4 @@ pre.code{white-space:pre;overflow-x:auto;word-break:normal}
 .appli{padding:48px 0}.appli .etapes{margin-top:18px}.install-gros{margin:14px 0 0}
 .tb-ia .btn,.g-tete .btn,.appli .btn{white-space:normal;max-width:100%}
 .install .btn{display:inline-block;text-decoration:none;background:var(--blanc);color:var(--encre);border:2px solid var(--encre);white-space:normal;max-width:100%;font-size:15px;padding:10px 18px}
+.ia-boutons{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.ia-boutons .btn{text-decoration:none;display:inline-block}

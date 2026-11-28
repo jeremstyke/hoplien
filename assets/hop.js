@@ -143,7 +143,7 @@ if(cpt){
   $("sup-compte").onclick=function(){var b=this;if(b.dataset.ok!=="1"){b.dataset.ok="1";b.textContent="Je confirme : tout supprimer";return}b.disabled=true;post({action:"supprimer_compte",t:ls("hop_t")}).then(function(j){if(!j.ok)throw 0;ls("hop_t",null);ls("hop_liens",null);vueConnexion();toast("Compte supprimé. Vos données sont effacées.")}).catch(function(){b.disabled=false;toast("Erreur, réessayez ou écrivez à contact@hoplien.fr")})};
   function iaAfficher(act){var z=$("ia-zone");z.innerHTML='<p class="petit-txt">Chargement...</p>';
     post({action:act,t:ls("hop_t")}).then(function(j){if(!j.ok)throw 0;
-      z.innerHTML='<div class="ia-url"><code id="ia-u"></code><button class="ic" id="ia-copier" type="button">Copier</button></div><ul class="ia-etapes"><li><b>Claude</b> : Paramètres, Connecteurs, ajouter un connecteur personnalisé, puis coller l\'adresse.</li><li><b>ChatGPT</b> : Paramètres, Applications et connecteurs, mode développeur, créer un connecteur avec cette adresse (sans authentification).</li><li><b>Le Chat (Mistral)</b> : Connecteurs, ajouter un connecteur MCP, puis coller l\'adresse.</li></ul><button class="lien-btn" id="ia-neuf" type="button">Générer une nouvelle adresse</button>';
+      z.innerHTML='<div class="ia-url"><code id="ia-u"></code><button class="ic" id="ia-copier" type="button">Copier</button></div>'+boutonsIA(j.url)+'<ul class="ia-etapes"><li><b>Claude</b> : Paramètres, Connecteurs, ajouter un connecteur personnalisé, puis coller l\'adresse.</li><li><b>ChatGPT</b> : Paramètres, Applications et connecteurs, mode développeur, créer un connecteur avec cette adresse (sans authentification).</li><li><b>Le Chat (Mistral)</b> : Connecteurs, ajouter un connecteur MCP, puis coller l\'adresse.</li></ul><button class="lien-btn" id="ia-neuf" type="button">Générer une nouvelle adresse</button>';
       $("ia-u").textContent=j.url;
       $("ia-copier").onclick=function(){copier(j.url,this)};
       $("ia-neuf").onclick=function(){var b=this;if(b.dataset.ok!=="1"){b.dataset.ok="1";b.textContent="Confirmer : l'ancienne adresse cessera de marcher";return}iaAfficher("cle_ia_nouvelle");toast("Nouvelle adresse créée")};
@@ -158,10 +158,15 @@ if(cpt){
 fetch("https://txvrlvcxfnylnrpdrxtt.supabase.co/rest/v1/rpc/hop_compteur",{method:"POST",headers:{apikey:KEY,"Content-Type":"application/json"},body:"{}"}).then(function(r){return r.json()}).then(function(n){n=+n;if(n>=1000||ls("aff_moi")==="1"){c.textContent=n.toLocaleString("fr-FR")+" liens raccourcis avec Hoplien";c.classList.remove("cache")}}).catch(function(){})})();
 
 // Page /ia/ : adresse personnelle du connecteur, seulement une fois connecté
+function boutonsIA(u){var e=encodeURIComponent,cfg=btoa(JSON.stringify({url:u}));
+  return '<div class="ia-boutons"><a class="btn petit" target="_blank" rel="noopener" href="https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Hoplien&connectorUrl='+e(u)+'">Ajouter à Claude</a>'
+  +'<a class="btn petit clair" href="https://cursor.com/en/install-mcp?name=hoplien&config='+e(cfg)+'">Ajouter à Cursor</a>'
+  +'<a class="btn petit clair" href="vscode:mcp/install?'+e(JSON.stringify({name:"hoplien",type:"http",url:u}))+'">Ajouter à VS Code</a></div>'
+  +'<p class="petit-txt">ChatGPT et Le Chat n\'ont pas encore d\'ajout en un clic : copiez l\'adresse et suivez les étapes.</p>'}
 var iap=$("ia-perso");
 if(iap&&ls("hop_t")){
   post({action:"cle_ia",t:ls("hop_t")}).then(function(j){if(!j.ok){if(j._s===401||j._s===403)ls("hop_t",null);return}
-    iap.innerHTML='<p>Copiez votre adresse et collez-la dans les réglages de votre IA (étapes plus bas).</p><div class="ia-url"><code id="ia-u"></code><button class="btn petit" id="ia-c" type="button">Copier</button></div><p class="petit-txt">Besoin d\'une nouvelle adresse ? Rendez-vous dans <a href="../compte/">Mon compte</a>, rubrique Hoplien dans votre IA.</p>';
+    iap.innerHTML='<p>Ajoutez Hoplien en un clic, ou copiez votre adresse et collez-la dans les réglages de votre IA (étapes plus bas).</p>'+boutonsIA(j.url)+'<div class="ia-url"><code id="ia-u"></code><button class="btn petit" id="ia-c" type="button">Copier</button></div><p class="petit-txt">Besoin d\'une nouvelle adresse ? Rendez-vous dans <a href="../compte/">Mon compte</a>, rubrique Hoplien dans votre IA.</p>';
     $("ia-u").textContent=j.url;$("ia-c").onclick=function(){copier(j.url,this)};
   }).catch(function(){});
 }

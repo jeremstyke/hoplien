@@ -499,3 +499,9 @@ GUIDES = [
 
 from guides_suite import SUITE as _SUITE
 GUIDES += _SUITE
+
+# Refonte SEO (novembre 2026) : contenus réécrits, mêmes adresses
+from refonte import REFONTE as _REF
+for _g in GUIDES:
+    if _g["slug"] in _REF:
+        _g.update(_REF[_g["slug"]])
