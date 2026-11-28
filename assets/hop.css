@@ -203,8 +203,8 @@ footer .wrap span:last-child{display:flex;gap:14px;flex-wrap:wrap}
 .g-tete .chapo{font-size:19px;color:var(--gris);max-width:62ch;margin:0 0 16px}
 .g-meta{font-size:14px;color:var(--gris);margin:0;font-weight:700}
 .g-grille{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:56px;align-items:start;padding-top:40px;padding-bottom:64px;max-width:1120px}
-@media (max-width:900px){.g-grille{grid-template-columns:1fr;gap:10px}}
-.g-corps{max-width:720px;font-size:18px}
+@media (max-width:900px){.g-grille{grid-template-columns:minmax(0,1fr);gap:10px}}
+.g-corps{max-width:720px;font-size:18px;min-width:0;overflow-wrap:break-word}
 .g-corps h2{font-size:clamp(24px,3.2vw,30px);line-height:1.15;margin:48px 0 14px;scroll-margin-top:20px;max-width:none}
 .g-corps p,.g-corps li{color:#2B3159}
 .g-corps li{margin:0 0 8px}
