@@ -55,7 +55,7 @@ def page(path, title, desc, body, robots="index,follow", schema=None, qr=False, 
 </footer>
 <div class="toast" id="toast" role="status"></div>
 {f'<script src="{R}assets/qrcode.js"></script>' if qr else ''}
-<script src="{R}assets/hop.js?v=20"></script>
+<script src="{R}assets/hop.js?v=21"></script>
 </body>
 </html>
 '''
@@ -273,7 +273,7 @@ page("/pro/", "Hoplien Pro : liens courts pour les professionnels", "Redirection
 <div class="gcarte" style="padding:20px"><span class="gc-t" style="padding:0">Votre propre domaine <small>(bientôt)</small></span><span class="gc-d" style="padding:0">Des liens à votre nom, comme go.votresite.fr/promo, au lieu de hoplien.fr.</span></div>
 <div class="gcarte" style="padding:20px"><span class="gc-t" style="padding:0">Statistiques sur un an <small>(bientôt)</small></span><span class="gc-d" style="padding:0">D'où viennent vos clics, jour par jour, sur 12 mois.</span></div>
 </div>
-<div class="encart"><p><b>7 € HT par mois.</b> Sans engagement, sans publicité, données hébergées en Europe.</p><p><b>Important : l'activation est manuelle.</b> Payez avec l'adresse e-mail de votre compte Hoplien. Une fois votre paiement reçu, nous validons votre compte Pro à la main, sous 24 h. Vous recevez un e-mail de confirmation dès qu'il est actif. Les fonctions marquées « bientôt » s'ajoutent sans supplément dès leur sortie.</p><p><a class="btn" href="https://www.1tpe.net/checkout.php?u=juryjeremy&amp;p=1" target="_blank" rel="noopener" style="display:inline-block;text-decoration:none">Passer à Hoplien Pro</a></p><p class="petit-txt">Paiement sécurisé. Une question : <a href="mailto:contact@hoplien.fr">contact@hoplien.fr</a></p><p><a href="{R}" style="text-decoration:none">Ou continuer avec Hoplien gratuit</a></p></div>
+<div class="encart"><p><b>7 € HT par mois.</b> Sans engagement, sans publicité, données hébergées en Europe.</p><p><b>Important : l'activation est manuelle.</b> Payez avec l'adresse e-mail de votre compte Hoplien. Une fois votre paiement reçu, nous validons votre compte Pro à la main, sous 24 h. Vous recevez un e-mail de confirmation dès qu'il est actif. Les fonctions marquées « bientôt » s'ajoutent sans supplément dès leur sortie.</p><p id="payer"><a class="btn" id="pro-payer" href="{R}compte/" style="display:inline-block;text-decoration:none">Créer mon compte ou me connecter</a></p><p class="petit-txt" id="pro-qui">Un compte Hoplien gratuit est nécessaire avant de payer : c'est lui qui passera en Pro.</p><p class="petit-txt">Paiement sécurisé. Une question : <a href="mailto:contact@hoplien.fr">contact@hoplien.fr</a></p><p><a href="{R}" style="text-decoration:none">Ou continuer avec Hoplien gratuit</a></p></div>
 </div>''')
 page("/pro/bienvenue/", "Bienvenue dans Hoplien Pro", "Merci pour votre confiance.", '''
 <div class="g-tete"><div class="wrap">

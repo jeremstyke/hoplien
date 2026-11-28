@@ -147,6 +147,7 @@ if(cpt){
       if(!j.ok){ls("hop_t",null);ls("hop_pro",null);vueConnexion();$("co-msg").textContent="Votre connexion a expiré. Recevez un nouveau code.";return}
       ls("hop_pro",j.pro?"1":null);if(j.pro){LOGO_PRO=true;ls("hop_pro_dem",null)}
       if(!j.pro&&ls("hop_pro_dem")==="1"){post({action:"pro_demande",t:t});ls("hop_pro_dem",null);j.pro_attente=true}
+      if(ls("hop_suite")==="pro"){ls("hop_suite",null);location.href="/pro/#payer";return}
       $("moi-email").textContent="Connecté avec "+j.email+(j.pro?" · Hoplien Pro actif":j.pro_attente?" · Hoplien Pro : en attente de validation (sous 24 h)":"");DONNEES=j.liens||[];tout();
     }).catch(function(){$("moi-l").innerHTML='<li class="tb-vide"><span>Pas de connexion, rechargez la page.</span></li>'});
   }
@@ -185,6 +186,12 @@ if(cpt){
 }
 
 // Compteur de liens : affiché seulement à partir de 1 000 liens (avant, il ferait l'effet inverse)
+// Page Pro : le bouton de paiement n'apparaît qu'une fois connecté (le paiement doit correspondre à un compte)
+(function(){var b=document.getElementById("pro-payer");if(!b)return;var t=ls("hop_t"),em="";
+  try{em=decodeURIComponent(escape(atob((t||"").split(".")[0].replace(/-/g,"+").replace(/_/g,"/"))))}catch(e){}
+  if(t&&em){b.href="https://www.1tpe.net/checkout.php?u=juryjeremy&p=1";b.target="_blank";b.rel="noopener";b.textContent="Passer à Hoplien Pro";
+    var q=document.getElementById("pro-qui");if(q)q.textContent="Compte qui passera en Pro : "+em+". Utilisez cette même adresse e-mail au moment du paiement."}
+  else b.onclick=function(){ls("hop_suite","pro")}})();
 // Page de remerciement après paiement : la demande Pro est envoyée tout de suite si le client est connecté, sinon à sa prochaine connexion
 (function(){if(location.pathname.indexOf("/pro/bienvenue")!==0)return;ls("hop_pro_dem","1");var t=ls("hop_t");if(t)post({action:"pro_demande",t:t}).then(function(j){if(j.ok)ls("hop_pro_dem",null)})})();
 (function(){var c=document.getElementById("compteur");if(!c)return;
