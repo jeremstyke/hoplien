@@ -8,6 +8,7 @@
 - QR code gratuit, sans expiration, à télécharger en image
 - Compte gratuit sans mot de passe (code à 6 chiffres par e-mail) : nom personnalisé (hoplien.fr/soldes-noel), liste de ses liens et nombre de clics par jour
 - Anti-arnaque : sites dangereux, traceurs d'adresse IP et liens déjà raccourcis refusés ; signalement public des liens (https://hoplien.fr/signaler/)
+- Connecteur IA (MCP) pour Claude, ChatGPT et Le Chat : https://hoplien.fr/ia/ (adresse : https://txvrlvcxfnylnrpdrxtt.supabase.co/functions/v1/hop-mcp, transport HTTP, outils raccourcir_lien, qr_code, mes_liens)
 - Données hébergées dans l'Union européenne, aucune adresse IP des visiteurs enregistrée
 
 ## Pages utiles

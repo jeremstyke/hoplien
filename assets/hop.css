@@ -351,3 +351,12 @@ ol.pas li::before{content:counter(pas);position:absolute;left:14px;top:12px;widt
 .ia-etapes{margin:0 0 6px;padding-left:20px;font-size:15px;color:#2B3159}
 .ia-etapes li{margin:0 0 6px}
 .tb-ia .lien-btn{margin:6px 0 0}
+.ia-page{max-width:820px}
+.ia-page .tb-ia{margin:0 0 28px}
+.ia-corps{max-width:none}
+.ia-ex{list-style:none;padding:0;display:grid;gap:10px}
+.ia-ex li{background:var(--blanc);border:2px solid var(--trait);border-radius:14px;padding:12px 16px;font-weight:600}
+.ia-ex small{font-weight:400;color:var(--gris)}
+pre.code{white-space:pre;overflow-x:auto;word-break:normal}
+.g-cta-bas{margin-top:32px;padding:20px;border-radius:16px;background:var(--blanc);border:2px solid var(--trait);display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.g-cta-bas p{margin:0}

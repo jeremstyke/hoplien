@@ -78,6 +78,7 @@ PAGES = {
     "compte": ("Suivez vos liens et leurs clics", "Compte gratuit sans mot de passe : nom personnalisé, clics jour par jour.", "hoplien.fr/compte", "Compte gratuit"),
     "signaler": ("Signaler un lien dangereux", "Arnaque, faux site, virus : dites-le nous, le lien est examiné rapidement.", "hoplien.fr/signaler", "Sécurité"),
     "guides": ("Guides : liens courts et QR codes", "Tout pour partager vos liens plus simplement.", "hoplien.fr/guides", "Guides"),
+    "ia": ("Raccourcir un lien depuis votre IA", "Claude, ChatGPT, Le Chat : « raccourcis ce lien », et hop.", "hoplien.fr/ia", "Connecteur IA"),
     "mentions-legales": ("Mentions légales et confidentialité", "Aucune adresse IP des visiteurs enregistrée. Données hébergées en Europe.", "hoplien.fr", None),
 }
 import sys

@@ -66,7 +66,7 @@ async function outil(nom: string, args: Record<string, unknown>, email: string |
     return { content: [{ type: "image", data: png.split(",")[1], mimeType: "image/png" }, { type: "text", text: `QR code de ${lien}. Pour l'imprimer, comptez au moins 2 cm de côté sur une carte et 5 cm sur une affiche A4. On peut aussi le télécharger depuis hoplien.fr.` }] };
   }
   if (nom === "mes_liens") {
-    if (!email) return texte("Cet outil demande votre connecteur personnel : connectez-vous sur hoplien.fr/compte/, section « Connecteur IA », et ajoutez l'adresse indiquée dans votre IA.", true);
+    if (!email) return texte("Cet outil demande votre connecteur personnel : connectez-vous sur hoplien.fr/compte/, rubrique « Hoplien dans votre IA », et ajoutez l'adresse indiquée dans votre IA.", true);
     const j = await appelHop({ action: "moi", t: await jeton(email) }, email);
     if (!j.ok) return texte("Impossible de lire vos liens pour le moment.", true);
     const liens = (j.liens || []) as { code: string; url: string; clicks: number; jours: Record<string, number> }[];
@@ -81,7 +81,7 @@ async function outil(nom: string, args: Record<string, unknown>, email: string |
 Deno.serve(async (req) => {
   const H = { ...CORS, "Content-Type": "application/json" };
   if (req.method === "OPTIONS") return new Response(null, { headers: CORS });
-  if (req.method === "GET") return new Response(JSON.stringify({ nom: "Connecteur MCP Hoplien", aide: "https://hoplien.fr/compte/" }), { status: 405, headers: { ...H, Allow: "POST" } });
+  if (req.method === "GET") return new Response(JSON.stringify({ nom: "Connecteur MCP Hoplien", aide: "https://hoplien.fr/ia/" }), { status: 405, headers: { ...H, Allow: "POST" } });
   if (req.method === "DELETE") return new Response(null, { status: 204, headers: CORS });
   if (req.method !== "POST") return new Response(null, { status: 405, headers: CORS });
 

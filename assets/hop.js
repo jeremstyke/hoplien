@@ -157,3 +157,5 @@ if(cpt){
 // Compteur de liens : affiché seulement à partir de 1 000 liens (avant, il ferait l'effet inverse)
 (function(){var c=document.getElementById("compteur");if(!c)return;
 fetch("https://txvrlvcxfnylnrpdrxtt.supabase.co/rest/v1/rpc/hop_compteur",{method:"POST",headers:{apikey:KEY,"Content-Type":"application/json"},body:"{}"}).then(function(r){return r.json()}).then(function(n){n=+n;if(n>=1000||ls("aff_moi")==="1"){c.textContent=n.toLocaleString("fr-FR")+" liens raccourcis avec Hoplien";c.classList.remove("cache")}}).catch(function(){})})();
+
+document.querySelectorAll("[data-copie]").forEach(function(b){b.onclick=function(){var e=document.getElementById(b.getAttribute("data-copie"));if(e)copier(e.textContent.trim(),b)}});
