@@ -29,7 +29,7 @@ def page(path, title, desc, body, robots="index,follow", schema=None, qr=False, 
 {ICON}
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/icon-32.png"><link rel="apple-touch-icon" href="/assets/icon-180.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#2F4BFF">
 {FONTS}
-<link rel="stylesheet" href="{R}assets/hop.css?v=9">
+<link rel="stylesheet" href="{R}assets/hop.css?v=10">
 {sch}
 </head>
 <body>
@@ -50,12 +50,12 @@ def page(path, title, desc, body, robots="index,follow", schema=None, qr=False, 
 <footer>
   <div class="wrap">
     <span><b class="logo" style="font-size:18px;color:var(--encre)">hop<i>/</i>lien</b>, raccourcisseur de liens fait en France.</span>
-    <span><a href="{R}guides/">Guides</a> <a href="{R}ia/">Connecteur IA</a> <a href="{R}mentions-legales/">Mentions légales</a> <a href="{R}signaler/">Signaler un abus</a> <a href="mailto:contact@hoplien.fr">Contact</a></span>
+    <span><a href="{R}guides/">Guides</a> <a href="{R}ia/">Connecteur IA</a> <a href="/#appli">Installer l'appli</a> <a href="{R}mentions-legales/">Mentions légales</a> <a href="{R}signaler/">Signaler un abus</a> <a href="mailto:contact@hoplien.fr">Contact</a></span>
   </div>
 </footer>
 <div class="toast" id="toast" role="status"></div>
 {f'<script src="{R}assets/qrcode.js"></script>' if qr else ''}
-<script src="{R}assets/hop.js?v=9"></script>
+<script src="{R}assets/hop.js?v=10"></script>
 </body>
 </html>
 '''
@@ -167,6 +167,18 @@ page("/", "Raccourcir un lien gratuitement : Hoplien, raccourcisseur d'URL fran�
   <div class="wrap">
     <h2>Questions fréquentes</h2>
     {faq_html}
+  </div>
+</section>
+<section class="appli" id="appli">
+  <div class="wrap">
+    <h2>Hoplien sur votre téléphone et votre ordinateur</h2>
+    <p class="sous">Installez Hoplien comme une appli, gratuitement et sans passer par un store : une icône sur votre écran, et vos liens à portée de main.</p>
+    <p class="install-gros"><button class="btn cache" id="installer2" type="button">Installer Hoplien maintenant</button></p>
+    <div class="etapes">
+      <div><h3>Android</h3><p>Dans Chrome, touchez le menu ⋮ puis « Installer l'application ». Ensuite, Hoplien apparaît dans le menu Partager de vos applis : partagez une page, elle est raccourcie aussitôt.</p></div>
+      <div><h3>iPhone et iPad</h3><p>Dans Safari, touchez le bouton Partager puis « Sur l'écran d'accueil ». Hoplien s'ouvre ensuite en plein écran, comme une appli.</p></div>
+      <div><h3>Ordinateur</h3><p>Dans Chrome ou Edge, cliquez sur l'icône d'installation à droite de la barre d'adresse. Hoplien s'ouvre dans sa propre fenêtre et se lance depuis le menu Démarrer ou le Dock.</p></div>
+    </div>
   </div>
 </section>
 <section class="guides-zone">

@@ -170,7 +170,10 @@ window.hopRetour=function(){if(/[?&]retour=ia/.test(location.search)){location.h
 // Appli installable (PWA)
 if("serviceWorker" in navigator)window.addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})});
 var invite=null,bi=$("installer");
-window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();invite=e;if(bi)bi.classList.remove("cache")});
+var bi2=$("installer2");
+window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();invite=e;if(bi)bi.classList.remove("cache");if(bi2)bi2.classList.remove("cache")});
+function lancer(){if(!invite)return;invite.prompt();invite.userChoice.then(function(c){if(c.outcome==="accepted"){hit("pwa_installee");if(bi)bi.classList.add("cache");if(bi2)bi2.classList.add("cache")}invite=null})}
+if(bi2)bi2.onclick=lancer;
 if(bi)bi.onclick=function(){if(!invite)return;invite.prompt();invite.userChoice.then(function(c){if(c.outcome==="accepted"){hit("pwa_installee");bi.classList.add("cache")}invite=null})};
 var ios=$("installer-ios");if(ios&&/iphone|ipad/i.test(navigator.userAgent)&&!navigator.standalone)ios.classList.remove("cache");
 })();
