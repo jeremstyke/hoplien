@@ -427,3 +427,4 @@ pre.code{white-space:pre;overflow-x:auto;word-break:normal}
 .tl-act .c4{white-space:nowrap}
 .st-k strong{font-size:17px;overflow-wrap:anywhere}
 .st-promo .btn{text-decoration:none}
+.nl-pied .nl-f{flex:1;min-width:0}.nl-l .btn{flex:none;padding-left:16px;padding-right:16px}

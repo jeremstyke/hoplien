@@ -29,7 +29,7 @@ def page(path, title, desc, body, robots="index,follow", schema=None, qr=False, 
 {ICON}
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/icon-32.png"><link rel="apple-touch-icon" href="/assets/icon-180.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#2F4BFF">
 {FONTS}
-<link rel="stylesheet" href="{R}assets/hop.css?v=19">
+<link rel="stylesheet" href="{R}assets/hop.css?v=20">
 {sch}
 </head>
 <body>
@@ -53,6 +53,7 @@ def page(path, title, desc, body, robots="index,follow", schema=None, qr=False, 
   </div>
   <div class="wrap">
     <span><b class="logo" style="font-size:18px;color:var(--encre)">hop<i>/</i>lien</b>, raccourcisseur de liens fait en France.</span>
+    <span>Nos autres outils gratuits : <a href="https://cvlibre.com/?src=hoplien">CVLibre</a>, créateur de CV avec l'IA, et <a href="https://adresse-temporaire.fr/?src=hoplien">Adresse temporaire</a>, adresse mail jetable.</span>
     <span><a href="{R}guides/">Guides</a> <a href="{R}ia/">Connecteur IA</a> <a href="{R}appli/">Installer l'appli</a> <a href="{R}mentions-legales/">Mentions légales</a> <a href="{R}signaler/">Signaler un abus</a> <a href="mailto:contact@hoplien.fr">Contact</a></span>
   </div>
 </footer>
