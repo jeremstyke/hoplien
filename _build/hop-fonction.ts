@@ -189,6 +189,27 @@ Deno.serve(async (req) => {
     }
     return J({ ok: true, url: `https://txvrlvcxfnylnrpdrxtt.supabase.co/functions/v1/hop-mcp/k/${k}` });
   }
+  // Statistiques détaillées (offre Pro, et compte de Jérémy) : 12 mois, sources des clics, appareils
+  if (b.action === "stats_pro") {
+    const em = await lireJeton(b.t);
+    if (!em) return J({ ok: false, raison: "jeton" }, 401);
+    const { data: k } = await sb.from("hop_comptes").select("pro_jusqu").eq("email", em).maybeSingle();
+    const pro = (!!k?.pro_jusqu && new Date(k.pro_jusqu).getTime() > Date.now()) || em === "juryjeremy@gmail.com";
+    if (!pro) return J({ ok: false, raison: "pro" }, 403);
+    const { data: ls } = await sb.from("hop_links").select("code").eq("compte", em).limit(300);
+    const codes = (ls || []).map((x) => x.code);
+    const depuis = new Date(Date.now() - 365 * 864e5).toISOString().slice(0, 10);
+    const par: Record<string, { mois: Record<string, number>; src: Record<string, number>; dev: Record<string, number> }> = {};
+    const ajout = (o: Record<string, number>, c: string, n: number) => { o[c] = (o[c] || 0) + n; };
+    const de = (c: string) => (par[c] ||= { mois: {}, src: {}, dev: {} });
+    if (codes.length) {
+      const { data: cs } = await sb.from("hop_clicks").select("code,day,n").in("code", codes).gte("day", depuis).limit(20000);
+      (cs || []).forEach((x: any) => ajout(de(x.code).mois, String(x.day).slice(0, 7), x.n));
+      const { data: ds } = await sb.from("hop_clicks_det").select("code,src,dev,n").in("code", codes).gte("day", depuis).limit(20000);
+      (ds || []).forEach((x: any) => { ajout(de(x.code).src, x.src, x.n); ajout(de(x.code).dev, x.dev, x.n); });
+    }
+    return J({ ok: true, liens: par });
+  }
   // Après un paiement 1TPE : le client signale son achat, son compte passe « en attente » jusqu'à la validation manuelle
   if (b.action === "pro_demande") {
     const em = await lireJeton(b.t);

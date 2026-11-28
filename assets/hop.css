@@ -370,3 +370,29 @@ pre.code{white-space:pre;overflow-x:auto;word-break:normal}
 
 .qr-logo{margin-top:12px;font-size:14px;color:var(--gris)}.qr-logo a{color:var(--bleu)}
 .qr-logo-btn{background:none;border:0;padding:0;color:var(--bleu);font:inherit;font-size:14px;cursor:pointer;text-decoration:underline}
+
+/* Statistiques détaillées (Pro) */
+.tb-pro{background:#fff;border:2px solid var(--encre);border-radius:22px;padding:20px 22px;margin:0 0 22px}
+.tb-pro:empty{display:none}
+.tp-t{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 14px}
+.tp-t h2{font-size:18px;margin:0}
+.tp-t select{max-width:100%}
+.badge-pro{display:inline-block;background:var(--soleil);border:2px solid var(--encre);border-radius:999px;font:700 12px "Familjen Grotesk",sans-serif;padding:2px 8px;margin-left:6px;vertical-align:2px}
+.tp-grille{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:22px}
+@media (max-width:700px){.tp-grille{grid-template-columns:minmax(0,1fr)}}
+.tp-grille h3{font-size:15px;margin:0 0 10px;color:var(--gris)}
+.b12{display:flex;align-items:flex-end;gap:4px;height:120px}
+.b12 div{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px}
+.b12 .z{flex:1;width:100%;display:flex;align-items:flex-end}
+.b12 i{display:block;width:100%;background:var(--bleu);border-radius:4px 4px 0 0;min-height:2px}
+.b12 span{font-size:11px;color:var(--gris)}
+.tp-src{list-style:none;margin:0;padding:0}
+.tp-src li{display:grid;grid-template-columns:96px minmax(0,1fr) 44px;align-items:center;gap:8px;margin:0 0 8px;font-size:14px}
+.tp-src li em{display:block;height:10px;border-radius:5px;background:var(--soleil)}
+.tp-src li b{text-align:right}
+.tp-dev{display:flex;gap:10px;margin:14px 0 0}
+.tp-dev div{flex:1;background:var(--ciel);border-radius:12px;padding:10px;text-align:center;font-size:13px}
+.tp-dev strong{display:block;font-size:20px}
+.tp-note{font-size:12px;color:var(--gris);margin:12px 0 0}
+.tp-promo{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.tp-promo p{margin:0;font-size:15px}

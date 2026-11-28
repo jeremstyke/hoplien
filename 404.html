@@ -24,7 +24,7 @@ var HOP={url:null,code:null};
   var PAGES={"compte":1,"guides":1,"signaler":1,"bloque":1,"introuvable":1,"mentions-legales":1,"assets":1};
   if(!/^[a-z0-9][a-z0-9-]{1,38}[a-z0-9]$/.test(p)||PAGES[p]){document.documentElement.className="perdu";return}
   HOP.code=p;
-  HOP.req=fetch("https://txvrlvcxfnylnrpdrxtt.supabase.co/rest/v1/rpc/hop_go",{method:"POST",headers:{"apikey":"sb_publishable_7aA-njoU5fU2ialO0ExwQQ_REHjAEIe","Content-Type":"application/json"},body:JSON.stringify({c:p})})
+  HOP.req=fetch("https://txvrlvcxfnylnrpdrxtt.supabase.co/rest/v1/rpc/hop_go",{method:"POST",headers:{"apikey":"sb_publishable_7aA-njoU5fU2ialO0ExwQQ_REHjAEIe","Content-Type":"application/json"},body:JSON.stringify({c:p,r:(document.referrer||"").slice(0,300),d:/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)?"mobile":"ordinateur"})})
     .then(function(r){return r.json()})
     .then(function(j){var l=Array.isArray(j)&&j[0];
       if(l&&l.statut==="ok"&&/^https?:\/\//i.test(l.url)){HOP.url=l.url;if(l.direct){location.replace(l.url);return "direct"}return "ok"}

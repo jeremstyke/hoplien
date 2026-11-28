@@ -140,6 +140,24 @@ if(cpt){
       ul.appendChild(li)});
   }
   function tout(){chiffres(DONNEES);graph(DONNEES);liste()}
+  // Statistiques détaillées (Pro) : 12 mois, sources, appareils
+  var NOMS_SRC={direct:"Accès direct",facebook:"Facebook",instagram:"Instagram",x:"X (Twitter)",linkedin:"LinkedIn",youtube:"YouTube",tiktok:"TikTok",pinterest:"Pinterest",whatsapp:"WhatsApp",telegram:"Telegram",google:"Google",moteur:"Autres moteurs",email:"E-mail"};
+  var SP=null;
+  function statsPro(pro){var z=$("pro-stats");if(!z)return;
+    if(!pro){z.innerHTML='<div class="tp-promo"><p><b>Statistiques détaillées</b><span class="badge-pro">PRO</span><br>D\'où viennent vos clics, mobile ou ordinateur, évolution sur 12 mois.</p><a class="btn" href="../pro/">Découvrir Hoplien Pro</a></div>';return}
+    post({action:"stats_pro",t:ls("hop_t")}).then(function(j){if(!j.ok){z.innerHTML="";return}SP=j.liens||{};
+      var opts='<option value="">Tous mes liens</option>'+DONNEES.map(function(l){return'<option value="'+esc(l.code)+'">/'+esc(l.code)+'</option>'}).join("");
+      z.innerHTML='<div class="tp-t"><h2>Statistiques détaillées<span class="badge-pro">PRO</span></h2><select id="tp-sel" aria-label="Choisir un lien">'+opts+'</select></div><div id="tp-corps"></div><p class="tp-note">Sources et appareils comptés depuis le 28 novembre 2026.</p>';
+      $("tp-sel").onchange=dessinerSP;dessinerSP()}).catch(function(){z.innerHTML=""})}
+  function dessinerSP(){var c=$("tp-sel").value,M={},S={},D={};
+    Object.keys(SP).forEach(function(k){if(c&&k!==c)return;var o=SP[k];["mois","src","dev"].forEach(function(t){var cible=t==="mois"?M:t==="src"?S:D;Object.keys(o[t]||{}).forEach(function(x){cible[x]=(cible[x]||0)+o[t][x]})})});
+    var mois=[],d=new Date();d.setDate(1);for(var i=11;i>=0;i--){var x=new Date(d.getFullYear(),d.getMonth()-i,1);mois.push([x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0"),x.toLocaleDateString("fr-FR",{month:"short"}).replace(".","")])}
+    var mx=1;mois.forEach(function(m){if((M[m[0]]||0)>mx)mx=M[m[0]]});
+    var barres=mois.map(function(m){var v=M[m[0]]||0;return'<div title="'+m[1]+" : "+v+' clic'+(v>1?"s":"")+'"><b class="z"><i style="height:'+(v?Math.max(3,Math.round(v/mx*100)):0)+'%"></i></b><span>'+m[1]+'</span></div>'}).join("");
+    var src=Object.keys(S).map(function(k){return[k,S[k]]}).sort(function(a,b){return b[1]-a[1]}).slice(0,8),ts=0;src.forEach(function(x){ts+=x[1]});
+    var lst=src.length?src.map(function(x){return'<li><span>'+esc(NOMS_SRC[x[0]]||x[0])+'</span><em style="width:'+Math.max(4,Math.round(x[1]/src[0][1]*100))+'%"></em><b>'+nb(x[1])+'</b></li>'}).join(""):'<li><span>Pas encore de clic</span></li>';
+    var tm=(D.mobile||0)+(D.ordinateur||0)+(D.inconnu||0),pc=function(n){return tm?Math.round(n/tm*100)+" %":"-"};
+    $("tp-corps").innerHTML='<div class="tp-grille"><div><h3>Clics par mois</h3><div class="b12">'+barres+'</div></div><div><h3>D\'où viennent les clics</h3><ul class="tp-src">'+lst+'</ul><div class="tp-dev"><div><strong>'+pc(D.mobile||0)+'</strong>Mobile</div><div><strong>'+pc(D.ordinateur||0)+'</strong>Ordinateur</div></div></div></div>'}
   function charger(){
     var t=ls("hop_t");if(!t){vueConnexion();return}
     $("v-moi").classList.remove("cache");$("v-co").classList.add("cache");$("moi-l").innerHTML='<li class="tb-vide"><span>Chargement de vos liens...</span></li>';
@@ -148,7 +166,7 @@ if(cpt){
       ls("hop_pro",j.pro?"1":null);if(j.pro){LOGO_PRO=true;ls("hop_pro_dem",null)}
       if(!j.pro&&ls("hop_pro_dem")==="1"){post({action:"pro_demande",t:t});ls("hop_pro_dem",null);j.pro_attente=true}
       if(ls("hop_suite")==="pro"){ls("hop_suite",null);location.href="/pro/#payer";return}
-      $("moi-email").textContent="Connecté avec "+j.email+(j.pro?" · Hoplien Pro actif":j.pro_attente?" · Hoplien Pro : en attente de validation (sous 24 h)":"");DONNEES=j.liens||[];tout();
+      $("moi-email").textContent="Connecté avec "+j.email+(j.pro?" · Hoplien Pro actif":j.pro_attente?" · Hoplien Pro : en attente de validation (sous 24 h)":"");DONNEES=j.liens||[];tout();statsPro(j.pro||LOGO_PRO);
     }).catch(function(){$("moi-l").innerHTML='<li class="tb-vide"><span>Pas de connexion, rechargez la page.</span></li>'});
   }
   $("filtre").oninput=liste;$("tri").onchange=liste;
