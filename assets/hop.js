@@ -158,11 +158,11 @@ if(cpt){
 fetch("https://txvrlvcxfnylnrpdrxtt.supabase.co/rest/v1/rpc/hop_compteur",{method:"POST",headers:{apikey:KEY,"Content-Type":"application/json"},body:"{}"}).then(function(r){return r.json()}).then(function(n){n=+n;if(n>=1000||ls("aff_moi")==="1"){c.textContent=n.toLocaleString("fr-FR")+" liens raccourcis avec Hoplien";c.classList.remove("cache")}}).catch(function(){})})();
 
 // Page /ia/ : adresse personnelle du connecteur, seulement une fois connecté
-function boutonsIA(u){var e=encodeURIComponent,cfg=btoa(JSON.stringify({url:u}));
+function boutonsIA(u){var e=encodeURIComponent,cfg=btoa(JSON.stringify({url:u})),mobile=/Android|iPhone|iPad|iPod|Mobi/i.test(navigator.userAgent);
   return '<div class="ia-boutons"><a class="btn petit" target="_blank" rel="noopener" href="https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Hoplien&connectorUrl='+e(u)+'">Ajouter à Claude</a>'
-  +'<a class="btn petit clair" href="https://cursor.com/en/install-mcp?name=hoplien&config='+e(cfg)+'">Ajouter à Cursor</a>'
-  +'<a class="btn petit clair" href="vscode:mcp/install?'+e(JSON.stringify({name:"hoplien",type:"http",url:u}))+'">Ajouter à VS Code</a></div>'
-  +'<p class="petit-txt">ChatGPT et Le Chat n\'ont pas encore d\'ajout en un clic : copiez l\'adresse et suivez les étapes.</p>'}
+  +(mobile?'':'<a class="btn petit clair" href="https://cursor.com/en/install-mcp?name=hoplien&config='+e(cfg)+'">Ajouter à Cursor</a>'
+  +'<a class="btn petit clair" href="vscode:mcp/install?'+e(JSON.stringify({name:"hoplien",type:"http",url:u}))+'">Ajouter à VS Code</a>')+'</div>'
+  +(mobile?'<p class="petit-txt">Cursor et VS Code sont des logiciels pour ordinateur : ouvrez cette page sur votre PC pour les ajouter en un clic. ChatGPT et Le Chat : copiez l\'adresse et suivez les étapes.</p>':'<p class="petit-txt">ChatGPT et Le Chat n\'ont pas encore d\'ajout en un clic : copiez l\'adresse et suivez les étapes.</p>')}
 var iap=$("ia-perso");
 if(iap&&ls("hop_t")){
   post({action:"cle_ia",t:ls("hop_t")}).then(function(j){if(!j.ok){if(j._s===401||j._s===403)ls("hop_t",null);return}
