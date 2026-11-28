@@ -1,0 +1,154 @@
+# Guides sur des requêtes peu concurrentielles (recherche Ubersuggest du 28 nov 2026)
+MOTS = [
+{
+"slug": "lien-court-linkedin",
+"date": "2026-11-28", "maj": "2026-11-28",
+"titre": "Lien court LinkedIn : profil, posts et CV",
+"court": "Lien court LinkedIn",
+"desc": "Comment avoir un lien court vers votre profil LinkedIn, le mettre sur un CV ou une carte de visite, et partager un lien propre dans vos posts LinkedIn.",
+"chapo": "L'adresse de votre profil LinkedIn ressemble souvent à linkedin.com/in/jean-dupont-4b7a12345. Pas très joli sur un CV ou une carte de visite. Voici comment la rendre courte et lisible, et comment partager des liens propres dans vos posts.",
+"corps": """
+<h2>Étape 1 : personnaliser l'adresse de votre profil</h2>
+<p>LinkedIn vous laisse choisir la fin de l'adresse de votre profil public. C'est gratuit et ça prend une minute :</p>
+<ol class="pas">
+<li><b>Ouvrez votre profil</b> et cherchez la rubrique <b>Modifier le profil public et l'URL</b> (en haut à droite sur ordinateur, dans les paramètres du profil sur mobile).</li>
+<li><b>Cliquez sur le crayon</b> à côté de votre URL personnalisée.</li>
+<li><b>Choisissez une adresse simple</b> : votre prénom et votre nom, sans chiffres. Par exemple linkedin.com/in/jeandupont.</li>
+<li><b>Enregistrez</b>. L'ancienne adresse redirige vers la nouvelle pendant un temps, mais mettez à jour vos documents.</li>
+</ol>
+<p class="astuce"><b>Nom déjà pris ?</b> Ajoutez votre métier ou votre ville : jeandupont-comptable ou jeandupont-lyon. C'est plus parlant qu'un chiffre.</p>
+
+<h2>Étape 2 : un lien encore plus court, avec les clics</h2>
+<p>Même personnalisée, l'adresse LinkedIn reste longue à taper. Pour un CV papier, une carte de visite ou une signature d'e-mail, un lien court fait plus propre :</p>
+<ol class="pas">
+<li>Copiez l'adresse de votre profil.</li>
+<li>Collez-la sur <a href="{R}">Hoplien</a> et cliquez sur Raccourcir.</li>
+<li>Avec un <a href="{R}compte/">compte gratuit</a>, choisissez un nom clair, par exemple hoplien.fr/jean-dupont (voir <a href="{R}guides/nom-personnalise-pour-un-lien/">comment bien nommer un lien</a>).</li>
+</ol>
+<p>Bonus : votre compte affiche le nombre de clics jour par jour. Vous saurez si les recruteurs ouvrent vraiment votre profil après l'envoi d'une candidature.</p>
+
+<h2>Mettre son lien LinkedIn sur un CV</h2>
+<p>Placez-le dans l'en-tête, à côté de votre téléphone et de votre e-mail. Écrivez-le en entier, sans « https:// » : linkedin.com/in/jeandupont ou hoplien.fr/jean-dupont. Sur un CV en PDF, rendez-le cliquable. Sur un CV imprimé, vous pouvez aussi ajouter un petit <a href="{R}guides/creer-un-qr-code-gratuit/">QR code</a> qui mène au profil.</p>
+<p>Vous n'avez pas encore de CV propre ? <a href="https://cvlibre.com/?src=hoplien">CVLibre</a> permet d'en faire un gratuitement, avec un emplacement prévu pour le lien LinkedIn.</p>
+
+<h2>Partager un lien dans un post LinkedIn</h2>
+<p>Quand vous collez un lien dans un post, LinkedIn affiche un aperçu avec l'image et le titre de la page. Dans le texte, il le remplace souvent par une adresse en lnkd.in, son propre raccourcisseur. Ce lien est court, mais il ne dit rien de la destination et vous ne voyez pas les clics.</p>
+<p>Avec un lien Hoplien, le lecteur voit un nom parlant (hoplien.fr/guide-entretien), et vous suivez les clics dans votre compte. Beaucoup d'utilisateurs placent aussi le lien en premier commentaire plutôt que dans le post : à vous de tester ce qui marche le mieux avec votre audience.</p>
+
+<h2>Le lien de votre page entreprise</h2>
+<p>Une page entreprise a aussi une adresse personnalisable (linkedin.com/company/nom). Raccourcissez-la de la même façon pour vos flyers, vos factures ou la vitrine de votre boutique, avec un QR code si besoin.</p>
+""",
+"faq": [
+("Comment avoir un lien LinkedIn court ?", "Personnalisez d'abord l'URL de votre profil public (Modifier le profil public et l'URL), puis raccourcissez-la sur Hoplien pour obtenir une adresse comme hoplien.fr/votre-nom."),
+("Faut-il mettre son lien LinkedIn sur son CV ?", "Oui, si votre profil est à jour. Placez-le dans l'en-tête, écrit en clair et cliquable dans la version PDF."),
+("Qu'est-ce qu'un lien lnkd.in ?", "C'est le raccourcisseur de LinkedIn, appliqué automatiquement à certains liens dans les posts et les messages. Il est court mais ne montre pas la destination."),
+("Puis-je savoir qui a cliqué sur mon lien ?", "Hoplien compte le nombre de clics par jour, sans identifier les personnes. LinkedIn, de son côté, montre certaines visites de profil."),
+("Le lien court fonctionne-t-il dans un message LinkedIn ?", "Oui. Il s'ouvre comme n'importe quel lien et passe par une page de sécurité qui montre la destination."),
+],
+"liees": ["nom-personnalise-pour-un-lien", "creer-un-qr-code-gratuit", "suivre-les-clics-d-un-lien"],
+},
+{
+"slug": "raccourcir-un-lien-canva",
+"date": "2026-11-28", "maj": "2026-11-28",
+"titre": "Raccourcir un lien Canva pour le partager",
+"court": "Lien Canva",
+"desc": "Votre lien de partage Canva est trop long ? Comment partager un design Canva en lecture seule, puis créer un lien court et un QR code gratuit pour l'envoyer.",
+"chapo": "Un lien de partage Canva fait souvent plus de 100 caractères. Impossible à mettre sur une affiche ou à dicter au téléphone. Voici comment partager votre design proprement, puis le transformer en lien court lisible.",
+"corps": """
+<h2>Étape 1 : choisir le bon lien de partage</h2>
+<p>Canva propose plusieurs façons de partager un design. Pour un public, il faut un lien qui permet de <b>voir</b> le design, pas de le modifier :</p>
+<ol class="pas">
+<li><b>Ouvrez votre design</b> et cliquez sur <b>Partager</b>, en haut à droite.</li>
+<li><b>Réglez l'accès</b> sur « Toute personne disposant du lien », avec le droit de <b>voir</b> uniquement.</li>
+<li><b>Copiez le lien</b>.</li>
+<li><b>Testez-le en navigation privée</b> : le design doit s'afficher sans demander de connexion.</li>
+</ol>
+<p class="astuce"><b>Attention :</b> ne partagez jamais publiquement un lien qui permet de modifier. N'importe qui pourrait changer votre design.</p>
+<p>Si votre design est un site Canva, publiez-le d'abord : vous obtenez une adresse de site à partager à la place du lien d'édition.</p>
+
+<h2>Étape 2 : le transformer en lien court</h2>
+<ol class="pas">
+<li>Collez le lien Canva sur <a href="{R}">Hoplien</a> et cliquez sur Raccourcir.</li>
+<li>Avec un <a href="{R}compte/">compte gratuit</a>, donnez-lui un nom parlant : hoplien.fr/programme-kermesse ou hoplien.fr/menu-noel.</li>
+<li>Copiez le lien court, ou téléchargez son <a href="{R}guides/creer-un-qr-code-gratuit/">QR code</a>.</li>
+</ol>
+
+<h2>Les usages les plus courants</h2>
+<ul>
+<li><b>Affiche ou flyer</b> : le QR code renvoie vers la version complète du design, avec tous les détails.</li>
+<li><b>Menu de restaurant</b> : un design Canva consultable sur téléphone (voir notre guide <a href="{R}guides/qr-code-menu-restaurant/">QR code pour un menu</a>).</li>
+<li><b>Présentation</b> : partagez vos diapositives après une réunion avec un lien qu'on peut noter au tableau.</li>
+<li><b>Faire-part, invitation, programme</b> : un lien court à envoyer par SMS ou WhatsApp.</li>
+<li><b>Portfolio ou CV</b> : un lien propre à mettre dans une candidature.</li>
+</ul>
+
+<h2>Mettre un lien court dans un design Canva</h2>
+<p>Dans l'autre sens, vous pouvez aussi placer un lien court à l'intérieur d'un design : sélectionnez un texte ou un élément, puis utilisez l'option de lien de Canva. Sur un document imprimé, écrivez simplement l'adresse courte en toutes lettres, ou ajoutez le QR code téléchargé depuis Hoplien comme une image.</p>
+
+<h2>Et si je modifie mon design ?</h2>
+<p>Le lien de partage Canva reste le même quand vous modifiez le design. Votre lien court Hoplien continue donc de mener à la dernière version, sans rien réimprimer. C'est pratique pour un menu ou un programme qui change souvent.</p>
+""",
+"faq": [
+("Comment raccourcir un lien Canva ?", "Copiez le lien de partage en lecture seule depuis le bouton Partager, puis collez-le sur Hoplien. Vous obtenez un lien court et un QR code gratuits."),
+("Le lien court mène-t-il à la dernière version du design ?", "Oui. Le lien de partage Canva ne change pas quand vous modifiez le design, donc le lien court affiche toujours la version à jour."),
+("Pourquoi mon lien Canva demande une connexion ?", "L'accès n'est pas réglé sur « Toute personne disposant du lien ». Changez-le dans Partager, puis testez en navigation privée."),
+("Puis-je faire un QR code pour un design Canva ?", "Oui. Raccourcissez le lien sur Hoplien puis téléchargez le QR code, à placer sur une affiche ou un flyer."),
+("Le lien court expire-t-il ?", "Non, un lien Hoplien n'a pas de date d'expiration. Vous pouvez le supprimer vous-même depuis votre compte."),
+],
+"liees": ["creer-un-qr-code-gratuit", "qr-code-menu-restaurant", "nom-personnalise-pour-un-lien"],
+},
+{
+"slug": "raccourcir-un-lien-excel",
+"date": "2026-11-28", "maj": "2026-11-28",
+"titre": "Raccourcir un lien dans Excel ou Google Sheets",
+"court": "Lien dans Excel",
+"desc": "Un lien trop long dans une cellule Excel ou Google Sheets ? Afficher un texte à la place avec LIEN_HYPERTEXTE, ou créer un vrai lien court à partager.",
+"chapo": "Une adresse web de 200 caractères dans une cellule, c'est illisible et ça déforme le tableau. Il y a deux solutions : afficher un texte court à la place du lien, ou remplacer le lien par une vraie adresse courte. Voici les deux.",
+"corps": """
+<h2>Solution 1 : afficher un texte à la place du lien</h2>
+<p>C'est la bonne méthode si le tableau reste sur ordinateur et que personne ne doit recopier l'adresse.</p>
+<h3>Avec la fonction LIEN_HYPERTEXTE</h3>
+<p>Dans Excel en français comme dans Google Sheets, la formule est la même :</p>
+<p class="code">=LIEN_HYPERTEXTE("https://exemple.fr/une/adresse/tres/longue"; "Voir la fiche")</p>
+<p>La cellule affiche « Voir la fiche » et ouvre le lien au clic. Si l'adresse est déjà dans une autre cellule, par exemple A2, écrivez :</p>
+<p class="code">=LIEN_HYPERTEXTE(A2; "Ouvrir")</p>
+<p>Recopiez la formule vers le bas pour traiter toute une colonne d'un coup. Selon votre version, le séparateur peut être une virgule au lieu d'un point-virgule.</p>
+<h3>Avec le menu Insérer un lien</h3>
+<ol class="pas">
+<li>Sélectionnez la cellule et appuyez sur <b>Ctrl + K</b>.</li>
+<li>Collez l'adresse dans le champ du lien.</li>
+<li>Écrivez le texte voulu dans <b>Texte à afficher</b>, puis validez.</li>
+</ol>
+
+<h2>Solution 2 : remplacer le lien par une vraie adresse courte</h2>
+<p>Le texte à afficher ne raccourcit pas l'adresse elle-même. Dès que le tableau est imprimé, exporté en CSV, copié dans un e-mail ou lu sur un vieux logiciel, la longue adresse réapparaît. Dans ces cas, il faut un vrai lien court :</p>
+<ol class="pas">
+<li>Copiez l'adresse depuis la cellule.</li>
+<li>Collez-la sur <a href="{R}">Hoplien</a> et cliquez sur Raccourcir.</li>
+<li>Remplacez l'adresse dans la cellule par le lien court, par exemple hoplien.fr/k3m9p.</li>
+</ol>
+<p>Avec un <a href="{R}compte/">compte gratuit</a>, vous pouvez choisir le nom (hoplien.fr/tarifs-2027) et voir combien de fois chaque lien est ouvert.</p>
+<p class="astuce"><b>Beaucoup de liens à raccourcir ?</b> Le <a href="{R}ia/">connecteur IA de Hoplien</a> permet de demander à Claude ou à un autre assistant de raccourcir une liste de liens en une seule fois.</p>
+
+<h2>Quelle solution choisir ?</h2>
+<table>
+<tr><th>Situation</th><th>Solution</th></tr>
+<tr><td>Tableau interne, ouvert sur ordinateur</td><td>LIEN_HYPERTEXTE ou Ctrl + K</td></tr>
+<tr><td>Tableau imprimé ou en PDF</td><td>Lien court, écrit en clair</td></tr>
+<tr><td>Export CSV ou copie dans un e-mail</td><td>Lien court</td></tr>
+<tr><td>Liste de liens à envoyer à des clients</td><td>Lien court avec suivi des clics</td></tr>
+</table>
+
+<h2>Les deux ensemble</h2>
+<p>Rien n'empêche de combiner : un lien court comme adresse, et un texte lisible par-dessus. Par exemple <span class="code">=LIEN_HYPERTEXTE("https://hoplien.fr/tarifs-2027"; "Tarifs 2027")</span>. Le tableau reste propre, et l'adresse reste courte partout où elle se retrouve.</p>
+""",
+"faq": [
+("Comment raccourcir un lien dans une cellule Excel ?", "Utilisez =LIEN_HYPERTEXTE(adresse; \"texte\") pour afficher un texte court, ou remplacez l'adresse par un lien court créé sur Hoplien."),
+("La formule LIEN_HYPERTEXTE marche-t-elle dans Google Sheets ?", "Oui, Google Sheets en français utilise le même nom de fonction et la même syntaxe."),
+("Pourquoi mon lien redevient long à l'impression ?", "Le texte à afficher ne change pas l'adresse. À l'impression ou à l'export, c'est souvent l'adresse complète qui ressort. Un vrai lien court règle le problème."),
+("Peut-on raccourcir plusieurs liens d'un coup ?", "Pas encore depuis le site. Le connecteur IA de Hoplien permet de demander à un assistant comme Claude de raccourcir une liste de liens."),
+("Les liens courts fonctionnent-ils dans Excel ?", "Oui, Excel les reconnaît comme n'importe quelle adresse web et les rend cliquables."),
+],
+"liees": ["nom-personnalise-pour-un-lien", "suivre-les-clics-d-un-lien", "meilleur-raccourcisseur-de-lien-gratuit"],
+},
+]

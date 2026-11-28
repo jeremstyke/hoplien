@@ -31,6 +31,9 @@
 - [QR code menu restaurant : la méthode gratuite et durable](https://hoplien.fr/guides/qr-code-menu-restaurant/): Créer un QR code gratuit pour le menu de votre restaurant : mettre la carte en ligne, un QR code qui ne change pas quand le menu change, taille d'impression et erreurs à éviter.
 - [Raccourcisseur de lien français : lequel choisir ?](https://hoplien.fr/guides/raccourcisseur-de-lien-francais/): Pourquoi choisir un raccourcisseur de liens français ou européen, les options disponibles (Hoplien, Nemorius, URLR) et ce que change le RGPD pour vos visiteurs.
 - [Raccourcir un lien Google Forms ou Google Drive](https://hoplien.fr/guides/raccourcir-un-lien-google-forms-drive/): Comment raccourcir un lien Google Forms ou Google Drive : bon réglage du partage, lien court lisible, QR code pour une affiche, et les erreurs qui bloquent l'accès.
+- [Lien court LinkedIn : profil, posts et CV](https://hoplien.fr/guides/lien-court-linkedin/): Comment avoir un lien court vers votre profil LinkedIn, le mettre sur un CV ou une carte de visite, et partager un lien propre dans vos posts LinkedIn.
+- [Raccourcir un lien Canva pour le partager](https://hoplien.fr/guides/raccourcir-un-lien-canva/): Votre lien de partage Canva est trop long ? Comment partager un design Canva en lecture seule, puis créer un lien court et un QR code gratuit pour l'envoyer.
+- [Raccourcir un lien dans Excel ou Google Sheets](https://hoplien.fr/guides/raccourcir-un-lien-excel/): Un lien trop long dans une cellule Excel ou Google Sheets ? Afficher un texte à la place avec LIEN_HYPERTEXTE, ou créer un vrai lien court à partager.
 - [Mentions légales](https://hoplien.fr/mentions-legales/)
 
 ## Contact
