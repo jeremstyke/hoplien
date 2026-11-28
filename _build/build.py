@@ -55,7 +55,7 @@ def page(path, title, desc, body, robots="index,follow", schema=None, qr=False, 
 </footer>
 <div class="toast" id="toast" role="status"></div>
 {f'<script src="{R}assets/qrcode.js"></script>' if qr else ''}
-<script src="{R}assets/hop.js?v=14"></script>
+<script src="{R}assets/hop.js?v=15"></script>
 </body>
 </html>
 '''
@@ -287,7 +287,7 @@ MCP_URL = "https://txvrlvcxfnylnrpdrxtt.supabase.co/functions/v1/hop-mcp"
 IA_FAQ = [
  ("C'est quoi un connecteur MCP ?", "MCP (Model Context Protocol) est la norme qui permet à une IA comme Claude, ChatGPT ou Le Chat d'utiliser un service extérieur. Une fois le connecteur Hoplien ajouté, votre IA peut créer de vrais liens courts hoplien.fr au lieu d'inventer une adresse."),
  ("Le connecteur est-il gratuit ?", "Oui, comme Hoplien. Il faut juste un compte Hoplien gratuit, sans mot de passe, pour obtenir votre adresse personnelle. Vos liens arrivent ensuite dans votre tableau de bord."),
- ("Faut-il un abonnement payant à l'IA ?", "Ça dépend de l'IA. Sur Claude, toutes les offres acceptent les connecteurs personnalisés, avec un seul connecteur personnalisé sur l'offre gratuite. Sur ChatGPT, il faut activer le mode développeur, réservé à certaines offres. Le Chat de Mistral accepte aussi les connecteurs MCP."),
+ ("Faut-il un abonnement payant à l'IA ?", "Ça dépend de l'IA. Sur Claude, toutes les offres acceptent les connecteurs personnalisés, avec un seul connecteur personnalisé sur l'offre gratuite. Sur ChatGPT, il faut activer le mode développeur, réservé à certaines offres. Le Chat de Mistral accepte aussi les connecteurs MCP, et Gemini les applications personnalisées depuis sa version web."),
  ("Mes liens créés depuis l'IA sont-ils vérifiés ?", "Oui. Ils passent par les mêmes contrôles anti-arnaque que sur le site : sites dangereux, traceurs d'adresse IP et liens déjà raccourcis sont refusés."),
  ("L'IA voit-elle mes données ?", "L'IA ne voit que ce que le connecteur lui renvoie : le lien court créé, le QR code, ou la liste de vos liens et de leurs clics. Votre adresse e-mail n'est jamais transmise."),
  ("J'ai partagé mon adresse personnelle par erreur, que faire ?", "Allez dans Mon compte, rubrique Hoplien dans votre IA, et cliquez sur Générer une nouvelle adresse. L'ancienne cesse de fonctionner tout de suite."),
@@ -341,6 +341,15 @@ page("/ia/", "Connecteur IA Hoplien : raccourcir un lien depuis Claude, ChatGPT 
 <li>Choisissez <b>Ajouter un connecteur</b>, puis connecteur MCP personnalisé.</li>
 <li>Collez l'adresse du connecteur et enregistrez.</li>
 </ol>
+
+<h2>Ajouter Hoplien à Gemini</h2>
+<ol class="pas">
+<li>Sur ordinateur, ouvrez gemini.google.com, puis <b>Paramètres</b> et <b>Applications connectées</b> (Connected Apps).</li>
+<li>Dans <b>Applications personnalisées</b>, choisissez <b>Ajouter une application</b> (Add a custom app).</li>
+<li>Collez l'adresse du connecteur, validez, puis approuvez la connexion.</li>
+<li>L'application apparaît ensuite aussi dans Gemini sur votre téléphone.</li>
+</ol>
+<p class="astuce">Google déploie cette option progressivement, d'abord avec l'interface en anglais. Si vous ne la voyez pas, passez Gemini en anglais ou réessayez plus tard.</p>
 
 <h2>Pour les développeurs : Claude Code, Cursor, VS Code</h2>
 <p>Le connecteur utilise le transport HTTP de MCP, sans authentification à configurer : la clé est dans votre adresse personnelle. Remplacez VOTRE_ADRESSE par celle affichée plus haut une fois connecté. Dans un fichier de configuration MCP :</p>
