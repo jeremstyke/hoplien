@@ -260,7 +260,7 @@ page("/compte/", "Mon compte Hoplien : mes liens courts et leurs clics", "Retrou
 </div>''', robots="noindex,follow", qr=True)
 
 # Offre Pro (page de vente provisoire, non indexée tant que l'offre n'est pas ouverte)
-page("/pro/", "Hoplien Pro : liens courts pour les professionnels", "Redirection directe, liens modifiables, QR codes à vos couleurs, statistiques sur un an. 4,90 € par mois ou 39 € par an.", '''
+page("/pro/", "Hoplien Pro : liens courts pour les professionnels", "Redirection directe, liens modifiables, QR codes à votre logo, votre propre domaine, statistiques sur un an. 4,90 € par mois ou 39 € par an.", '''
 <div class="g-tete"><div class="wrap">
 <h1>Hoplien Pro</h1>
 <p class="chapo">Le raccourcisseur de liens français pour les pros. Bientôt disponible.</p>
@@ -270,6 +270,7 @@ page("/pro/", "Hoplien Pro : liens courts pour les professionnels", "Redirection
 <div class="gcarte" style="padding:20px"><span class="gc-t" style="padding:0">Redirection directe</span><span class="gc-d" style="padding:0">Vos visiteurs arrivent tout de suite sur votre page, sans aperçu de 5 secondes.</span></div>
 <div class="gcarte" style="padding:20px"><span class="gc-t" style="padding:0">Liens modifiables</span><span class="gc-d" style="padding:0">Changez la destination sans changer le lien ni réimprimer le QR code.</span></div>
 <div class="gcarte" style="padding:20px"><span class="gc-t" style="padding:0">QR codes à vos couleurs</span><span class="gc-d" style="padding:0">Votre couleur et votre logo au centre du QR code.</span></div>
+<div class="gcarte" style="padding:20px"><span class="gc-t" style="padding:0">Votre propre domaine</span><span class="gc-d" style="padding:0">Des liens à votre nom, comme go.votresite.fr/promo, au lieu de hoplien.fr.</span></div>
 <div class="gcarte" style="padding:20px"><span class="gc-t" style="padding:0">Statistiques sur un an</span><span class="gc-d" style="padding:0">D'où viennent vos clics, jour par jour, sur 12 mois.</span></div>
 </div>
 <div class="encart"><p><b>4,90 € par mois, ou 39 € par an.</b> Sans engagement, sans publicité, données hébergées en Europe.</p><p>L'offre ouvre très bientôt. Une question : <a href="mailto:contact@hoplien.fr">contact@hoplien.fr</a></p><a class="btn" href="{R}" style="display:inline-block;text-decoration:none">Utiliser Hoplien gratuitement</a></div>
