@@ -60,6 +60,11 @@ async function dangereux(url: string) {
     return !!(j.matches && j.matches.length);
   } catch { return false; }
 }
+// Prévient Jérémy quand quelqu'un d'autre que lui crée un lien
+async function signaler(k: string, url: string, compte: string | null) {
+  if (compte === "juryjeremy@gmail.com") return;
+  await alerte(`🔗 Hoplien : nouveau lien créé (${k})`, [`Lien : ${SITE}/${k}`, `Destination : ${url}`, `Avec un compte : ${compte ? "oui" : "non"}`]);
+}
 async function alerte(sujet: string, lignes: string[]) {
   try {
     const { data } = await sb.from("tm_cfg").select("v").eq("k", "resend_qoaq").maybeSingle();
@@ -234,7 +239,7 @@ Deno.serve(async (req) => {
   if (alias) {
     const kc = cle();
     const { error } = await sb.from("hop_links").insert({ code: alias, url: c.url, hote: c.hote, ip_hash: ipH, cle: kc, compte, perso: true });
-    if (!error) return J({ ok: true, code: alias, cle: kc, court: `${SITE}/${alias}`, url: c.url, compte: true });
+    if (!error) { await signaler(alias, c.url!, compte); return J({ ok: true, code: alias, cle: kc, court: `${SITE}/${alias}`, url: c.url, compte: true }); }
     if (String(error.code).startsWith("23505")) return J({ ok: false, raison: "pris", alias }, 409);
     return J({ ok: false, raison: "serveur" }, 500);
   }
@@ -243,7 +248,7 @@ Deno.serve(async (req) => {
     if (RESERVES.has(k)) continue;
     const kc = cle();
     const { error } = await sb.from("hop_links").insert({ code: k, url: c.url, hote: c.hote, ip_hash: ipH, cle: kc, compte });
-    if (!error) return J({ ok: true, code: k, cle: kc, court: `${SITE}/${k}`, url: c.url, compte: !!compte });
+    if (!error) { await signaler(k, c.url!, compte); return J({ ok: true, code: k, cle: kc, court: `${SITE}/${k}`, url: c.url, compte: !!compte }); }
     if (!String(error.code).startsWith("23505")) return J({ ok: false, raison: "serveur" }, 500);
   }
   return J({ ok: false, raison: "serveur" }, 500);
