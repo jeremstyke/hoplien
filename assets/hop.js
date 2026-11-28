@@ -195,7 +195,7 @@ if(cpt){
 // Page de remerciement après paiement : la demande Pro est envoyée tout de suite si le client est connecté, sinon à sa prochaine connexion
 (function(){if(location.pathname.indexOf("/pro/bienvenue")!==0)return;ls("hop_pro_dem","1");var t=ls("hop_t");if(t)post({action:"pro_demande",t:t}).then(function(j){if(j.ok)ls("hop_pro_dem",null)})})();
 (function(){var c=document.getElementById("compteur");if(!c)return;
-fetch("https://txvrlvcxfnylnrpdrxtt.supabase.co/rest/v1/rpc/hop_compteur",{method:"POST",headers:{apikey:KEY,"Content-Type":"application/json"},body:"{}"}).then(function(r){return r.json()}).then(function(n){n=+n;if(n>=1000||ls("aff_moi")==="1"){c.textContent=n.toLocaleString("fr-FR")+" liens raccourcis avec Hoplien";c.classList.remove("cache")}}).catch(function(){})})();
+fetch("https://txvrlvcxfnylnrpdrxtt.supabase.co/rest/v1/rpc/hop_compteur",{method:"POST",headers:{apikey:KEY,"Content-Type":"application/json"},body:"{}"}).then(function(r){return r.json()}).then(function(n){n=+n;if(n>=1000||ls("aff_moi")==="1"){c.innerHTML="<b>"+n.toLocaleString("fr-FR")+"</b> liens déjà raccourcis";c.classList.remove("cache")}}).catch(function(){})})();
 
 // Page /ia/ : adresse personnelle du connecteur, seulement une fois connecté
 function boutonsIA(u){var e=encodeURIComponent,cfg=btoa(JSON.stringify({url:u})),mobile=/Android|iPhone|iPad|iPod|Mobi/i.test(navigator.userAgent);

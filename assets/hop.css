@@ -251,7 +251,9 @@ ol.pas li::before{content:counter(pas);position:absolute;left:14px;top:12px;widt
 .gc-d{color:var(--gris);font-size:15px;line-height:1.5;padding:0 18px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .gc-m{margin-top:auto;padding:12px 18px 16px;font-size:13px;font-weight:700;color:var(--bleu)}
 @media (max-width:640px){.g-tete::after{right:-30px;width:44px;opacity:.35}}
-.compteur{margin:18px 0 0;font-weight:700;color:var(--gris);font-size:15px}
+.compteur{display:inline-flex;align-items:center;margin:0 0 14px;padding:8px 16px;background:#fff;border:2px solid var(--encre);border-radius:999px;font:700 17px "Familjen Grotesk",system-ui,sans-serif;color:var(--encre);box-shadow:4px 4px 0 var(--encre);white-space:nowrap}
+.compteur b{color:var(--bleu);margin-right:5px;font-size:20px}
+.compteur.cache{display:none}
 .compteur::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--menthe);margin-right:8px;vertical-align:1px}
 .prods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0 10px}
 @media (max-width:600px){.prods{grid-template-columns:1fr}}
