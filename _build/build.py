@@ -29,7 +29,7 @@ def page(path, title, desc, body, robots="index,follow", schema=None, qr=False, 
 {ICON}
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/icon-32.png"><link rel="apple-touch-icon" href="/assets/icon-180.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#2F4BFF">
 {FONTS}
-<link rel="stylesheet" href="{R}assets/hop.css?v=11">
+<link rel="stylesheet" href="{R}assets/hop.css?v=12">
 {sch}
 </head>
 <body>
@@ -55,7 +55,7 @@ def page(path, title, desc, body, robots="index,follow", schema=None, qr=False, 
 </footer>
 <div class="toast" id="toast" role="status"></div>
 {f'<script src="{R}assets/qrcode.js"></script>' if qr else ''}
-<script src="{R}assets/hop.js?v=11"></script>
+<script src="{R}assets/hop.js?v=12"></script>
 </body>
 </html>
 '''
@@ -139,7 +139,7 @@ page("/", "Raccourcir un lien gratuitement : Hoplien, raccourcisseur d'URL fran�
   <p class="chapo">Collez votre lien, il devient court, propre et facile à partager. Gratuit, sans compte, fait en France.</p>
   {OUTIL}
   <p class="compteur cache" id="compteur"></p>
-  <p class="install"><button class="btn petit clair cache" id="installer" type="button">Installer l'appli Hoplien</button><span class="cache petit-txt" id="installer-ios">Sur iPhone : touchez Partager, puis « Sur l'écran d'accueil » pour installer Hoplien. Vous pourrez ensuite raccourcir un lien depuis le menu Partager de vos applis.</span></p>
+  <p class="install"><a class="btn petit clair" id="installer" href="appli/">Installer l'appli (téléphone et PC)</a></p>
 </div>
 <section class="blanc">
   <div class="wrap">

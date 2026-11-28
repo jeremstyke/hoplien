@@ -1,6 +1,6 @@
 // Service worker Hoplien : réseau d'abord, copie locale si hors ligne
-const CACHE = "hoplien-v3";
-const BASE = ["/", "/compte/", "/ia/", "/assets/hop.css?v=11", "/assets/hop.js?v=11", "/assets/qrcode.js", "/assets/icon-192.png"];
+const CACHE = "hoplien-v4";
+const BASE = ["/", "/compte/", "/ia/", "/assets/hop.css?v=12", "/assets/hop.js?v=12", "/assets/qrcode.js", "/assets/icon-192.png"];
 self.addEventListener("install", (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(BASE)).catch(() => {})); self.skipWaiting(); });
 self.addEventListener("activate", (e) => { e.waitUntil(caches.keys().then((k) => Promise.all(k.filter((n) => n !== CACHE).map((n) => caches.delete(n))))); self.clients.claim(); });
 self.addEventListener("fetch", (e) => {
