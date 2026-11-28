@@ -32,7 +32,10 @@ LIENS = {
     "cadeau-dernier-moment": "https://qui-offre-a-qui.fr/cadeau-secret-santa-dernier-moment/?src=fb",
     "qui-offre-a-qui": "https://qui-offre-a-qui.fr/?src=youtube",
     "idees-cadeaux": "https://qui-offre-a-qui.fr/guides/?src=youtube",
+    "cvlibre": "https://cvlibre.com/?src=youtube",
 }
+
+SITES = {"qui-offre-a-qui.fr": (QOAQ, "Qui offre à qui"), "cvlibre.com": ("/home/claude/cvlibre-site", "CVLibre")}
 
 def meta(src, prop):
     m = re.search(r'<meta (?:property|name)="%s" content="([^"]*)"' % re.escape(prop), src)
@@ -41,14 +44,15 @@ def meta(src, prop):
 def generer():
     modele = open(os.path.join(ROOT, "404.html"), encoding="utf-8").read()
     for nom, url in LIENS.items():
-        chemin = url.split("qui-offre-a-qui.fr/")[1].split("?")[0].strip("/")
-        f = os.path.join(QOAQ, chemin, "index.html") if chemin else os.path.join(QOAQ, "index.html")
+        hote, base, nom_site = next((h, b, n) for h, (b, n) in SITES.items() if h + "/" in url)
+        chemin = url.split(hote + "/")[1].split("?")[0].strip("/")
+        f = os.path.join(base, chemin, "index.html") if chemin else os.path.join(base, "index.html")
         src = open(f, encoding="utf-8").read()
         t, d, img = meta(src, "og:title"), meta(src, "og:description"), meta(src, "og:image")
         tete = (f'<title>{t}</title>\n<meta name="description" content="{d}">\n<meta name="robots" content="noindex,follow">\n'
                 f'<meta property="og:title" content="{t}"><meta property="og:description" content="{d}">'
                 f'<meta property="og:url" content="https://hoplien.fr/{nom}"><meta property="og:type" content="website">'
-                f'<meta property="og:site_name" content="Qui offre à qui"><meta property="og:locale" content="fr_FR">'
+                f'<meta property="og:site_name" content="{nom_site}"><meta property="og:locale" content="fr_FR">'
                 f'<meta property="og:image" content="{img}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">'
                 f'<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{img}">')
         page = re.sub(r"<title>.*?</title>", lambda m: "", modele, count=1, flags=re.S)
