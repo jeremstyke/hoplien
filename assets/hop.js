@@ -141,6 +141,14 @@ if(cpt){
       m.textContent=j.raison==="code"?"Code incorrect."+(j.reste>0?" Encore "+j.reste+" essai"+(j.reste>1?"s":"")+".":""):j.raison==="essais"?"Trop d'essais. Demandez un nouveau code.":"Ce code a expiré. Demandez-en un nouveau.";
     }).catch(function(){b.disabled=false;b.textContent="Me connecter";m.textContent="Pas de connexion, réessayez."})};
   $("sup-compte").onclick=function(){var b=this;if(b.dataset.ok!=="1"){b.dataset.ok="1";b.textContent="Je confirme : tout supprimer";return}b.disabled=true;post({action:"supprimer_compte",t:ls("hop_t")}).then(function(j){if(!j.ok)throw 0;ls("hop_t",null);ls("hop_liens",null);vueConnexion();toast("Compte supprimé. Vos données sont effacées.")}).catch(function(){b.disabled=false;toast("Erreur, réessayez ou écrivez à contact@hoplien.fr")})};
+  function iaAfficher(act){var z=$("ia-zone");z.innerHTML='<p class="petit-txt">Chargement...</p>';
+    post({action:act,t:ls("hop_t")}).then(function(j){if(!j.ok)throw 0;
+      z.innerHTML='<div class="ia-url"><code id="ia-u"></code><button class="ic" id="ia-copier" type="button">Copier</button></div><ul class="ia-etapes"><li><b>Claude</b> : Paramètres, Connecteurs, ajouter un connecteur personnalisé, puis coller l\'adresse.</li><li><b>ChatGPT</b> : Paramètres, Applications et connecteurs, mode développeur, créer un connecteur avec cette adresse (sans authentification).</li><li><b>Le Chat (Mistral)</b> : Connecteurs, ajouter un connecteur MCP, puis coller l\'adresse.</li></ul><button class="lien-btn" id="ia-neuf" type="button">Générer une nouvelle adresse</button>';
+      $("ia-u").textContent=j.url;
+      $("ia-copier").onclick=function(){copier(j.url,this)};
+      $("ia-neuf").onclick=function(){var b=this;if(b.dataset.ok!=="1"){b.dataset.ok="1";b.textContent="Confirmer : l'ancienne adresse cessera de marcher";return}iaAfficher("cle_ia_nouvelle");toast("Nouvelle adresse créée")};
+    }).catch(function(){z.innerHTML='<p class="petit-txt">Impossible de récupérer l\'adresse, réessayez.</p>'})}
+  $("ia-voir").onclick=function(){iaAfficher("cle_ia")};
   $("deco").onclick=function(){ls("hop_t",null);vueConnexion();toast("Vous êtes déconnecté")};
   charger();
 }

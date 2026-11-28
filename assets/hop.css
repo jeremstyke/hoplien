@@ -343,3 +343,11 @@ ol.pas li::before{content:counter(pas);position:absolute;left:14px;top:12px;widt
 .zone-sup summary{font:700 15px "Familjen Grotesk",sans-serif;color:var(--gris)}
 .zone-sup summary::after{font-size:20px}
 @media (max-width:560px){.tb-outils{flex-direction:column}.tb-act{width:100%}.tb-act .btn{flex:1;text-align:center}}
+.tb-ia{background:var(--blanc);border:2px solid var(--encre);border-radius:22px;padding:22px;margin:0 0 26px;box-shadow:6px 6px 0 var(--soleil)}
+.tb-ia h2{font-size:22px;margin:0 0 6px;max-width:none}
+.tb-ia-txt p{margin:0 0 14px;color:#2B3159;max-width:70ch}
+.ia-url{display:flex;gap:8px;align-items:center;background:var(--ciel);border-radius:12px;padding:10px 12px;margin:0 0 12px}
+.ia-url code{flex:1;min-width:0;overflow-wrap:anywhere;font-size:13px;color:var(--encre)}
+.ia-etapes{margin:0 0 6px;padding-left:20px;font-size:15px;color:#2B3159}
+.ia-etapes li{margin:0 0 6px}
+.tb-ia .lien-btn{margin:6px 0 0}

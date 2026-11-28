@@ -117,7 +117,10 @@ Deno.serve(async (req) => {
   let b: any;
   try { b = await req.json(); } catch { return J({ ok: false, raison: "format" }, 400); }
   const ip = req.headers.get("cf-connecting-ip") || req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "?";
-  const ipH = await sha("hop|" + ip);
+  // Appels internes du connecteur IA (hop-mcp) : toutes les demandes viennent du même serveur,
+  // donc les limites s'appliquent par compte ("qui") au lieu de l'adresse IP.
+  const interne = req.headers.get("x-hop-interne") === (await sha("interne|" + SECRET)).slice(0, 40);
+  const ipH = interne ? await sha("mcp|" + String(req.headers.get("x-hop-qui") || "anon").slice(0, 254)) : await sha("hop|" + ip);
 
   if (b.action === "signaler") {
     const m = /([a-z0-9-]{3,40})\/?$/.exec(String(b.code || "").trim().toLowerCase());
@@ -174,6 +177,17 @@ Deno.serve(async (req) => {
     await sb.from("hop_comptes").delete().eq("email", em);
     await sb.from("hop_supprimes").upsert({ email_hash: eh, at: new Date().toISOString() }, { onConflict: "email_hash" });
     return J({ ok: true, liens: codes.length });
+  }
+  if (b.action === "cle_ia" || b.action === "cle_ia_nouvelle") {
+    const em = await lireJeton(b.t);
+    if (!em) return J({ ok: false, raison: "jeton" }, 401);
+    const { data: c } = await sb.from("hop_comptes").select("mcp_cle").eq("email", em).maybeSingle();
+    let k = c?.mcp_cle || "";
+    if (!k || b.action === "cle_ia_nouvelle") {
+      const a = new Uint8Array(20); crypto.getRandomValues(a); k = [...a].map((x) => x.toString(16).padStart(2, "0")).join("");
+      await sb.from("hop_comptes").upsert({ email: em, mcp_cle: k }, { onConflict: "email" });
+    }
+    return J({ ok: true, url: `https://txvrlvcxfnylnrpdrxtt.supabase.co/functions/v1/hop-mcp/k/${k}` });
   }
   if (b.action === "moi" || b.action === "supprimer") {
     const em = await lireJeton(b.t);
