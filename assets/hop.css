@@ -407,3 +407,23 @@ pre.code{white-space:pre;overflow-x:auto;word-break:normal}
 .tb-nl p{margin:0;font-size:15px}
 .tb-nl.inscrit{border-style:solid;border-color:var(--trait)}
 .nl-l input{font:inherit;font-size:16px;padding:12px 14px;border:2px solid var(--encre);border-radius:12px;background:#fff;color:var(--encre)}
+
+/* Statistiques d'un lien */
+.st-boite{background:#fff;border:2px solid var(--encre);border-radius:22px;box-shadow:8px 8px 0 var(--encre);padding:20px;max-width:720px;width:100%;max-height:88vh;overflow:auto;text-align:left}
+.st-tete{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 12px}
+.st-tete h2{font-size:18px;margin:0;word-break:break-all}
+.st-k{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 16px}
+.st-k div{background:var(--ciel);border-radius:12px;padding:10px;text-align:center;font-size:13px}
+.st-k strong{display:block;font-size:20px}
+.b30s{display:flex;align-items:flex-end;gap:2px;height:90px;margin:0 0 4px}
+.b30s i{flex:1;background:var(--bleu);border-radius:3px 3px 0 0;min-height:1px}
+.st-sec{margin:18px 0 0}
+.st-sec h3{font-size:15px;margin:0 0 10px;color:var(--gris)}
+.b24{display:flex;align-items:flex-end;gap:2px;height:70px}
+.b24 i{flex:1;background:var(--soleil);border-radius:3px 3px 0 0;min-height:1px}
+.b24-l{display:flex;justify-content:space-between;font-size:11px;color:var(--gris)}
+.st-promo{margin:18px 0 0;background:var(--ciel);border:2px dashed var(--bleu);border-radius:14px;padding:14px}
+.st-promo p{margin:0 0 10px;font-size:14px}
+.tl-act .c4{white-space:nowrap}
+.st-k strong{font-size:17px;overflow-wrap:anywhere}
+.st-promo .btn{text-decoration:none}

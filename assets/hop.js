@@ -131,9 +131,10 @@ if(cpt){
       li.innerHTML='<div class="tl-ico"><img src="https://www.google.com/s2/favicons?sz=64&domain='+encodeURIComponent(h)+'" alt="" width="22" height="22" loading="lazy"></div>'+
         '<div class="tl-txt"><a class="tl-court" href="https://hoplien.fr/'+esc(l.code)+'" target="_blank" rel="noopener">hoplien.fr/'+esc(l.code)+'</a>'+(l.statut!=="ok"?' <em class="bl">bloqué</em>':'')+'<span class="tl-dest" title="'+esc(l.url)+'">'+esc(l.url)+'</span><span class="tl-date">Créé '+quand(l.created_at)+'</span></div>'+
         '<div class="tl-stat"><strong>'+nb(l.clicks)+'</strong><span>clic'+(l.clicks>1?"s":"")+'</span><div class="mini" aria-hidden="true">'+spark(l.jours||{})+'</div></div>'+
-        '<div class="tl-act"><button class="ic c1" type="button">Copier</button><button class="ic c3" type="button">QR code</button><button class="ic ic-sup c2" type="button" aria-label="Supprimer ce lien">Supprimer</button></div>';
+        '<div class="tl-act"><button class="ic c4" type="button">Stats</button><button class="ic c1" type="button">Copier</button><button class="ic c3" type="button">QR code</button><button class="ic ic-sup c2" type="button" aria-label="Supprimer ce lien">Supprimer</button></div>';
       li.querySelector("img").onerror=function(){this.style.visibility="hidden"};
       li.querySelector(".c1").onclick=function(){copier("https://hoplien.fr/"+l.code,this)};
+      li.querySelector(".c4").onclick=function(){statsLien(l)};
       li.querySelector(".c3").onclick=function(){$("qr-t").textContent="hoplien.fr/"+l.code;dessinerQR($("qr-cv"),"https://hoplien.fr/"+l.code);$("qr-m").classList.remove("cache");$("qr-m").dataset.code=l.code;logoUI($("qr-m").querySelector(".qr-boite"),function(){dessinerQR($("qr-cv"),"https://hoplien.fr/"+$("qr-m").dataset.code)});$("qr-x").focus()};
       li.querySelector(".c2").onclick=function(){var b=this;if(b.dataset.ok!=="1"){b.dataset.ok="1";b.textContent="Confirmer";b.classList.add("arme");setTimeout(function(){b.dataset.ok="";b.textContent="Supprimer";b.classList.remove("arme")},4000);return}
         post({action:"supprimer",t:ls("hop_t"),code:l.code}).then(function(j){if(j&&j.liens){DONNEES=j.liens;tout()}else{DONNEES=DONNEES.filter(function(x){return x.code!==l.code});tout()}toast("Lien supprimé")})};
@@ -150,19 +151,44 @@ if(cpt){
   var SP=null;
   function statsPro(pro){var z=$("pro-stats");if(!z)return;
     if(!pro){z.innerHTML='<div class="tp-promo"><p><b>Statistiques détaillées</b><span class="badge-pro">PRO</span><br>D\'où viennent vos clics, mobile ou ordinateur, évolution sur 12 mois.</p><a class="btn" href="../pro/">Découvrir Hoplien Pro</a></div>';return}
-    post({action:"stats_pro",t:ls("hop_t")}).then(function(j){if(!j.ok){z.innerHTML="";return}SP=j.liens||{};
+    PRO=true;chargerSP().then(function(sp){if(!sp){z.innerHTML="";return}
       var opts='<option value="">Tous mes liens</option>'+DONNEES.map(function(l){return'<option value="'+esc(l.code)+'">/'+esc(l.code)+'</option>'}).join("");
       z.innerHTML='<div class="tp-t"><h2>Statistiques détaillées<span class="badge-pro">PRO</span></h2><select id="tp-sel" aria-label="Choisir un lien">'+opts+'</select></div><div id="tp-corps"></div><p class="tp-note">Sources et appareils comptés depuis le 28 novembre 2026.</p>';
       $("tp-sel").onchange=dessinerSP;dessinerSP()}).catch(function(){z.innerHTML=""})}
-  function dessinerSP(){var c=$("tp-sel").value,M={},S={},D={};
-    Object.keys(SP).forEach(function(k){if(c&&k!==c)return;var o=SP[k];["mois","src","dev"].forEach(function(t){var cible=t==="mois"?M:t==="src"?S:D;Object.keys(o[t]||{}).forEach(function(x){cible[x]=(cible[x]||0)+o[t][x]})})});
+  $("st-x").onclick=function(){$("st-m").classList.add("cache")};$("st-m").onclick=function(e){if(e.target===this)this.classList.add("cache")};
+  var PAYS={"Europe/Paris":"France","Europe/Brussels":"Belgique","Europe/Zurich":"Suisse","Europe/Luxembourg":"Luxembourg","Europe/Monaco":"Monaco","America/Montreal":"Canada","America/Toronto":"Canada","America/Vancouver":"Canada","Africa/Casablanca":"Maroc","Africa/Algiers":"Algérie","Africa/Tunis":"Tunisie","Africa/Dakar":"Sénégal","Africa/Abidjan":"Côte d'Ivoire","Africa/Douala":"Cameroun","Indian/Reunion":"La Réunion","America/Guadeloupe":"Guadeloupe","America/Martinique":"Martinique","America/Cayenne":"Guyane","Pacific/Noumea":"Nouvelle-Calédonie","Pacific/Tahiti":"Polynésie","Indian/Mayotte":"Mayotte","Europe/London":"Royaume-Uni","Europe/Madrid":"Espagne","Europe/Berlin":"Allemagne","Europe/Rome":"Italie","Europe/Lisbon":"Portugal","Europe/Amsterdam":"Pays-Bas","America/New_York":"États-Unis","America/Chicago":"États-Unis","America/Los_Angeles":"États-Unis","America/Denver":"États-Unis"};
+  var NOMS_OS={iphone:"iPhone / iPad",android:"Android",windows:"Windows",mac:"Mac",linux:"Linux",autre:"Autre"};
+  function cumul(code){var R={mois:{},jours:{},src:{},dev:{},tz:{},heure:{},os:{}};Object.keys(SP||{}).forEach(function(k){if(code&&k!==code)return;var o=SP[k];Object.keys(R).forEach(function(t){Object.keys(o[t]||{}).forEach(function(x){R[t][x]=(R[t][x]||0)+o[t][x]})})});return R}
+  function barresListe(O,noms,max){var L=Object.keys(O).map(function(k){return[k,O[k]]}).sort(function(a,b){return b[1]-a[1]}).slice(0,max||8);
+    return L.length?'<ul class="tp-src">'+L.map(function(x){return'<li><span>'+esc((noms&&noms[x[0]])||x[0])+'</span><em style="width:'+Math.max(4,Math.round(x[1]/L[0][1]*100))+'%"></em><b>'+nb(x[1])+'</b></li>'}).join("")+'</ul>':'<p class="tp-note">Pas encore de données.</p>'}
+  function blocsDetail(code){var R=cumul(code);
     var mois=[],d=new Date();d.setDate(1);for(var i=11;i>=0;i--){var x=new Date(d.getFullYear(),d.getMonth()-i,1);mois.push([x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0"),x.toLocaleDateString("fr-FR",{month:"short"}).replace(".","")])}
-    var mx=1;mois.forEach(function(m){if((M[m[0]]||0)>mx)mx=M[m[0]]});
-    var barres=mois.map(function(m){var v=M[m[0]]||0;return'<div title="'+m[1]+" : "+v+' clic'+(v>1?"s":"")+'"><b class="z"><i style="height:'+(v?Math.max(3,Math.round(v/mx*100)):0)+'%"></i></b><span>'+m[1]+'</span></div>'}).join("");
-    var src=Object.keys(S).map(function(k){return[k,S[k]]}).sort(function(a,b){return b[1]-a[1]}).slice(0,8),ts=0;src.forEach(function(x){ts+=x[1]});
-    var lst=src.length?src.map(function(x){return'<li><span>'+esc(NOMS_SRC[x[0]]||x[0])+'</span><em style="width:'+Math.max(4,Math.round(x[1]/src[0][1]*100))+'%"></em><b>'+nb(x[1])+'</b></li>'}).join(""):'<li><span>Pas encore de clic</span></li>';
-    var tm=(D.mobile||0)+(D.ordinateur||0)+(D.inconnu||0),pc=function(n){return tm?Math.round(n/tm*100)+" %":"-"};
-    $("tp-corps").innerHTML='<div class="tp-grille"><div><h3>Clics par mois</h3><div class="b12">'+barres+'</div></div><div><h3>D\'où viennent les clics</h3><ul class="tp-src">'+lst+'</ul><div class="tp-dev"><div><strong>'+pc(D.mobile||0)+'</strong>Mobile</div><div><strong>'+pc(D.ordinateur||0)+'</strong>Ordinateur</div></div></div></div>'}
+    var mx=1;mois.forEach(function(m){if((R.mois[m[0]]||0)>mx)mx=R.mois[m[0]]});
+    var b12=mois.map(function(m){var v=R.mois[m[0]]||0;return'<div title="'+m[1]+" : "+v+' clic'+(v>1?"s":"")+'"><b class="z"><i style="height:'+(v?Math.max(3,Math.round(v/mx*100)):0)+'%"></i></b><span>'+m[1]+'</span></div>'}).join("");
+    var tm=(R.dev.mobile||0)+(R.dev.ordinateur||0)+(R.dev.inconnu||0),pc=function(n){return tm?Math.round(n/tm*100)+" %":"-"};
+    var pays={};Object.keys(R.tz).forEach(function(z){var p=PAYS[z]||(z.split("/")[0]==="Europe"?"Autre pays d'Europe":z.split("/")[0]==="Africa"?"Afrique (autre)":z.split("/")[0]==="America"?"Amériques (autre)":"Autre");pays[p]=(pays[p]||0)+R.tz[z]});
+    var hm=1,h24="";for(var h=0;h<24;h++)if((R.heure[h]||0)>hm)hm=R.heure[h];for(h=0;h<24;h++){var v=R.heure[h]||0;h24+='<i title="'+h+' h : '+v+' clic'+(v>1?"s":"")+'" style="height:'+(v?Math.max(4,Math.round(v/hm*100)):0)+'%"></i>'}
+    var js=["dim.","lun.","mar.","mer.","jeu.","ven.","sam."],jw={};Object.keys(R.jours).forEach(function(k){var w=js[new Date(k+"T12:00:00").getDay()];jw[w]=(jw[w]||0)+R.jours[k]});
+    var jwo={};["lun.","mar.","mer.","jeu.","ven.","sam.","dim."].forEach(function(k){if(jw[k])jwo[k]=jw[k]});
+    return '<div class="tp-grille"><div><h3>Clics par mois</h3><div class="b12">'+b12+'</div></div><div><h3>D\'où viennent les clics</h3>'+barresListe(R.src,NOMS_SRC)+'<div class="tp-dev"><div><strong>'+pc(R.dev.mobile||0)+'</strong>Mobile</div><div><strong>'+pc(R.dev.ordinateur||0)+'</strong>Ordinateur</div></div></div></div>'+
+      '<div class="tp-grille st-sec"><div><h3>Pays (d\'après le fuseau horaire)</h3>'+barresListe(pays)+'</div><div><h3>Systèmes</h3>'+barresListe(R.os,NOMS_OS)+'</div></div>'+
+      '<div class="tp-grille st-sec"><div><h3>Heure des clics</h3><div class="b24">'+h24+'</div><div class="b24-l"><span>0 h</span><span>6 h</span><span>12 h</span><span>18 h</span><span>23 h</span></div></div><div><h3>Jours de la semaine</h3>'+barresListe(jwo,null,7)+'</div></div>'+
+      '<p class="tp-note"><button class="btn petit clair" type="button" data-csv="'+esc(code||"")+'">Exporter les clics (CSV)</button></p>'}
+  function exportCSV(code){var lignes=["lien;jour;clics"];Object.keys(SP||{}).forEach(function(k){if(code&&k!==code)return;Object.keys(SP[k].jours||{}).sort().forEach(function(d){lignes.push("hoplien.fr/"+k+";"+d+";"+SP[k].jours[d])})});
+    var a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["﻿"+lignes.join("\n")],{type:"text/csv"}));a.download="hoplien-"+(code||"tous")+".csv";a.click()}
+  document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-csv]");if(b)exportCSV(b.getAttribute("data-csv"))});
+  function dessinerSP(){$("tp-corps").innerHTML=blocsDetail($("tp-sel").value)}
+  var PRO=false;
+  function chargerSP(){return SP?Promise.resolve(SP):post({action:"stats_pro",t:ls("hop_t")}).then(function(j){if(j.ok)SP=j.liens||{};return SP})}
+  // Statistiques d'un lien : pour tous (30 jours), très détaillées en Pro
+  function statsLien(l){$("st-t").textContent="hoplien.fr/"+l.code;var j=l.jours||{},max=1,b="",t30=0;
+    for(var i=29;i>=0;i--){var v=j[jour(i)]||0;t30+=v;if(v>max)max=v}
+    for(i=29;i>=0;i--){var k=jour(i),v2=j[k]||0;b+='<i title="'+new Date(k).toLocaleDateString("fr-FR",{day:"numeric",month:"short"})+" : "+v2+'" style="height:'+(v2?Math.max(4,Math.round(v2/max*100)):0)+'%"></i>'}
+    var base='<p class="tl-dest" style="margin:0 0 12px">'+esc(l.url)+'</p><div class="st-k"><div><strong>'+nb(l.clicks)+'</strong>Clics au total</div><div><strong>'+nb(t30)+'</strong>Sur 30 jours</div><div><strong>'+(l.last_click?quand(l.last_click):"-")+'</strong>Dernier clic</div></div><h3 style="font-size:15px;margin:0 0 8px;color:var(--gris)">Clics des 30 derniers jours</h3><div class="b30s">'+b+'</div>';
+    if(!PRO)base='<p class="tl-dest" style="margin:0 0 6px">'+esc(l.url)+'</p><p style="margin:0">'+nb(l.clicks)+' clic'+(l.clicks>1?"s":"")+' au total.</p>';
+    $("st-c").innerHTML=base+(PRO?'<p class="tp-note">Chargement des statistiques détaillées...</p>':'<div class="st-promo"><p><b>Les statistiques de chaque lien sont réservées à Hoplien Pro.</b></p><p><b>Statistiques détaillées</b><span class="badge-pro">PRO</span><br>Réseaux sociaux et sites d\'où viennent les clics, pays, heures, mobile ou ordinateur, systèmes, 12 mois et export CSV.</p><a class="btn petit" href="../pro/">Découvrir Hoplien Pro</a></div>');
+    $("st-m").classList.remove("cache");$("st-x").focus();
+    if(PRO)chargerSP().then(function(){$("st-c").innerHTML=base+'<div class="st-sec">'+blocsDetail(l.code)+'</div>'})}
   function charger(){
     var t=ls("hop_t");if(!t){vueConnexion();return}
     $("v-moi").classList.remove("cache");$("v-co").classList.add("cache");$("moi-l").innerHTML='<li class="tb-vide"><span>Chargement de vos liens...</span></li>';

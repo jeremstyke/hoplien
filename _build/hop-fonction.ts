@@ -235,12 +235,15 @@ Deno.serve(async (req) => {
     const { data: ls } = await sb.from("hop_links").select("code").eq("compte", em).limit(300);
     const codes = (ls || []).map((x) => x.code);
     const depuis = new Date(Date.now() - 365 * 864e5).toISOString().slice(0, 10);
-    const par: Record<string, { mois: Record<string, number>; src: Record<string, number>; dev: Record<string, number> }> = {};
-    const ajout = (o: Record<string, number>, c: string, n: number) => { o[c] = (o[c] || 0) + n; };
-    const de = (c: string) => (par[c] ||= { mois: {}, src: {}, dev: {} });
+    type S = Record<string, number>;
+    const par: Record<string, { mois: S; jours: S; src: S; dev: S; tz: S; heure: S; os: S }> = {};
+    const ajout = (o: S, c: string, n: number) => { o[c] = (o[c] || 0) + n; };
+    const de = (c: string) => (par[c] ||= { mois: {}, jours: {}, src: {}, dev: {}, tz: {}, heure: {}, os: {} });
     if (codes.length) {
       const { data: cs } = await sb.from("hop_clicks").select("code,day,n").in("code", codes).gte("day", depuis).limit(20000);
-      (cs || []).forEach((x: any) => ajout(de(x.code).mois, String(x.day).slice(0, 7), x.n));
+      (cs || []).forEach((x: any) => { ajout(de(x.code).mois, String(x.day).slice(0, 7), x.n); ajout(de(x.code).jours, String(x.day), x.n); });
+      const { data: es } = await sb.from("hop_clicks_ext").select("code,k,v,n").in("code", codes).gte("day", depuis).limit(20000);
+      (es || []).forEach((x: any) => { const o = (de(x.code) as any)[x.k]; if (o) ajout(o, x.v, x.n); });
       const { data: ds } = await sb.from("hop_clicks_det").select("code,src,dev,n").in("code", codes).gte("day", depuis).limit(20000);
       (ds || []).forEach((x: any) => { ajout(de(x.code).src, x.src, x.n); ajout(de(x.code).dev, x.dev, x.n); });
     }
