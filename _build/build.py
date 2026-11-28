@@ -59,7 +59,7 @@ def page(path, title, desc, body, robots="index,follow", schema=None, qr=False, 
 </footer>
 <div class="toast" id="toast" role="status"></div>
 {f'<script src="{R}assets/qrcode.js"></script>' if qr else ''}
-<script src="{R}assets/hop.js?v=26"></script>
+<script src="{R}assets/hop.js?v=27"></script>
 </body>
 </html>
 '''
@@ -227,7 +227,7 @@ page("/compte/", "Mon compte Hoplien : mes liens courts et leurs clics", "Retrou
 
   <div id="v-moi" class="cache">
     <div class="tb-tete">
-      <div><h1>Mes liens</h1><p class="tb-mail" id="moi-email"></p></div>
+      <div><h1>Mes liens</h1><p class="tb-mail" id="moi-email"></p><p class="tb-mail cache" id="moi-abo"></p></div>
       <div class="tb-act"><a class="btn" href="{R}">Nouveau lien</a><button class="btn clair" id="deco" type="button">Se déconnecter</button></div>
     </div>
     <div class="tb-chiffres">

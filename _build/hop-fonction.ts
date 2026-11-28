@@ -136,7 +136,8 @@ Deno.serve(async (req) => {
     const rembourse = f.get("refunded") === "true" || f.get("disputed") === "true" || f.get("chargebacked") === "true";
     const essai = Number(f.get("price") || "1") === 0 || !!f.get("free_trial_ends_at") || f.get("is_free_trial_purchase") === "true";
     const jusqu = rembourse ? Date.now() : Math.max(avant, Date.now() + (essai ? 8 : 35) * 864e5);
-    await sb.from("hop_comptes").update({ pro_jusqu: new Date(jusqu).toISOString(), pro_demande: null }).eq("email", k.email);
+    const sub = String(f.get("subscription_id") || "").replace(/[^A-Za-z0-9_=-]/g, "").slice(0, 80);
+    await sb.from("hop_comptes").update({ pro_jusqu: new Date(jusqu).toISOString(), pro_demande: null, ...(sub ? { gr_sub: sub } : {}) }).eq("email", k.email);
     await alerte(rembourse ? `↩️ Hoplien Pro : remboursement (${k.email})` : essai ? `🆓 Hoplien Pro : essai gratuit démarré (${k.email})` : `💶 Hoplien Pro : paiement reçu (${k.email})`, [`Compte : ${k.email}`, `Pro jusqu'au : ${new Date(jusqu).toLocaleDateString("fr-FR")}`, "Activation automatique, rien à faire."]);
     return J({ ok: true });
   }
@@ -299,11 +300,11 @@ Deno.serve(async (req) => {
       const rat = (Array.isArray(b.liens) ? b.liens.slice(0, 100) : []).filter((x: any) => /^[a-z0-9]{5}$/.test(x?.code) && /^[a-f0-9]{24}$/.test(x?.cle));
       for (const x of rat) await sb.from("hop_links").update({ compte: em }).eq("code", x.code).eq("cle", x.cle).is("compte", null);
     }
-    const { data: k } = await sb.from("hop_comptes").select("pro_jusqu,pro_demande,gid").eq("email", em).maybeSingle();
+    const { data: k } = await sb.from("hop_comptes").select("pro_jusqu,pro_demande,gid,gr_sub").eq("email", em).maybeSingle();
     const pro = !!k?.pro_jusqu && new Date(k.pro_jusqu).getTime() > Date.now();
     const attente = !!k?.pro_demande && Date.now() - new Date(k.pro_demande).getTime() < 30 * 864e5;
     const { data: ab } = await sb.from("hop_abonnes").select("confirme,actif").eq("email", em).maybeSingle();
-    return J({ ok: true, email: em, gid: k?.gid || null, pro, pro_jusqu: pro ? k!.pro_jusqu : null, pro_attente: attente && !pro, nl: !!(ab?.confirme && ab.actif), liens: await mesLiens(em) });
+    return J({ ok: true, email: em, gid: k?.gid || null, gr_sub: k?.gr_sub || null, pro, pro_jusqu: pro ? k!.pro_jusqu : null, pro_attente: attente && !pro, nl: !!(ab?.confirme && ab.actif), liens: await mesLiens(em) });
   }
 
   if (b.action !== "creer") return J({ ok: false }, 400);

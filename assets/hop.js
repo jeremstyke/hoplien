@@ -196,7 +196,7 @@ if(cpt){
       if(!j.ok){ls("hop_t",null);ls("hop_pro",null);vueConnexion();$("co-msg").textContent="Votre connexion a expiré. Recevez un nouveau code.";return}
       ls("hop_pro",j.pro?"1":null);if(j.pro)LOGO_PRO=true;
       if(ls("hop_suite")==="pro"){ls("hop_suite",null);location.href="/pro/#payer";return}
-      $("moi-email").textContent="Connecté avec "+j.email+(j.pro?" · Hoplien Pro actif":"");DONNEES=j.liens||[];tout();statsPro(j.pro||LOGO_PRO);nlCompte(!!j.nl);
+      $("moi-email").textContent="Connecté avec "+j.email+(j.pro?" · Hoplien Pro actif":"");DONNEES=j.liens||[];tout();statsPro(j.pro||LOGO_PRO);nlCompte(!!j.nl);aboCompte(j);
     }).catch(function(){$("moi-l").innerHTML='<li class="tb-vide"><span>Pas de connexion, rechargez la page.</span></li>'});
   }
   $("filtre").oninput=liste;$("tri").onchange=liste;
@@ -234,6 +234,13 @@ if(cpt){
 }
 
 // Compteur de liens : affiché seulement à partir de 1 000 liens (avant, il ferait l'effet inverse)
+// Abonnement Pro : gestion depuis le compte (page Gumroad de l'abonnement : carte bancaire, arrêt, reprise)
+function aboCompte(j){var e=document.getElementById("moi-abo");if(!e)return;e.classList.remove("cache");
+  var fin=j.pro_jusqu&&j.pro_jusqu<"2090"?new Date(j.pro_jusqu).toLocaleDateString("fr-FR"):"";
+  if(j.pro&&j.gr_sub){e.innerHTML="Abonnement Pro"+(fin?" payé jusqu'au "+fin:"")+'. <a href="https://app.gumroad.com/subscriptions/'+encodeURIComponent(j.gr_sub)+'/manage" target="_blank" rel="noopener">Gérer mon abonnement</a> (carte bancaire, arrêt)'}
+  else if(j.pro&&fin){e.innerHTML="Abonnement Pro payé jusqu'au "+fin+'. Pour le gérer, ouvrez le lien « Gérer l\'abonnement » de votre reçu Gumroad, ou écrivez à <a href="mailto:contact@hoplien.fr">contact@hoplien.fr</a>.'}
+  else if(j.pro){e.classList.add("cache")}
+  else{e.innerHTML='Compte gratuit. <a href="/pro/">Passer à Hoplien Pro</a> (7 jours gratuits)'}}
 // Page Pro : paiement Gumroad en fenêtre par-dessus la page. Le lien porte l'identifiant du compte (hop=gid),
 // le ping Gumroad active le Pro tout seul. On surveille le compte jusqu'à ce qu'il passe Pro.
 (function(){var b=document.getElementById("pro-payer");if(!b)return;var t=ls("hop_t"),q=document.getElementById("pro-qui");
