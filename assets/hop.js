@@ -137,7 +137,7 @@ if(cpt){
     if(c.length!==6){m.textContent="Le code fait 6 chiffres.";return}
     b.disabled=true;b.textContent="Vérification...";
     post({action:"verifier",email:emCo,code:c}).then(function(j){b.disabled=false;b.textContent="Me connecter";
-      if(j.ok){ls("hop_t",j.t);m.textContent="";$("co-code").value="";hit("connecte");charger();return}
+      if(j.ok){ls("hop_t",j.t);m.textContent="";$("co-code").value="";hit("connecte");if(window.hopRetour&&hopRetour())return;charger();return}
       m.textContent=j.raison==="code"?"Code incorrect."+(j.reste>0?" Encore "+j.reste+" essai"+(j.reste>1?"s":"")+".":""):j.raison==="essais"?"Trop d'essais. Demandez un nouveau code.":"Ce code a expiré. Demandez-en un nouveau.";
     }).catch(function(){b.disabled=false;b.textContent="Me connecter";m.textContent="Pas de connexion, réessayez."})};
   $("sup-compte").onclick=function(){var b=this;if(b.dataset.ok!=="1"){b.dataset.ok="1";b.textContent="Je confirme : tout supprimer";return}b.disabled=true;post({action:"supprimer_compte",t:ls("hop_t")}).then(function(j){if(!j.ok)throw 0;ls("hop_t",null);ls("hop_liens",null);vueConnexion();toast("Compte supprimé. Vos données sont effacées.")}).catch(function(){b.disabled=false;toast("Erreur, réessayez ou écrivez à contact@hoplien.fr")})};
@@ -152,10 +152,19 @@ if(cpt){
   $("deco").onclick=function(){ls("hop_t",null);vueConnexion();toast("Vous êtes déconnecté")};
   charger();
 }
-})();
 
 // Compteur de liens : affiché seulement à partir de 1 000 liens (avant, il ferait l'effet inverse)
 (function(){var c=document.getElementById("compteur");if(!c)return;
 fetch("https://txvrlvcxfnylnrpdrxtt.supabase.co/rest/v1/rpc/hop_compteur",{method:"POST",headers:{apikey:KEY,"Content-Type":"application/json"},body:"{}"}).then(function(r){return r.json()}).then(function(n){n=+n;if(n>=1000||ls("aff_moi")==="1"){c.textContent=n.toLocaleString("fr-FR")+" liens raccourcis avec Hoplien";c.classList.remove("cache")}}).catch(function(){})})();
 
-document.querySelectorAll("[data-copie]").forEach(function(b){b.onclick=function(){var e=document.getElementById(b.getAttribute("data-copie"));if(e)copier(e.textContent.trim(),b)}});
+// Page /ia/ : adresse personnelle du connecteur, seulement une fois connecté
+var iap=$("ia-perso");
+if(iap&&ls("hop_t")){
+  post({action:"cle_ia",t:ls("hop_t")}).then(function(j){if(!j.ok){if(j._s===401||j._s===403)ls("hop_t",null);return}
+    iap.innerHTML='<p>Copiez votre adresse et collez-la dans les réglages de votre IA (étapes plus bas).</p><div class="ia-url"><code id="ia-u"></code><button class="btn petit" id="ia-c" type="button">Copier</button></div><p class="petit-txt">Besoin d\'une nouvelle adresse ? Rendez-vous dans <a href="../compte/">Mon compte</a>, rubrique Hoplien dans votre IA.</p>';
+    $("ia-u").textContent=j.url;$("ia-c").onclick=function(){copier(j.url,this)};
+  }).catch(function(){});
+}
+// Retour vers /ia/ après connexion depuis cette page
+window.hopRetour=function(){if(/[?&]retour=ia/.test(location.search)){location.href="../ia/";return true}return false};
+})();

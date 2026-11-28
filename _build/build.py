@@ -29,7 +29,7 @@ def page(path, title, desc, body, robots="index,follow", schema=None, qr=False, 
 {ICON}
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/icon-32.png"><link rel="apple-touch-icon" href="/assets/icon-180.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#2F4BFF">
 {FONTS}
-<link rel="stylesheet" href="{R}assets/hop.css?v=7">
+<link rel="stylesheet" href="{R}assets/hop.css?v=8">
 {sch}
 </head>
 <body>
@@ -55,7 +55,7 @@ def page(path, title, desc, body, robots="index,follow", schema=None, qr=False, 
 </footer>
 <div class="toast" id="toast" role="status"></div>
 {f'<script src="{R}assets/qrcode.js"></script>' if qr else ''}
-<script src="{R}assets/hop.js?v=7"></script>
+<script src="{R}assets/hop.js?v=8"></script>
 </body>
 </html>
 '''
@@ -273,34 +273,35 @@ page("/pro/bienvenue/", "Bienvenue dans Hoplien Pro", "Merci pour votre confianc
 MCP_URL = "https://txvrlvcxfnylnrpdrxtt.supabase.co/functions/v1/hop-mcp"
 IA_FAQ = [
  ("C'est quoi un connecteur MCP ?", "MCP (Model Context Protocol) est la norme qui permet à une IA comme Claude, ChatGPT ou Le Chat d'utiliser un service extérieur. Une fois le connecteur Hoplien ajouté, votre IA peut créer de vrais liens courts hoplien.fr au lieu d'inventer une adresse."),
- ("Le connecteur est-il gratuit ?", "Oui, comme Hoplien. Sans compte, il est limité à quelques dizaines de liens par heure, partagés entre tous les utilisateurs anonymes. Avec un compte gratuit, vous avez vos propres limites et vos liens arrivent dans votre tableau de bord."),
+ ("Le connecteur est-il gratuit ?", "Oui, comme Hoplien. Il faut juste un compte Hoplien gratuit, sans mot de passe, pour obtenir votre adresse personnelle. Vos liens arrivent ensuite dans votre tableau de bord."),
  ("Faut-il un abonnement payant à l'IA ?", "Ça dépend de l'IA. Sur Claude, ajouter un connecteur personnalisé demande une offre payante (Pro, Max, Team ou Enterprise). Sur ChatGPT, il faut activer le mode développeur, réservé à certaines offres. Le Chat de Mistral accepte aussi les connecteurs MCP."),
  ("Mes liens créés depuis l'IA sont-ils vérifiés ?", "Oui. Ils passent par les mêmes contrôles anti-arnaque que sur le site : sites dangereux, traceurs d'adresse IP et liens déjà raccourcis sont refusés."),
- ("L'IA voit-elle mes données ?", "L'IA ne voit que ce que le connecteur lui renvoie : le lien court créé, le QR code, ou la liste de vos liens et de leurs clics si vous utilisez votre adresse personnelle. Votre adresse e-mail n'est jamais transmise."),
+ ("L'IA voit-elle mes données ?", "L'IA ne voit que ce que le connecteur lui renvoie : le lien court créé, le QR code, ou la liste de vos liens et de leurs clics. Votre adresse e-mail n'est jamais transmise."),
  ("J'ai partagé mon adresse personnelle par erreur, que faire ?", "Allez dans Mon compte, rubrique Hoplien dans votre IA, et cliquez sur Générer une nouvelle adresse. L'ancienne cesse de fonctionner tout de suite."),
 ]
-IA_JSON = '{\n  "mcpServers": {\n    "hoplien": {\n      "type": "http",\n      "url": "' + MCP_URL + '"\n    }\n  }\n}'
+IA_JSON = '{\n  "mcpServers": {\n    "hoplien": {\n      "type": "http",\n      "url": "VOTRE_ADRESSE"\n    }\n  }\n}'
 page("/ia/", "Connecteur IA Hoplien : raccourcir un lien depuis Claude, ChatGPT ou Le Chat", "Ajoutez Hoplien à votre IA : demandez « raccourcis ce lien » à Claude, ChatGPT ou Le Chat et obtenez un vrai lien court hoplien.fr avec son QR code. Gratuit, connecteur MCP.", '''
 <div class="g-tete"><div class="wrap">
 <p class="fil"><a href="{R}">Hoplien</a> <span aria-hidden="true">/</span> Connecteur IA</p>
 <h1>Raccourcir un lien depuis votre IA</h1>
-<p class="chapo">Écrivez « raccourcis ce lien » à Claude, ChatGPT ou Le Chat, et recevez un vrai lien hoplien.fr, vérifié contre les arnaques, avec son QR code. Il suffit d'ajouter le connecteur Hoplien une fois, en deux minutes.</p>
+<p class="chapo">Écrivez « raccourcis ce lien » à Claude, ChatGPT ou Le Chat, et recevez un vrai lien hoplien.fr, vérifié contre les arnaques, avec son QR code. Connectez-vous à votre compte gratuit, copiez votre adresse de connecteur et ajoutez-la une fois à votre IA, en deux minutes.</p>
 </div></div>
 <div class="wrap g-index ia-page">
 <section class="tb-ia" aria-labelledby="ia-adr">
-  <h2 id="ia-adr">L'adresse du connecteur</h2>
-  <p>Copiez cette adresse et collez-la dans les réglages de votre IA (étapes plus bas). Aucune clé ni authentification à configurer.</p>
-  <div class="ia-url"><code id="ia-pub">''' + MCP_URL + '''</code><button class="btn petit" type="button" data-copie="ia-pub">Copier</button></div>
-  <p class="petit-txt">Vous avez un compte ? Utilisez plutôt votre <a href="{R}compte/">adresse personnelle</a> : vos liens arrivent dans votre tableau de bord, vous pouvez choisir leur nom et demander à l'IA combien de clics ils ont reçus.</p>
+  <h2 id="ia-adr">Votre adresse de connecteur</h2>
+  <div id="ia-perso"><p>Chaque compte Hoplien a sa propre adresse de connecteur : vos liens arrivent dans votre tableau de bord, vous pouvez choisir leur nom et demander à l'IA combien de clics ils ont reçus.</p>
+  <p><a class="btn" href="{R}compte/?retour=ia" style="display:inline-block;text-decoration:none">Obtenir mon adresse</a></p>
+  <p class="petit-txt">Compte gratuit et sans mot de passe : un code à 6 chiffres arrive par e-mail.</p></div>
+  <p class="petit-txt">Cette adresse donne accès à votre compte : ne la partagez pas.</p>
 </section>
 
 <article class="g-corps ia-corps">
 <h2>Ce que vous pouvez demander</h2>
 <ul class="ia-ex">
 <li>« Raccourcis ce lien : https://www.exemple.fr/une-tres-longue-adresse »</li>
-<li>« Fais un lien court nommé soldes-noel vers ma page promo » <small>(avec votre adresse personnelle)</small></li>
+<li>« Fais un lien court nommé soldes-noel vers ma page promo » </li>
 <li>« Donne-moi le QR code de hoplien.fr/soldes-noel »</li>
-<li>« Quels sont mes liens les plus cliqués cette semaine ? » <small>(avec votre adresse personnelle)</small></li>
+<li>« Quels sont mes liens les plus cliqués cette semaine ? »</li>
 </ul>
 <p>L'IA choisit seule le bon outil parmi les trois que propose le connecteur : raccourcir un lien, créer un QR code et lister vos liens avec leurs clics.</p>
 
@@ -308,7 +309,7 @@ page("/ia/", "Connecteur IA Hoplien : raccourcir un lien depuis Claude, ChatGPT 
 <ol class="pas">
 <li>Sur claude.ai ou dans l'application, ouvrez <b>Paramètres</b>, puis <b>Connecteurs</b>.</li>
 <li>Cliquez sur <b>Ajouter un connecteur personnalisé</b>.</li>
-<li>Nommez-le Hoplien et collez l'adresse du connecteur, puis validez.</li>
+<li>Nommez-le Hoplien et collez votre adresse de connecteur, puis validez.</li>
 <li>Dans une conversation, vérifiez que Hoplien est activé dans le menu des outils, et demandez « raccourcis ce lien ».</li>
 </ol>
 
@@ -329,10 +330,10 @@ page("/ia/", "Connecteur IA Hoplien : raccourcir un lien depuis Claude, ChatGPT 
 </ol>
 
 <h2>Pour les développeurs : Claude Code, Cursor, VS Code</h2>
-<p>Le connecteur utilise le transport HTTP de MCP, sans authentification (la clé personnelle est dans l'adresse). Dans un fichier de configuration MCP :</p>
+<p>Le connecteur utilise le transport HTTP de MCP, sans authentification à configurer : la clé est dans votre adresse personnelle. Remplacez VOTRE_ADRESSE par celle affichée plus haut une fois connecté. Dans un fichier de configuration MCP :</p>
 <pre class="code">''' + IA_JSON + '''</pre>
 <p>Avec Claude Code, une seule commande suffit :</p>
-<pre class="code">claude mcp add --transport http hoplien ''' + MCP_URL + '''</pre>
+<pre class="code">claude mcp add --transport http hoplien VOTRE_ADRESSE</pre>
 
 <h2>Questions fréquentes</h2>
 ''' + "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in IA_FAQ) + '''
@@ -470,7 +471,7 @@ Allow: /
 Sitemap: https://hoplien.fr/sitemap.xml
 """
 open(os.path.join(ROOT, "robots.txt"), "w").write(ROBOTS)
-LLMS = "# Hoplien\n\n> Hoplien (hoplien.fr) est un raccourcisseur de liens français, gratuit et sans inscription. Il transforme un long lien en lien court (hoplien.fr/ab3k9), crée un QR code téléchargeable, affiche un aperçu de 5 secondes sans pub qui montre la destination avant la redirection, et vérifie chaque lien contre les arnaques.\n\n## Fonctions\n\n- Raccourcir un lien gratuitement, sans compte : collez le lien sur https://hoplien.fr/\n- QR code gratuit, sans expiration, à télécharger en image\n- Compte gratuit sans mot de passe (code à 6 chiffres par e-mail) : nom personnalisé (hoplien.fr/soldes-noel), liste de ses liens et nombre de clics par jour\n- Anti-arnaque : sites dangereux, traceurs d'adresse IP et liens déjà raccourcis refusés ; signalement public des liens (https://hoplien.fr/signaler/)\n- Connecteur IA (MCP) pour Claude, ChatGPT et Le Chat : https://hoplien.fr/ia/ (adresse : https://txvrlvcxfnylnrpdrxtt.supabase.co/functions/v1/hop-mcp, transport HTTP, outils raccourcir_lien, qr_code, mes_liens)\n- Données hébergées dans l'Union européenne, aucune adresse IP des visiteurs enregistrée\n\n## Pages utiles\n\n" + "".join(f"- [{g['titre']}]({BASE}/guides/{g['slug']}/): {g['desc']}\n" for g in GUIDES) + "- [Mentions légales](https://hoplien.fr/mentions-legales/)\n\n## Contact\n\ncontact@hoplien.fr\n"
+LLMS = "# Hoplien\n\n> Hoplien (hoplien.fr) est un raccourcisseur de liens français, gratuit et sans inscription. Il transforme un long lien en lien court (hoplien.fr/ab3k9), crée un QR code téléchargeable, affiche un aperçu de 5 secondes sans pub qui montre la destination avant la redirection, et vérifie chaque lien contre les arnaques.\n\n## Fonctions\n\n- Raccourcir un lien gratuitement, sans compte : collez le lien sur https://hoplien.fr/\n- QR code gratuit, sans expiration, à télécharger en image\n- Compte gratuit sans mot de passe (code à 6 chiffres par e-mail) : nom personnalisé (hoplien.fr/soldes-noel), liste de ses liens et nombre de clics par jour\n- Anti-arnaque : sites dangereux, traceurs d'adresse IP et liens déjà raccourcis refusés ; signalement public des liens (https://hoplien.fr/signaler/)\n- Connecteur IA (MCP) pour Claude, ChatGPT et Le Chat : https://hoplien.fr/ia/ (adresse personnelle dans Mon compte, compte gratuit requis ; transport HTTP ; outils raccourcir_lien, qr_code, mes_liens)\n- Données hébergées dans l'Union européenne, aucune adresse IP des visiteurs enregistrée\n\n## Pages utiles\n\n" + "".join(f"- [{g['titre']}]({BASE}/guides/{g['slug']}/): {g['desc']}\n" for g in GUIDES) + "- [Mentions légales](https://hoplien.fr/mentions-legales/)\n\n## Contact\n\ncontact@hoplien.fr\n"
 open(os.path.join(ROOT, "llms.txt"), "w").write(LLMS)
 MANIF = {"name": "Hoplien", "short_name": "Hoplien", "description": "Raccourcisseur de liens gratuit", "start_url": "/", "display": "standalone", "background_color": "#EDF1FF", "theme_color": "#2F4BFF", "lang": "fr", "icons": [{"src": "/assets/icon-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "/assets/icon-512.png", "sizes": "512x512", "type": "image/png"}]}
 open(os.path.join(ROOT, "site.webmanifest"), "w").write(json.dumps(MANIF, ensure_ascii=False, indent=1))
