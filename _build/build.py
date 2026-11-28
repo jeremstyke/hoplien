@@ -176,7 +176,7 @@ page("/", "Raccourcir un lien gratuitement : Hoplien, raccourcisseur d'URL fran�
     <p class="install-gros"><button class="btn cache" id="installer2" type="button">Installer Hoplien maintenant</button> <a href="appli/">Toutes les explications</a></p>
     <div class="etapes">
       <div><h3>Android</h3><p>Dans Chrome, touchez le menu ⋮ puis « Installer l'application ». Ensuite, Hoplien apparaît dans le menu Partager de vos applis : partagez une page, elle est raccourcie aussitôt.</p></div>
-      <div><h3>iPhone et iPad</h3><p>Dans Safari, touchez le bouton Partager puis « Sur l'écran d'accueil ». Hoplien s'ouvre ensuite en plein écran, comme une appli.</p></div>
+      <div><h3>iPhone et iPad</h3><p>Dans Safari ou Chrome, touchez le bouton Partager puis « Sur l'écran d'accueil ». Hoplien s'ouvre ensuite en plein écran, comme une appli.</p></div>
       <div><h3>Ordinateur</h3><p>Dans Chrome ou Edge, cliquez sur l'icône d'installation à droite de la barre d'adresse. Hoplien s'ouvre dans sa propre fenêtre et se lance depuis le menu Démarrer ou le Dock.</p></div>
     </div>
   </div>
@@ -393,8 +393,8 @@ page("/appli/", "Appli Hoplien : raccourcir un lien depuis votre téléphone ou 
 
 <h2>Installer Hoplien sur iPhone et iPad</h2>
 <ol class="pas">
-<li>Ouvrez <b>hoplien.fr</b> dans Safari.</li>
-<li>Touchez le bouton <b>Partager</b> (le carré avec une flèche vers le haut).</li>
+<li>Ouvrez <b>hoplien.fr</b> dans Safari ou Chrome.</li>
+<li>Touchez le bouton <b>Partager</b> (le carré avec une flèche vers le haut, en bas dans Safari, dans la barre d'adresse dans Chrome).</li>
 <li>Faites défiler et choisissez <b>Sur l'écran d'accueil</b>, puis <b>Ajouter</b>.</li>
 </ol>
 <p class="astuce">Sur iPhone, Apple ne permet pas aux applis web d'apparaître dans le menu Partager. Copiez simplement le lien et collez-le dans Hoplien.</p>
