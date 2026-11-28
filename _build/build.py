@@ -260,7 +260,7 @@ page("/compte/", "Mon compte Hoplien : mes liens courts et leurs clics", "Retrou
 </div>''', robots="noindex,follow", qr=True)
 
 # Offre Pro (ouverte le 28 nov 2026, activation manuelle sous 24 h)
-page("/pro/", "Hoplien Pro : liens courts pour les professionnels", "Redirection directe, liens modifiables, QR codes à votre logo, votre propre domaine, statistiques sur un an. 6,99 € HT par mois.", '''
+page("/pro/", "Hoplien Pro : liens courts pour les professionnels", "Redirection directe, liens modifiables, QR codes à votre logo, votre propre domaine, statistiques sur un an. 7 € HT par mois.", '''
 <div class="g-tete"><div class="wrap">
 <h1>Hoplien Pro</h1>
 <p class="chapo">Le raccourcisseur de liens français pour les pros.</p>
@@ -273,7 +273,7 @@ page("/pro/", "Hoplien Pro : liens courts pour les professionnels", "Redirection
 <div class="gcarte" style="padding:20px"><span class="gc-t" style="padding:0">Votre propre domaine <small>(bientôt)</small></span><span class="gc-d" style="padding:0">Des liens à votre nom, comme go.votresite.fr/promo, au lieu de hoplien.fr.</span></div>
 <div class="gcarte" style="padding:20px"><span class="gc-t" style="padding:0">Statistiques sur un an <small>(bientôt)</small></span><span class="gc-d" style="padding:0">D'où viennent vos clics, jour par jour, sur 12 mois.</span></div>
 </div>
-<div class="encart"><p><b>6,99 € HT par mois.</b> Sans engagement, sans publicité, données hébergées en Europe.</p><p>Payez avec l'adresse e-mail de votre compte Hoplien : votre compte passe en Pro sous 24 h, et les fonctions marquées « bientôt » s'ajoutent sans supplément dès leur sortie.</p><p><a class="btn" href="https://www.1tpe.net/checkout.php?u=juryjeremy&amp;p=1" target="_blank" rel="noopener" style="display:inline-block;text-decoration:none">Passer à Hoplien Pro</a></p><p class="petit-txt">Paiement sécurisé par 1TPE. Une question : <a href="mailto:contact@hoplien.fr">contact@hoplien.fr</a></p><p><a href="{R}" style="text-decoration:none">Ou continuer avec Hoplien gratuit</a></p></div>
+<div class="encart"><p><b>7 € HT par mois.</b> Sans engagement, sans publicité, données hébergées en Europe.</p><p>Payez avec l'adresse e-mail de votre compte Hoplien : votre compte passe en Pro sous 24 h, et les fonctions marquées « bientôt » s'ajoutent sans supplément dès leur sortie.</p><p><a class="btn" href="https://www.1tpe.net/checkout.php?u=juryjeremy&amp;p=1" target="_blank" rel="noopener" style="display:inline-block;text-decoration:none">Passer à Hoplien Pro</a></p><p class="petit-txt">Paiement sécurisé par 1TPE. Une question : <a href="mailto:contact@hoplien.fr">contact@hoplien.fr</a></p><p><a href="{R}" style="text-decoration:none">Ou continuer avec Hoplien gratuit</a></p></div>
 </div>''')
 page("/pro/bienvenue/", "Bienvenue dans Hoplien Pro", "Merci pour votre confiance.", '''
 <div class="g-tete"><div class="wrap">

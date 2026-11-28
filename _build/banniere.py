@@ -13,7 +13,7 @@ VARIANTES = {
                         "prix": ("100 % gratuit", ""), "bouton": "Raccourcir"},
     "hoplien-pro": {"badge": "PRO", "l1": "Vos liens courts,", "l2": "version pro.",
                     "points": ["Sans page d'attente ni pub", "QR codes à votre logo", "Fait en France"],
-                    "prix": ("6,99 € HT", "/ mois"), "bouton": "Essayer"},
+                    "prix": ("7 € HT", "/ mois"), "bouton": "Essayer"},
 }
 
 def dessiner(nom, v):
