@@ -1,3 +1,6 @@
 exclude:
   - README.md
   - _build
+  - server.json
+include:
+  - .well-known
