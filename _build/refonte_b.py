@@ -268,7 +268,7 @@ corps="""
 
 <h2>Le cas du CV : savoir si votre candidature est lue</h2>
 <p>Un recruteur qui s'intéresse à votre profil clique sur votre portfolio, votre LinkedIn ou votre projet en ligne. Mettez sur votre CV un lien court différent par candidature, par exemple hoplien.fr/portfolio-durand-acme : un clic, c'est le signe que votre CV a été ouvert et lu.</p>
-<p>Pour faire un CV propre qui met ce lien en valeur, utilisez <a href="https://cvlibre.com/?src=hoplien">CVLibre</a>, le créateur de CV gratuit, sans inscription et sans filigrane.</p>
+<p>Pour faire un CV propre qui met ce lien en valeur, utilisez <a href="https://pdfdemarches.fr/creer-un-cv/?src=hoplien">PDF Démarches</a>, le créateur de CV gratuit, sans inscription et sans filigrane.</p>
 
 <h2>Autres idées de suivi</h2>
 <ul>

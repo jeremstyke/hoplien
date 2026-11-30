@@ -2,10 +2,10 @@
 <html lang="fr" class="attente">
 <head>
 <meta charset="utf-8">
-<title>CV gratuit avec l&#x27;IA : créer un CV en ligne, export PDF | CVLibre</title>
-<meta name="description" content="L'IA remplit, reformule et adapte votre CV à chaque offre. 33 modèles, PDF gratuit, sans inscription.">
+<title>Créer mon CV gratuit avec l&#x27;IA | PDF Démarches</title>
+<meta name="description" content="Créez votre CV gratuit : l&#x27;IA le remplit depuis l&#x27;ancien, reformule vos expériences et l&#x27;adapte à une offre. 33 modèles, PDF sans filigrane, sans inscription.">
 <meta name="robots" content="noindex,follow">
-<meta property="og:title" content="CV gratuit avec l&#x27;IA : créer un CV en ligne, export PDF | CVLibre"><meta property="og:description" content="L'IA remplit, reformule et adapte votre CV à chaque offre. 33 modèles, PDF gratuit, sans inscription."><meta property="og:url" content="https://hoplien.fr/cvlibre"><meta property="og:type" content="website"><meta property="og:site_name" content="CVLibre"><meta property="og:locale" content="fr_FR"><meta property="og:image" content="https://cvlibre.com/assets/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://cvlibre.com/assets/og.png">
+<meta property="og:title" content="Créer mon CV gratuit avec l&#x27;IA | PDF Démarches"><meta property="og:description" content="Créez votre CV gratuit : l&#x27;IA le remplit depuis l&#x27;ancien, reformule vos expériences et l&#x27;adapte à une offre. 33 modèles, PDF sans filigrane, sans inscription."><meta property="og:url" content="https://hoplien.fr/cvlibre"><meta property="og:type" content="website"><meta property="og:site_name" content="PDF Démarches"><meta property="og:locale" content="fr_FR"><meta property="og:image" content="https://pdfdemarches.fr/og/creer-un-cv.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://pdfdemarches.fr/og/creer-un-cv.png">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 
 
@@ -28,10 +28,10 @@ var HOP={url:null,code:null};
   var PAGES={"compte":1,"guides":1,"signaler":1,"bloque":1,"introuvable":1,"mentions-legales":1,"assets":1};
   if(!/^[a-z0-9][a-z0-9-]{1,38}[a-z0-9]$/.test(p)||PAGES[p]){document.documentElement.className="perdu";return}
   HOP.code=p;
-  HOP.req=fetch("https://txvrlvcxfnylnrpdrxtt.supabase.co/rest/v1/rpc/hop_go",{method:"POST",headers:{"apikey":"sb_publishable_7aA-njoU5fU2ialO0ExwQQ_REHjAEIe","Content-Type":"application/json"},body:JSON.stringify({c:p})})
+  HOP.req=fetch("https://txvrlvcxfnylnrpdrxtt.supabase.co/rest/v1/rpc/hop_go",{method:"POST",headers:{"apikey":"sb_publishable_7aA-njoU5fU2ialO0ExwQQ_REHjAEIe","Content-Type":"application/json"},body:JSON.stringify({c:p,r:(document.referrer||"").slice(0,300),d:/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)?"mobile":"ordinateur",t:(function(){try{return Intl.DateTimeFormat().resolvedOptions().timeZone||null}catch(e){return null}})(),h:new Date().getHours(),o:(function(u){return/iPhone|iPad|iPod/.test(u)?"iphone":/Android/.test(u)?"android":/Windows/.test(u)?"windows":/Mac OS/.test(u)?"mac":/Linux/.test(u)?"linux":"autre"})(navigator.userAgent)})})
     .then(function(r){return r.json()})
     .then(function(j){var l=Array.isArray(j)&&j[0];
-      if(l&&l.statut==="ok"&&/^https?:\/\//i.test(l.url)){HOP.url=l.url;return "ok"}
+      if(l&&l.statut==="ok"&&/^https?:\/\//i.test(l.url)){HOP.url=l.url;if(l.direct){location.replace(l.url);return "direct"}return "ok"}
       return l?"bloque":"perdu"})
     .catch(function(){return "erreur"});
 })();
@@ -150,6 +150,7 @@ html.attente .v-attente,html.go .v-go,html.pause .v-go,html.perdu .v-perdu,html.
       <p><b>Vous aussi, faites court.</b>Raccourcissez vos liens gratuitement, QR code offert.</p>
       <a href="/?src=redirection">Créer mon lien</a>
     </div>
+    <p style="margin:14px auto 0;max-width:520px;text-align:center;font-size:13px;color:#5A6185">Aussi gratuits : <a href="https://pdfdemarches.fr/?src=hoplien-redirection" style="color:inherit">PDF Démarches, pour vos papiers, votre CV et vos lettres</a>, et <a href="https://adresse-temporaire.fr/?src=hoplien-redirection" style="color:inherit">Adresse temporaire, une adresse mail jetable</a>.</p>
   </div>
 
   <div class="v v-perdu carte"><h1>Ce lien n'existe pas.</h1><p>Le lien court que vous avez ouvert n'existe pas ou a été supprimé par son créateur. Vérifiez qu'il n'y a pas d'erreur de frappe.</p><a class="btn p" href="/">Raccourcir un lien</a></div>

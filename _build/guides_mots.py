@@ -29,7 +29,7 @@ MOTS = [
 
 <h2>Mettre son lien LinkedIn sur un CV</h2>
 <p>Placez-le dans l'en-tête, à côté de votre téléphone et de votre e-mail. Écrivez-le en entier, sans « https:// » : linkedin.com/in/jeandupont ou hoplien.fr/jean-dupont. Sur un CV en PDF, rendez-le cliquable. Sur un CV imprimé, vous pouvez aussi ajouter un petit <a href="{R}guides/creer-un-qr-code-gratuit/">QR code</a> qui mène au profil.</p>
-<p>Vous n'avez pas encore de CV propre ? <a href="https://cvlibre.com/?src=hoplien">CVLibre</a> permet d'en faire un gratuitement, avec un emplacement prévu pour le lien LinkedIn.</p>
+<p>Vous n'avez pas encore de CV propre ? <a href="https://pdfdemarches.fr/creer-un-cv/?src=hoplien">PDF Démarches</a> permet d'en faire un gratuitement, avec un emplacement prévu pour le lien LinkedIn.</p>
 
 <h2>Partager un lien dans un post LinkedIn</h2>
 <p>Quand vous collez un lien dans un post, LinkedIn affiche un aperçu avec l'image et le titre de la page. Dans le texte, il le remplace souvent par une adresse en lnkd.in, son propre raccourcisseur. Ce lien est court, mais il ne dit rien de la destination et vous ne voyez pas les clics.</p>

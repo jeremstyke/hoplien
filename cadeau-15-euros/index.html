@@ -28,10 +28,10 @@ var HOP={url:null,code:null};
   var PAGES={"compte":1,"guides":1,"signaler":1,"bloque":1,"introuvable":1,"mentions-legales":1,"assets":1};
   if(!/^[a-z0-9][a-z0-9-]{1,38}[a-z0-9]$/.test(p)||PAGES[p]){document.documentElement.className="perdu";return}
   HOP.code=p;
-  HOP.req=fetch("https://txvrlvcxfnylnrpdrxtt.supabase.co/rest/v1/rpc/hop_go",{method:"POST",headers:{"apikey":"sb_publishable_7aA-njoU5fU2ialO0ExwQQ_REHjAEIe","Content-Type":"application/json"},body:JSON.stringify({c:p})})
+  HOP.req=fetch("https://txvrlvcxfnylnrpdrxtt.supabase.co/rest/v1/rpc/hop_go",{method:"POST",headers:{"apikey":"sb_publishable_7aA-njoU5fU2ialO0ExwQQ_REHjAEIe","Content-Type":"application/json"},body:JSON.stringify({c:p,r:(document.referrer||"").slice(0,300),d:/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)?"mobile":"ordinateur",t:(function(){try{return Intl.DateTimeFormat().resolvedOptions().timeZone||null}catch(e){return null}})(),h:new Date().getHours(),o:(function(u){return/iPhone|iPad|iPod/.test(u)?"iphone":/Android/.test(u)?"android":/Windows/.test(u)?"windows":/Mac OS/.test(u)?"mac":/Linux/.test(u)?"linux":"autre"})(navigator.userAgent)})})
     .then(function(r){return r.json()})
     .then(function(j){var l=Array.isArray(j)&&j[0];
-      if(l&&l.statut==="ok"&&/^https?:\/\//i.test(l.url)){HOP.url=l.url;return "ok"}
+      if(l&&l.statut==="ok"&&/^https?:\/\//i.test(l.url)){HOP.url=l.url;if(l.direct){location.replace(l.url);return "direct"}return "ok"}
       return l?"bloque":"perdu"})
     .catch(function(){return "erreur"});
 })();
@@ -150,6 +150,7 @@ html.attente .v-attente,html.go .v-go,html.pause .v-go,html.perdu .v-perdu,html.
       <p><b>Vous aussi, faites court.</b>Raccourcissez vos liens gratuitement, QR code offert.</p>
       <a href="/?src=redirection">Créer mon lien</a>
     </div>
+    <p style="margin:14px auto 0;max-width:520px;text-align:center;font-size:13px;color:#5A6185">Aussi gratuits : <a href="https://pdfdemarches.fr/?src=hoplien-redirection" style="color:inherit">PDF Démarches, pour vos papiers, votre CV et vos lettres</a>, et <a href="https://adresse-temporaire.fr/?src=hoplien-redirection" style="color:inherit">Adresse temporaire, une adresse mail jetable</a>.</p>
   </div>
 
   <div class="v v-perdu carte"><h1>Ce lien n'existe pas.</h1><p>Le lien court que vous avez ouvert n'existe pas ou a été supprimé par son créateur. Vérifiez qu'il n'y a pas d'erreur de frappe.</p><a class="btn p" href="/">Raccourcir un lien</a></div>

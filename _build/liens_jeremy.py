@@ -34,10 +34,10 @@ LIENS = {
     "cadeau-dernier-moment": "https://qui-offre-a-qui.fr/cadeau-secret-santa-dernier-moment/?src=fb",
     "qui-offre-a-qui": "https://qui-offre-a-qui.fr/?src=youtube",
     "idees-cadeaux": "https://qui-offre-a-qui.fr/guides/?src=youtube",
-    "cvlibre": "https://cvlibre.com/?src=youtube",
+    "cvlibre": "https://pdfdemarches.fr/creer-un-cv/?src=youtube",  # 30 nov 2026 : CVLibre fusionné dans PDF Démarches
 }
 
-SITES = {"qui-offre-a-qui.fr": (QOAQ, "Qui offre à qui"), "cvlibre.com": ("/home/claude/cvlibre-site", "CVLibre")}
+SITES = {"qui-offre-a-qui.fr": (QOAQ, "Qui offre à qui"), "pdfdemarches.fr": ("/home/claude/jeremstyke.github.io/.work/demarches/site", "PDF Démarches")}
 
 def meta(src, prop):
     m = re.search(r'<meta (?:property|name)="%s" content="([^"]*)"' % re.escape(prop), src)

@@ -101,7 +101,7 @@ GUIDES = [
 <li><b>Commerçant</b> : page Facebook, horaires, carte de fidélité en ligne.</li>
 <li><b>Association</b> : formulaire d'inscription, cagnotte, programme de la fête.</li>
 <li><b>Particulier</b> : liste de naissance ou de mariage, photos d'un événement, lien de visio.</li>
-<li><b>Candidat</b> : un QR code vers votre portfolio en bas de votre CV, que vous pouvez créer gratuitement sur <a href="https://cvlibre.com/?src=hoplien">CVLibre</a>.</li>
+<li><b>Candidat</b> : un QR code vers votre portfolio en bas de votre CV, que vous pouvez créer gratuitement sur <a href="https://pdfdemarches.fr/creer-un-cv/?src=hoplien">PDF Démarches</a>.</li>
 </ul>
 """,
  "faq": [
@@ -430,7 +430,7 @@ GUIDES = [
 
 <h2>Le cas du CV : savoir si votre candidature est lue</h2>
 <p>Un recruteur qui s'intéresse à votre profil clique sur votre portfolio, votre LinkedIn ou votre projet en ligne. Mettez sur votre CV un lien court différent par candidature, par exemple hoplien.fr/portfolio-durand-acme : un clic, c'est le signe que votre CV a été ouvert et lu.</p>
-<p>Pour faire un CV propre qui met ce lien en valeur, utilisez <a href="https://cvlibre.com/?src=hoplien">CVLibre</a>, le créateur de CV gratuit, sans inscription et sans filigrane.</p>
+<p>Pour faire un CV propre qui met ce lien en valeur, utilisez <a href="https://pdfdemarches.fr/creer-un-cv/?src=hoplien">PDF Démarches</a>, le créateur de CV gratuit, sans inscription et sans filigrane.</p>
 
 <h2>Ce que Hoplien ne mesure pas (et pourquoi)</h2>
 <p>Pas de pays, pas de modèle de téléphone, pas de profil des visiteurs. C'est un choix : ces données demandent d'enregistrer des informations sur des personnes qui n'ont rien demandé. Le nombre de clics par jour répond déjà à la question la plus utile : est-ce que ça marche ?</p>
@@ -481,7 +481,7 @@ GUIDES = [
 <li><b>Carte de visite et signature d'e-mail</b> : hoplien.fr/rdv-durand vers votre agenda en ligne.</li>
 <li><b>Vidéos et podcasts</b> : un lien que l'on peut dicter à l'oral.</li>
 <li><b>Flyers et affiches</b>, avec son QR code juste à côté.</li>
-<li><b>CV</b> : hoplien.fr/portfolio-marie vers vos réalisations. Pour la mise en page du CV lui-même, <a href="https://cvlibre.com/?src=hoplien">CVLibre</a> est gratuit et sans inscription.</li>
+<li><b>CV</b> : hoplien.fr/portfolio-marie vers vos réalisations. Pour la mise en page du CV lui-même, <a href="https://pdfdemarches.fr/creer-un-cv/?src=hoplien">PDF Démarches</a> est gratuit et sans inscription.</li>
 <li><b>Événements familiaux</b> : hoplien.fr/photos-mariage-lea pour partager l'album.</li>
 </ul>
 
