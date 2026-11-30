@@ -3,7 +3,7 @@ R = {}
 
 R["raccourcir-un-lien-amazon"] = dict(
 titre="Raccourcir un lien Amazon : la méthode simple et propre",
-desc="Comment raccourcir un lien Amazon trop long : garder le code produit, créer un lien court lisible, un QR code, et les règles à connaître si vous êtes partenaire.",
+desc="Raccourcir un lien Amazon trop long : garder le code produit, créer un lien court lisible, un QR code, et les règles à connaître si vous êtes partenaire.",
 chapo="Un lien Amazon copié depuis une recherche peut dépasser 300 caractères. Voici comment le réduire à quelques mots, sans rien casser, pour l'envoyer par SMS, le mettre sur une liste de cadeaux ou l'imprimer.",
 corps="""
 <h2>Pourquoi les liens Amazon sont si longs</h2>
@@ -156,7 +156,7 @@ liees=["qr-code-menu-restaurant", "qr-code-avis-google", "suivre-les-clics-d-un-
 
 R["alternative-francaise-a-bitly"] = dict(
 titre="Alternative à Bitly gratuite et française : comparatif",
-desc="Bitly gratuit limité à 5 liens par mois avec une page de pub ? Comparatif honnête avec Hoplien, alternative française gratuite et sans compte, et comment changer.",
+desc="Bitly gratuit limité à 5 liens par mois avec une page de pub ? Comparatif honnête avec Hoplien, alternative française gratuite, et comment changer.",
 chapo="Bitly est le raccourcisseur le plus connu, mais son offre gratuite s'est beaucoup réduite. Voici ce qu'il fait bien, ce qui coince pour un usage courant, et ce qu'apporte une alternative française et gratuite.",
 corps="""
 <h2>Ce que Bitly fait bien</h2>

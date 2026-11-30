@@ -137,7 +137,7 @@ def carte_guide(g, R):
     return f'<a class="gcarte" href="{R}guides/{g["slug"]}/"><img src="{R}assets/og/guides-{g["slug"]}.png" alt="" width="1200" height="630" loading="lazy"><span class="gc-t">{g["court"]}</span><span class="gc-d">{g["desc"]}</span><span class="gc-m">{minutes(g)} min de lecture</span></a>'
 
 # Accueil
-page("/", "Raccourcir un lien gratuitement : Hoplien, raccourcisseur d'URL français", "Raccourcissez un lien en 1 clic, gratuitement et sans inscription. QR code offert, aperçu de sécurité avant chaque redirection, liens vérifiés contre les arnaques.", f'''
+page("/", "Raccourcir un lien gratuitement avec Hoplien, outil français", "Raccourcissez un lien en 1 clic, gratuitement et sans inscription. QR code offert, aperçu de sécurité avant chaque redirection, liens vérifiés anti-arnaque.", f'''
 <div class="wrap hero">
   <p class="compteur cache" id="compteur"></p>
   <h1>Un lien trop long ? Hop<span class="slash">/</span> il est court.</h1>
@@ -308,7 +308,7 @@ IA_FAQ = [
  ("J'ai partagé mon adresse personnelle par erreur, que faire ?", "Allez dans Mon compte, rubrique Hoplien dans votre IA, et cliquez sur Générer une nouvelle adresse. L'ancienne cesse de fonctionner tout de suite."),
 ]
 IA_JSON = '{\n  "mcpServers": {\n    "hoplien": {\n      "type": "http",\n      "url": "VOTRE_ADRESSE"\n    }\n  }\n}'
-page("/ia/", "Connecteur IA Hoplien : raccourcir un lien depuis Claude, ChatGPT ou Le Chat", "Ajoutez Hoplien à votre IA : demandez « raccourcis ce lien » à Claude, ChatGPT ou Le Chat et obtenez un vrai lien court hoplien.fr avec son QR code. Gratuit, connecteur MCP.", '''
+page("/ia/", "Raccourcir un lien depuis Claude, ChatGPT ou Le Chat : Hoplien", "Ajoutez Hoplien à votre IA : demandez « raccourcis ce lien » à Claude, ChatGPT ou Le Chat et obtenez un lien court hoplien.fr et son QR code. Gratuit.", '''
 <div class="g-tete"><div class="wrap">
 <p class="fil"><a href="{R}">Hoplien</a> <span aria-hidden="true">/</span> Connecteur IA</p>
 <h1>Raccourcir un lien depuis votre IA</h1>
@@ -390,7 +390,7 @@ APP_FAQ = [
  ("Comment désinstaller Hoplien ?", "Comme n'importe quelle appli : appui long sur l'icône puis Supprimer sur téléphone. Sur ordinateur, ouvrez Hoplien, cliquez sur le menu de la fenêtre puis Désinstaller."),
  ("Mes liens sont-ils synchronisés entre le téléphone et l'ordinateur ?", "Oui, si vous êtes connecté à votre compte gratuit sur les deux : vos liens et leurs clics apparaissent partout."),
 ]
-page("/appli/", "Appli Hoplien : raccourcir un lien depuis votre téléphone ou votre PC", "Installez gratuitement l'appli Hoplien sur Android, iPhone, Windows ou Mac, sans store. Raccourcissez un lien depuis le menu Partager de vos applis.", '''
+page("/appli/", "Appli Hoplien : raccourcir un lien depuis téléphone ou PC", "Installez gratuitement l'appli Hoplien sur Android, iPhone, Windows ou Mac, sans store. Raccourcissez un lien depuis le menu Partager de vos applis.", '''
 <div class="g-tete"><div class="wrap">
 <p class="fil"><a href="{R}">Hoplien</a> <span aria-hidden="true">/</span> Appli</p>
 <h1>L'appli Hoplien, sur téléphone et ordinateur</h1>

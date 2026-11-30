@@ -4,7 +4,7 @@ R = {}
 
 R["raccourcir-un-lien-whatsapp"] = dict(
 titre="Lien WhatsApp court (wa.me) : se faire écrire en un clic",
-desc="Créer un lien WhatsApp wa.me vers votre numéro, avec un message déjà écrit, puis un lien court et un QR code gratuit pour votre vitrine, vos flyers ou votre bio.",
+desc="Créer un lien WhatsApp wa.me vers votre numéro, avec un message déjà écrit, puis un lien court et un QR code gratuit pour vitrine, flyers ou bio.",
 chapo="Un lien WhatsApp ouvre directement une conversation avec vous, sans que la personne enregistre votre numéro. Voici comment le créer, y ajouter un message tout prêt, et le transformer en lien court et en QR code.",
 corps="""
 <h2>Comment fonctionne un lien WhatsApp</h2>
@@ -75,7 +75,7 @@ liees=["creer-un-qr-code-gratuit", "nom-personnalise-pour-un-lien", "raccourcir-
 
 R["qr-code-avis-google"] = dict(
 titre="QR code avis Google : obtenir plus d'avis clients",
-desc="Créer un QR code qui ouvre directement le formulaire d'avis Google de votre commerce : trouver le lien, l'imprimer, où le placer et les phrases qui font scanner.",
+desc="Un QR code qui ouvre directement le formulaire d'avis Google de votre commerce : trouver le lien, l'imprimer, où le placer et les phrases qui font scanner.",
 chapo="Les clients satisfaits laissent rarement un avis, faute d'y penser ou de trouver où cliquer. Un QR code qui ouvre directement la fenêtre de notation change tout. Voici comment le créer gratuitement et bien le placer.",
 corps="""
 <h2>Pourquoi les avis Google comptent autant</h2>
@@ -153,7 +153,7 @@ liees=["creer-un-qr-code-gratuit", "qr-code-menu-restaurant", "suivre-les-clics-
 
 R["qr-code-menu-restaurant"] = dict(
 titre="QR code menu restaurant : la méthode gratuite et durable",
-desc="Créer un QR code gratuit pour le menu de votre restaurant : mettre la carte en ligne, un QR code qui ne change pas quand le menu change, taille d'impression et erreurs à éviter.",
+desc="QR code gratuit pour le menu de votre restaurant : carte en ligne, un QR code qui ne change pas quand le menu change, taille d'impression et erreurs à éviter.",
 chapo="Le QR code sur la table fait gagner du temps au service et permet de changer la carte sans tout réimprimer. À condition de le faire bien : un QR code qui expire au milieu de la saison, ce sont des clients qui attendent avec leur téléphone en l'air.",
 corps="""
 <h2>Les avantages d'un menu en QR code</h2>
@@ -297,7 +297,7 @@ liees=["meilleur-raccourcisseur-de-lien-gratuit", "alternative-francaise-a-bitly
 
 R["raccourcir-un-lien-google-forms-drive"] = dict(
 titre="Raccourcir un lien Google Forms ou Google Drive",
-desc="Comment raccourcir un lien Google Forms ou Google Drive : bon réglage du partage, lien court lisible, QR code pour une affiche, et les erreurs qui bloquent l'accès.",
+desc="Raccourcir un lien Google Forms ou Google Drive : bon réglage du partage, lien court lisible, QR code pour une affiche, et les erreurs qui bloquent l'accès.",
 chapo="Les liens Google Forms et Google Drive font souvent plus de 80 caractères, et un mauvais réglage de partage affiche « Vous avez besoin d'une autorisation ». Voici comment obtenir un lien court qui marche du premier coup.",
 corps="""
 <h2>Google Forms : récupérer le bon lien</h2>

@@ -149,7 +149,7 @@ liees=["alternative-francaise-a-bitly", "alternative-a-tinyurl", "raccourcisseur
 
 R["alternative-a-tinyurl"] = dict(
 titre="Alternative à TinyURL gratuite et en français",
-desc="TinyURL limité à 30 liens par mois et en anglais ? Comparatif avec Hoplien, alternative française gratuite : aperçu anti-arnaque, QR code, clics et noms personnalisés.",
+desc="TinyURL limité à 30 liens par mois et en anglais ? Comparatif avec Hoplien, alternative française gratuite : aperçu anti-arnaque, QR code, clics.",
 chapo="TinyURL est l'un des plus anciens raccourcisseurs, simple et sans pub. Mais son offre gratuite a des limites, son site est en anglais et ses liens ne disent pas où ils mènent. Voici une alternative française, et comment choisir.",
 corps="""
 <h2>Ce que TinyURL fait bien</h2>
@@ -223,7 +223,7 @@ liees=["meilleur-raccourcisseur-de-lien-gratuit", "alternative-francaise-a-bitly
 
 R["alternative-a-cuttly"] = dict(
 titre="Alternative à Cuttly (cutt.ly) gratuite et sans quota",
-desc="Cuttly gratuit limité à 30 liens et 3 noms personnalisés par mois ? Comparatif honnête avec Hoplien, raccourcisseur français sans quota mensuel, et lequel choisir.",
+desc="Cuttly gratuit limité à 30 liens et 3 noms personnalisés par mois ? Comparatif honnête avec Hoplien, raccourcisseur français sans quota mensuel.",
 chapo="Cuttly est riche en fonctions et traduit en français, mais son offre gratuite se compte en dizaines de liens par mois. Voici ce qu'il fait bien, ses limites, et quand une alternative sans quota est plus adaptée.",
 corps="""
 <h2>Ce que Cuttly fait bien</h2>
