@@ -283,7 +283,17 @@ if(iap&&ls("hop_t")){
 // Retour vers /ia/ après connexion depuis cette page
 window.hopRetour=function(){if(/[?&]retour=ia/.test(location.search)){location.href="../ia/";return true}return false};
 // Appli installable (PWA)
-if("serviceWorker" in navigator)window.addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})});
+// 30 nov 2026 : mise à jour automatique de l'appli installée (nouveau service worker, ou nouvelle version du site au retour dans l'appli)
+var HOPV=(function(){var x=document.querySelector('script[src*="hop.js?v="]');return x?x.src.split("v=")[1]:""})(),hopCache=0;
+function hopLibre(){var a=document.activeElement;if(a&&/INPUT|TEXTAREA/.test(a.tagName))return false;return !Array.prototype.some.call(document.querySelectorAll("textarea,input[type=url],input[type=text]"),function(i){return i.value&&!i.readOnly})}
+if("serviceWorker" in navigator)window.addEventListener("load",function(){navigator.serviceWorker.register("/sw.js",{updateViaCache:"none"}).then(function(reg){
+  var deja=!!navigator.serviceWorker.controller,fait=false;
+  navigator.serviceWorker.addEventListener("controllerchange",function(){if(deja&&!fait&&hopLibre()){fait=true;location.reload()}});
+  document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden"){hopCache=Date.now();return}
+    if(!hopCache||Date.now()-hopCache<30000)return;
+    try{reg.update()}catch(e){}
+    fetch("/",{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/hop\.js\?v=(\d+)/);if(m&&HOPV&&m[1]!==HOPV&&hopLibre())location.reload()}).catch(function(){})});
+}).catch(function(){})});
 var invite=null,bi=$("installer");
 var bi2=$("installer2");
 var appli=window.matchMedia&&matchMedia("(display-mode: standalone)").matches||navigator.standalone;
