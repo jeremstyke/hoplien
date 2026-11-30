@@ -12,3 +12,19 @@
 - [ ] lien-court-rgpd | lien court rgpd | données collectées par un raccourcisseur, hébergement, cookies
 - [ ] raccourcir-un-lien-tiktok | raccourcir lien tiktok | lien en bio, vidéo, profil
 - [ ] raccourcir-lien-hypertexte | raccourcir lien hypertexte | texte cliquable dans Word, Gmail, Outlook
+# Ajout du 30 nov 2026 (entretien du week-end fait à la main ; Ubersuggest non utilisé pour garder le quota du jour, volumes à vérifier à la publication)
+- [ ] combien-de-clics-sur-mon-lien | savoir combien de personnes ont cliqué sur un lien | statistiques de clics, jour par jour, provenance (mène à Hoplien Pro)
+- [ ] lien-sans-publicite | raccourcisseur de lien sans pub | pas de page d'attente ni de pub avant la redirection (mène à Hoplien Pro)
+- [ ] raccourcir-un-lien-gmail | raccourcir un lien dans un mail | lien long dans Gmail et Outlook, lien cassé à la ligne
+- [ ] qr-code-wifi | qr code wifi gratuit | partager le wifi à la maison, au gîte, au restaurant
+- [ ] qr-code-carte-de-visite | qr code carte de visite | vCard ou lien vers un profil, impression
+- [ ] qr-code-faire-part-mariage | qr code faire-part mariage | lien vers le site du mariage, la liste, le RSVP
+- [ ] qr-code-affiche | qr code sur une affiche | taille minimale, contraste, test avant impression
+- [ ] modifier-un-lien-raccourci | modifier la destination d'un lien court | changer l'adresse sans réimprimer le QR code
+- [ ] lien-court-calendly | lien court prise de rendez-vous | Calendly, Doctolib, Google Agenda
+- [ ] lien-court-cagnotte | lien court cagnotte | Leetchi, Lydia, partage par SMS
+- [ ] lien-court-formulaire-inscription | lien court formulaire inscription | association, club, événement
+- [ ] raccourcir-un-lien-instagram | raccourcir lien instagram | profil, publication, story
+- [ ] lien-court-avis-client | lien pour laisser un avis | Google, Tripadvisor, Trustpilot
+- [ ] lien-court-portfolio | lien court portfolio | Behance, site perso, CV (lien vers CVLibre)
+- [ ] qr-code-dynamique-gratuit | qr code dynamique gratuit | différence statique et dynamique, quand changer la destination
