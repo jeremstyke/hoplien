@@ -3,7 +3,7 @@
 - [x] lien-court-linkedin | lien court linkedin | profil public, CV, posts (publié le 28 nov)
 - [x] raccourcir-un-lien-canva | raccourcir lien canva | partage en lecture seule, QR code (publié le 28 nov)
 - [x] raccourcir-un-lien-excel | raccourcir lien excel | LIEN_HYPERTEXTE ou vrai lien court (publié le 28 nov)
-- [ ] raccourcir-un-lien-facebook | raccourcir lien pour facebook | page, groupe, publication, aperçu du lien
+- [x] raccourcir-un-lien-facebook | raccourcir lien pour facebook | page, groupe, publication, aperçu du lien (publié le 1er déc)
 - [ ] raccourcir-un-lien-teams-sharepoint | raccourcir lien teams / sharepoint / onedrive | partage de fichiers Microsoft, droits d'accès
 - [ ] lien-court-pdf | raccourcir lien pdf | héberger un PDF et le partager par lien court et QR code
 - [ ] lien-court-spotify | lien court spotify | playlist pour un mariage, une soirée, un podcast

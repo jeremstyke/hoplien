@@ -34,6 +34,7 @@
 - [Lien court LinkedIn : profil, posts et CV](https://hoplien.fr/guides/lien-court-linkedin/): Comment avoir un lien court vers votre profil LinkedIn, le mettre sur un CV ou une carte de visite, et partager un lien propre dans vos posts LinkedIn.
 - [Raccourcir un lien Canva pour le partager](https://hoplien.fr/guides/raccourcir-un-lien-canva/): Votre lien de partage Canva est trop long ? Comment partager un design Canva en lecture seule, puis créer un lien court et un QR code gratuit pour l'envoyer.
 - [Raccourcir un lien dans Excel ou Google Sheets](https://hoplien.fr/guides/raccourcir-un-lien-excel/): Un lien trop long dans une cellule Excel ou Google Sheets ? Afficher un texte à la place avec LIEN_HYPERTEXTE, ou créer un vrai lien court à partager.
+- [Raccourcir un lien Facebook : page, groupe, post](https://hoplien.fr/guides/raccourcir-un-lien-facebook/): Comment avoir une adresse courte pour votre page ou votre groupe Facebook, partager un lien propre et garder un bel aperçu dans vos publications.
 - [Mentions légales](https://hoplien.fr/mentions-legales/)
 
 ## Contact

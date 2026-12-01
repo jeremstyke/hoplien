@@ -151,4 +151,63 @@ MOTS = [
 ],
 "liees": ["nom-personnalise-pour-un-lien", "suivre-les-clics-d-un-lien", "meilleur-raccourcisseur-de-lien-gratuit"],
 },
+{
+"slug": "raccourcir-un-lien-facebook",
+"date": "2026-12-01", "maj": "2026-12-01",
+"titre": "Raccourcir un lien Facebook : page, groupe, post",
+"court": "Lien Facebook",
+"desc": "Comment avoir une adresse courte pour votre page ou votre groupe Facebook, partager un lien propre et garder un bel aperçu dans vos publications.",
+"chapo": "Une page Facebook sans nom d'utilisateur a une adresse pleine de chiffres, et un lien vers un post est encore pire. Voici comment obtenir une adresse courte pour votre page, et quand un lien court sert vraiment, ou au contraire gâche l'aperçu de votre publication.",
+"corps": """
+<h2>Étape 1 : donner un nom d'utilisateur à votre page</h2>
+<p>Sur Facebook, l'adresse d'une page ou d'un profil correspond à son <b>nom d'utilisateur</b> : facebook.com/votrenom. Si vous n'en avez pas choisi, l'adresse reste longue et pleine de chiffres. Pour la changer, il faut être administrateur de la page :</p>
+<ol class="pas">
+<li><b>Ouvrez votre page</b> et allez dans ses <b>Paramètres</b>.</li>
+<li><b>Cherchez « Nom d'utilisateur »</b> (si vous ne le trouvez pas, tapez-le dans la recherche des paramètres).</li>
+<li><b>Choisissez un nom simple</b> : le nom de votre commerce ou de votre association, sans chiffres ni tirets inutiles. Facebook vous dit tout de suite s'il est libre.</li>
+<li><b>Enregistrez</b>, puis mettez à jour vos flyers, votre site et votre signature d'e-mail.</li>
+</ol>
+<p class="astuce"><b>Choisissez bien du premier coup.</b> Facebook limite le nombre de changements de nom d'utilisateur et peut imposer un délai entre deux modifications. Mieux vaut un nom que vous garderez des années.</p>
+
+<h2>Étape 2 : un lien court pour tout ce qui n'est pas Facebook</h2>
+<p>facebook.com/votrenom est déjà correct, mais il devient vite long sur une affiche, un SMS ou une carte de visite, surtout pour un groupe ou un événement. Un lien court règle ça :</p>
+<ol class="pas">
+<li>Copiez l'adresse de votre page, de votre groupe ou de votre événement.</li>
+<li>Collez-la sur <a href="{R}">Hoplien</a> et cliquez sur Raccourcir.</li>
+<li>Avec un <a href="{R}compte/">compte gratuit</a>, choisissez un nom parlant, par exemple hoplien.fr/boulangerie-martin, et suivez le nombre de clics jour par jour.</li>
+</ol>
+<p>Pour une vitrine, un menu ou une affiche, ajoutez un <a href="{R}guides/creer-un-qr-code-gratuit/">QR code gratuit</a> : les gens arrivent sur votre page sans rien taper.</p>
+
+<h2>Dans une publication Facebook : attention à l'aperçu</h2>
+<p>Quand vous collez un lien dans un post, Facebook va lire la page de destination pour afficher un aperçu avec une image, un titre et une description. C'est cet aperçu qui donne envie de cliquer.</p>
+<p>Un lien court passe par une redirection. Selon l'outil utilisé, Facebook peut alors afficher l'aperçu du raccourcisseur au lieu de celui de votre page. Avec Hoplien, c'est le cas : l'aperçu montre une carte Hoplien, car chaque lien passe d'abord par une page de sécurité qui affiche la destination.</p>
+<p>Notre conseil honnête :</p>
+<ul>
+<li><b>Dans le texte d'un post Facebook</b>, collez le lien direct vers votre site : vous gardez le bel aperçu.</li>
+<li><b>Partout ailleurs</b> (affiche, SMS, carte de visite, bio, e-mail, PDF), utilisez le lien court : il est lisible, facile à taper, et vous voyez les clics.</li>
+</ul>
+<p class="astuce"><b>Votre aperçu est vide ou ancien ?</b> Facebook garde en mémoire l'aperçu d'une adresse. Après avoir changé l'image ou le titre de votre page, passez l'adresse dans l'outil de débogage de partage de Facebook (Sharing Debugger) pour forcer une nouvelle lecture.</p>
+
+<h2>Lien vers un groupe ou un événement</h2>
+<p>Un groupe Facebook peut aussi avoir une adresse personnalisée, réglée par ses administrateurs dans les paramètres du groupe. Un événement, lui, garde une adresse avec des chiffres : c'est le cas typique où un lien court comme hoplien.fr/loto-ecole-2027 rend service, sur les affiches de l'école ou dans le message envoyé aux parents par <a href="{R}guides/raccourcir-un-lien-pour-un-sms/">SMS</a> ou sur <a href="{R}guides/raccourcir-un-lien-whatsapp/">WhatsApp</a>.</p>
+
+<h2>Quelle solution choisir ?</h2>
+<table>
+<tr><th>Situation</th><th>Solution</th></tr>
+<tr><td>Adresse de votre page</td><td>Nom d'utilisateur Facebook (facebook.com/votrenom)</td></tr>
+<tr><td>Lien dans le texte d'un post Facebook</td><td>Lien direct, pour garder l'aperçu</td></tr>
+<tr><td>Affiche, flyer, vitrine</td><td>Lien court et QR code</td></tr>
+<tr><td>SMS, e-mail, carte de visite</td><td>Lien court avec un nom lisible</td></tr>
+<tr><td>Savoir si votre affiche fait venir du monde</td><td>Lien court avec suivi des clics</td></tr>
+</table>
+""",
+"faq": [
+("Comment avoir un lien Facebook court ?", "Choisissez un nom d'utilisateur pour votre page (facebook.com/votrenom) dans ses paramètres, puis raccourcissez l'adresse sur Hoplien si vous la mettez sur une affiche, un SMS ou une carte de visite."),
+("Pourquoi mon lien court n'affiche pas d'image sur Facebook ?", "Facebook lit la page vers laquelle pointe le lien. Avec un lien court, il peut afficher l'aperçu du raccourcisseur. Dans le texte d'un post, collez plutôt le lien direct."),
+("Peut-on changer l'adresse d'une page Facebook ?", "Oui, en changeant son nom d'utilisateur dans les paramètres de la page, si vous en êtes administrateur. Le nombre de changements est limité."),
+("Comment savoir combien de personnes ont cliqué sur mon lien ?", "Avec un compte Hoplien gratuit, chaque lien affiche son nombre de clics par jour, sans identifier les personnes."),
+("Un lien court Facebook est-il sûr ?", "Sur Hoplien, chaque lien passe par une page qui montre la vraie destination avant de l'ouvrir. Vous pouvez aussi vérifier n'importe quel lien court avant de cliquer."),
+],
+"liees": ["creer-un-qr-code-gratuit", "suivre-les-clics-d-un-lien", "verifier-un-lien-raccourci"],
+},
 ]
