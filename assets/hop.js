@@ -237,18 +237,18 @@ if(cpt){
 // Abonnement Pro : gestion depuis le compte (page Gumroad de l'abonnement : carte bancaire, arrêt, reprise)
 function aboCompte(j){var e=document.getElementById("moi-abo");if(!e)return;e.classList.remove("cache");
   var fin=j.pro_jusqu&&j.pro_jusqu<"2090"?new Date(j.pro_jusqu).toLocaleDateString("fr-FR"):"";
-  if(j.pro&&j.gr_sub){e.innerHTML="Abonnement Pro"+(fin?" payé jusqu'au "+fin:"")+'. <a href="https://app.gumroad.com/subscriptions/'+encodeURIComponent(j.gr_sub)+'/manage" target="_blank" rel="noopener">Gérer mon abonnement</a> (carte bancaire, arrêt)'}
-  else if(j.pro&&fin){e.innerHTML="Abonnement Pro payé jusqu'au "+fin+'. Pour le gérer, ouvrez le lien « Gérer l\'abonnement » de votre reçu Gumroad, ou écrivez à <a href="mailto:contact@hoplien.fr">contact@hoplien.fr</a>.'}
+  // 1 dec 2026 (Jeremy) : 1 an payé une fois, sans renouvellement automatique
+  if(j.pro&&fin){e.innerHTML="Hoplien Pro jusqu'au "+fin+' (pas de renouvellement automatique). <a href="/pro/">Ajouter 1 an</a> (4,99 €)'}
   else if(j.pro){e.classList.add("cache")}
-  else{e.innerHTML='Compte gratuit. <a href="/pro/">Passer à Hoplien Pro</a> (7 jours gratuits)'}}
+  else{e.innerHTML='Compte gratuit. <a href="/pro/">Passer à Hoplien Pro</a> (4,99 € pour 1 an)'}}
 // Page Pro : paiement Gumroad en fenêtre par-dessus la page. Le lien porte l'identifiant du compte (hop=gid),
 // le ping Gumroad active le Pro tout seul. On surveille le compte jusqu'à ce qu'il passe Pro.
 (function(){var b=document.getElementById("pro-payer");if(!b)return;var t=ls("hop_t"),q=document.getElementById("pro-qui");
   if(!t){b.onclick=function(){ls("hop_suite","pro")};return}
   b.textContent="Chargement...";
   post({action:"moi",t:t,liens:[]}).then(function(j){if(!j.ok||!j.gid){ls("hop_t",null);b.textContent="Créer mon compte ou me connecter";b.onclick=function(){ls("hop_suite","pro")};return}
-    if(j.pro){b.textContent="Votre compte est déjà Pro";b.href="/compte/";if(q)q.textContent="Compte Pro : "+j.email;return}
-    b.href="https://jeremstyke.gumroad.com/l/hoplien-pro?wanted=true&hop="+encodeURIComponent(j.gid);b.className+=" gumroad-button";b.textContent="Démarrer mes 7 jours gratuits";
+    if(j.pro&&!(j.pro_jusqu&&j.pro_jusqu<"2090")){b.textContent="Votre compte est déjà Pro";b.href="/compte/";if(q)q.textContent="Compte Pro : "+j.email;return}
+    b.href="https://jeremstyke.gumroad.com/l/flkvpv?wanted=true&hop="+encodeURIComponent(j.gid);b.className+=" gumroad-button";b.textContent=j.pro?"Ajouter 1 an pour 4,99 €":"Prendre 1 an pour 4,99 €";
     if(q)q.textContent="Compte qui passera en Pro : "+j.email+".";
     var g=document.createElement("script");g.src="https://gumroad.com/js/gumroad.js";document.head.appendChild(g);
     b.addEventListener("click",function(){hit("lead","pro_paiement");var n=0,iv=setInterval(function(){if(++n>120){clearInterval(iv);return}

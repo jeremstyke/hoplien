@@ -59,7 +59,7 @@ def page(path, title, desc, body, robots="index,follow", schema=None, qr=False, 
 </footer>
 <div class="toast" id="toast" role="status"></div>
 {f'<script src="{R}assets/qrcode.js"></script>' if qr else ''}
-<script src="{R}assets/hop.js?v=28"></script>
+<script src="{R}assets/hop.js?v=29"></script>
 </body>
 </html>
 '''
@@ -266,8 +266,8 @@ page("/compte/", "Mon compte Hoplien : mes liens courts et leurs clics", "Retrou
   </div>
 </div>''', robots="noindex,follow", qr=True)
 
-# Offre Pro (28 nov 2026) : abonnement Gumroad avec 7 jours d'essai, activation automatique par le ping
-page("/pro/", "Hoplien Pro : liens courts pour les professionnels", "Redirection directe, liens modifiables, QR codes à votre logo, votre propre domaine, statistiques détaillées. 7 jours gratuits, puis 7 € HT par mois.", '''
+# Offre Pro : 1 dec 2026 (Jeremy) 4,99 € pour 1 an, paiement unique Gumroad flkvpv, sans renouvellement ; activation automatique par le ping (fonction annuel)
+page("/pro/", "Hoplien Pro : liens courts pour les professionnels", "Redirection directe, liens modifiables, QR codes à votre logo, votre propre domaine, statistiques détaillées. 4,99 € pour 1 an, payé une seule fois, sans abonnement.", '''
 <div class="g-tete"><div class="wrap">
 <h1>Hoplien Pro</h1>
 <p class="chapo">Le raccourcisseur de liens français pour les pros.</p>
@@ -280,7 +280,7 @@ page("/pro/", "Hoplien Pro : liens courts pour les professionnels", "Redirection
 <div class="gcarte" style="padding:20px"><span class="gc-t" style="padding:0">Votre propre domaine <small>(bientôt)</small></span><span class="gc-d" style="padding:0">Des liens à votre nom, comme go.votresite.fr/promo, au lieu de hoplien.fr.</span></div>
 <div class="gcarte" style="padding:20px"><span class="gc-t" style="padding:0">Statistiques détaillées</span><span class="gc-d" style="padding:0">D'où viennent vos clics (Facebook, Google, e-mail...), mobile ou ordinateur, et l'évolution mois par mois sur un an.</span></div>
 </div>
-<div class="encart"><p><b>7 jours gratuits, puis 7 € HT par mois.</b> Sans engagement : arrêtez quand vous voulez, même pendant l'essai. Sans publicité, données hébergées en Europe.</p><p>Votre compte passe en Pro tout seul, quelques secondes après la validation. Les fonctions marquées « bientôt » s'ajoutent sans supplément dès leur sortie.</p><p id="payer"><a class="btn" id="pro-payer" href="{R}compte/" style="display:inline-block;text-decoration:none">Créer mon compte ou me connecter</a></p><p class="petit-txt" id="pro-qui">Un compte Hoplien gratuit est nécessaire avant de payer : c'est lui qui passera en Pro.</p><p class="petit-txt">Paiement sécurisé. Une question : <a href="mailto:contact@hoplien.fr">contact@hoplien.fr</a></p><p><a href="{R}" style="text-decoration:none">Ou continuer avec Hoplien gratuit</a></p></div>
+<div class="encart"><p><b>4,99 € TTC pour 1 an, payé une seule fois.</b> Pas d'abonnement, pas de renouvellement automatique : vous recevez un rappel avant la fin, et vous décidez si vous reprenez une année. Sans publicité, données hébergées en Europe.</p><p>Votre compte passe en Pro tout seul, quelques secondes après la validation. Les fonctions marquées « bientôt » s'ajoutent sans supplément dès leur sortie.</p><p id="payer"><a class="btn" id="pro-payer" href="{R}compte/" style="display:inline-block;text-decoration:none">Créer mon compte ou me connecter</a></p><p class="petit-txt" id="pro-qui">Un compte Hoplien gratuit est nécessaire avant de payer : c'est lui qui passera en Pro.</p><p class="petit-txt">Paiement sécurisé. Une question : <a href="mailto:contact@hoplien.fr">contact@hoplien.fr</a></p><p><a href="{R}" style="text-decoration:none">Ou continuer avec Hoplien gratuit</a></p></div>
 </div>''')
 page("/pro/bienvenue/", "Bienvenue dans Hoplien Pro", "Merci pour votre confiance.", '''
 <div class="g-tete"><div class="wrap">
