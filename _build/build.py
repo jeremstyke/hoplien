@@ -529,7 +529,7 @@ def page_guide(g):
       {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": r}} for q, r in g["faq"]]},
       {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Hoplien", "item": BASE + "/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": BASE + "/guides/"}, {"@type": "ListItem", "position": 3, "name": g["court"], "item": url}]},
     ]
-    page(f"/guides/{g['slug']}/", g["titre"], g["desc"], body, schema=schema)
+    page(f"/guides/{g['slug']}/", g["titre"], g["desc"], body, schema=schema, qr=bool(g.get("qr")))
 for g in GUIDES:
     page_guide(g)
 page("/guides/", "Guides Hoplien : liens courts, QR codes et sécurité des liens", "Nos guides pas à pas pour raccourcir un lien, créer un QR code gratuit, suivre ses clics et repérer les liens d'arnaque.", """<div class="g-tete"><div class="wrap">

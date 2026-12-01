@@ -16,7 +16,7 @@
 - [ ] combien-de-clics-sur-mon-lien | savoir combien de personnes ont cliqué sur un lien | statistiques de clics, jour par jour, provenance (mène à Hoplien Pro)
 - [ ] lien-sans-publicite | raccourcisseur de lien sans pub | pas de page d'attente ni de pub avant la redirection (mène à Hoplien Pro)
 - [ ] raccourcir-un-lien-gmail | raccourcir un lien dans un mail | lien long dans Gmail et Outlook, lien cassé à la ligne
-- [ ] qr-code-wifi | qr code wifi gratuit | partager le wifi à la maison, au gîte, au restaurant
+- [x] qr-code-wifi | qr code wifi gratuit | partager le wifi à la maison, au gîte, au restaurant (publié le 2 déc, avec générateur)
 - [ ] qr-code-carte-de-visite | qr code carte de visite | vCard ou lien vers un profil, impression
 - [ ] qr-code-faire-part-mariage | qr code faire-part mariage | lien vers le site du mariage, la liste, le RSVP
 - [ ] qr-code-affiche | qr code sur une affiche | taille minimale, contraste, test avant impression

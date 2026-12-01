@@ -35,6 +35,7 @@
 - [Raccourcir un lien Canva pour le partager](https://hoplien.fr/guides/raccourcir-un-lien-canva/): Votre lien de partage Canva est trop long ? Comment partager un design Canva en lecture seule, puis créer un lien court et un QR code gratuit pour l'envoyer.
 - [Raccourcir un lien dans Excel ou Google Sheets](https://hoplien.fr/guides/raccourcir-un-lien-excel/): Un lien trop long dans une cellule Excel ou Google Sheets ? Afficher un texte à la place avec LIEN_HYPERTEXTE, ou créer un vrai lien court à partager.
 - [Raccourcir un lien Facebook : page, groupe, post](https://hoplien.fr/guides/raccourcir-un-lien-facebook/): Comment avoir une adresse courte pour votre page ou votre groupe Facebook, partager un lien propre et garder un bel aperçu dans vos publications.
+- [QR code wifi gratuit : partager son wifi sans donner le mot de passe](https://hoplien.fr/guides/qr-code-wifi/): Créez gratuitement un QR code wifi : vos invités scannent et se connectent, sans taper le mot de passe. Générateur en ligne, rien n'est envoyé sur Internet.
 - [Mentions légales](https://hoplien.fr/mentions-legales/)
 
 ## Contact

@@ -210,4 +210,82 @@ MOTS = [
 ],
 "liees": ["creer-un-qr-code-gratuit", "suivre-les-clics-d-un-lien", "verifier-un-lien-raccourci"],
 },
+{
+"slug": "qr-code-wifi",
+"date": "2026-12-02", "maj": "2026-12-02",
+"qr": True,
+"titre": "QR code wifi gratuit : partager son wifi sans donner le mot de passe",
+"court": "QR code wifi",
+"desc": "Créez gratuitement un QR code wifi : vos invités scannent et se connectent, sans taper le mot de passe. Générateur en ligne, rien n'est envoyé sur Internet.",
+"chapo": "Dicter un mot de passe wifi de 20 caractères à chaque invité, c'est pénible. Avec un QR code wifi, il suffit de scanner avec l'appareil photo du téléphone pour être connecté. Créez le vôtre ci-dessous, gratuitement.",
+"corps": """
+<h2>Créer votre QR code wifi</h2>
+<style>.wf{background:#fff;border:1px solid #dfe3f0;border-radius:14px;padding:18px;margin:14px 0 22px}.wf label{display:block;font-weight:600;margin:10px 0 4px}.wf input,.wf select{width:100%;box-sizing:border-box;padding:11px 12px;border:1px solid #c9cfe3;border-radius:10px;font:inherit}.wf .wf-l{display:flex;gap:8px;align-items:center;font-weight:400;margin-top:10px}.wf .wf-l input{width:auto}.wf-r{text-align:center;margin-top:16px}.wf-r canvas{max-width:260px;width:100%;height:auto;border:1px solid #eee;border-radius:10px}.wf-r .btn{margin-top:10px}</style>
+<div class="wf" id="wf">
+<label for="wf-s">Nom du réseau wifi (SSID)</label>
+<input id="wf-s" type="text" autocomplete="off" placeholder="Par exemple : Livebox-A1B2">
+<label for="wf-p">Mot de passe du wifi</label>
+<input id="wf-p" type="text" autocomplete="off" placeholder="Le mot de passe inscrit sur la box">
+<label for="wf-t">Sécurité</label>
+<select id="wf-t"><option value="WPA">WPA / WPA2 / WPA3 (le plus courant)</option><option value="WEP">WEP (ancien)</option><option value="nopass">Aucun mot de passe</option></select>
+<label class="wf-l"><input id="wf-h" type="checkbox"> Réseau masqué</label>
+<div class="wf-r" id="wf-r" hidden><canvas id="wf-c"></canvas><br><button class="btn" type="button" id="wf-d">Télécharger le QR code</button><p class="petit-txt" id="wf-n"></p></div>
+<p class="petit-txt">Le QR code est fabriqué directement sur votre appareil : votre mot de passe n'est jamais envoyé sur Internet, ni à Hoplien.</p>
+</div>
+<script>
+window.addEventListener("load",function(){
+function e(x){return String(x).replace(/([\\\\;,:"])/g,"\\\\$1")}
+var s=document.getElementById("wf-s"),p=document.getElementById("wf-p"),t=document.getElementById("wf-t"),h=document.getElementById("wf-h"),r=document.getElementById("wf-r"),c=document.getElementById("wf-c"),n=document.getElementById("wf-n");
+function dessiner(){
+ if(!s.value.trim()||typeof qrcode!=="function"){r.hidden=true;return}
+ var txt="WIFI:T:"+t.value+";S:"+e(s.value)+";"+(t.value!=="nopass"?"P:"+e(p.value)+";":"")+(h.checked?"H:true;":"")+";";
+ var q=qrcode(0,"M");q.addData(txt);q.make();var k=q.getModuleCount(),m=10,b=4*m,pied=70,W=k*m+2*b;
+ c.width=W;c.height=W+pied;var x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,W,W+pied);x.fillStyle="#111";
+ for(var i=0;i<k;i++)for(var j=0;j<k;j++)if(q.isDark(i,j))x.fillRect(b+j*m,b+i*m,m,m);
+ x.textAlign="center";x.font="bold 26px sans-serif";x.fillText("Wifi : "+s.value.slice(0,28),W/2,W+18);
+ x.font="18px sans-serif";x.fillStyle="#666";x.fillText("Scannez pour vous connecter",W/2,W+48);
+ r.hidden=false;n.textContent="Testez-le avec votre téléphone avant de l'imprimer.";
+}
+[s,p,t,h].forEach(function(el){el.addEventListener("input",dessiner);el.addEventListener("change",dessiner)});
+document.getElementById("wf-d").onclick=function(){var a=document.createElement("a");a.download="qr-code-wifi.png";a.href=c.toDataURL("image/png");a.click();try{window.hopHit&&window.hopHit("qr","wifi")}catch(z){}};
+});
+</script>
+
+<h2>Comment l'utiliser</h2>
+<ol class="pas">
+<li><b>Recopiez le nom du réseau et le mot de passe</b>, tels qu'ils sont écrits sous votre box (attention aux majuscules).</li>
+<li><b>Laissez la sécurité sur WPA</b> : c'est le cas de presque toutes les box récentes (Orange, Free, SFR, Bouygues).</li>
+<li><b>Téléchargez le QR code</b> et testez-le : ouvrez l'appareil photo du téléphone, visez le code, puis touchez la notification « Rejoindre le réseau ».</li>
+<li><b>Imprimez-le</b> et posez-le là où vos invités en ont besoin : entrée, salon, chambre d'amis.</li>
+</ol>
+<p class="astuce"><b>Ça marche sur iPhone et Android ?</b> Oui. Depuis plusieurs années, l'appareil photo de l'iPhone et celui de la plupart des Android lisent les QR codes wifi sans application.</p>
+
+<h2>Pour un gîte, une location ou un restaurant</h2>
+<p>Le QR code wifi est très pratique pour accueillir des clients : une petite affiche à l'accueil ou sur la table, et plus personne ne vient demander le code. Pensez à :</p>
+<ul>
+<li><b>Créer un réseau invité</b> sur votre box, séparé de votre réseau principal. Vos ordinateurs et votre caisse restent à l'abri.</li>
+<li><b>Changer le mot de passe de temps en temps</b>, puis réimprimer le QR code. Si vous changez souvent, plastifiez une affiche facile à remplacer.</li>
+<li><b>Ajouter un deuxième QR code</b> vers votre menu, votre livret d'accueil ou votre page d'avis. Pour ces liens-là, un <a href="{R}">lien court Hoplien</a> vous montre combien de clients le scannent : voir aussi notre guide <a href="{R}guides/qr-code-menu-restaurant/">QR code pour un menu de restaurant</a> et celui pour <a href="{R}guides/qr-code-avis-google/">recevoir des avis Google</a>.</li>
+</ul>
+
+<h2>QR code wifi ou QR code de lien : la différence</h2>
+<p>Un QR code wifi contient directement le nom du réseau et le mot de passe. Il ne passe par aucun site : il fonctionne même sans Internet, et personne ne peut compter les scans. S'il faut changer le mot de passe, il faut refaire le QR code.</p>
+<p>Un QR code de lien, lui, ouvre une page web. Avec un <a href="{R}">lien court Hoplien</a>, vous voyez combien de personnes l'ont scanné et, avec <a href="{R}pro/">Hoplien Pro</a>, vous pouvez ajouter votre logo au centre. Pour tout ce qui n'est pas le wifi (menu, site, avis, documents), c'est la bonne solution : voir <a href="{R}guides/creer-un-qr-code-gratuit/">créer un QR code gratuit</a>.</p>
+
+<h2>Impression : les bons réglages</h2>
+<ul>
+<li><b>Taille</b> : au moins 3 cm de côté pour une lecture de près, 10 cm sur une affiche lue à 1 mètre.</li>
+<li><b>Contraste</b> : noir sur fond blanc. Évitez les QR codes clairs sur fond foncé, beaucoup de téléphones ont du mal à les lire.</li>
+<li><b>Marge blanche</b> : gardez le cadre blanc autour du code, il est nécessaire à la lecture.</li>
+</ul>
+""",
+"faq": [
+("Comment créer un QR code wifi gratuit ?", "Entrez le nom de votre réseau et le mot de passe dans le générateur de cette page, puis téléchargez l'image. C'est gratuit, sans compte, et le mot de passe reste sur votre appareil."),
+("Comment scanner un QR code wifi ?", "Ouvrez l'appareil photo de votre téléphone, visez le QR code, puis touchez la notification qui propose de rejoindre le réseau. Aucune application n'est nécessaire sur un iPhone ou un Android récent."),
+("Mon mot de passe wifi est-il en sécurité ?", "Le générateur fonctionne entièrement dans votre navigateur : rien n'est envoyé à Hoplien. En revanche, toute personne qui scanne l'image peut voir le mot de passe, donc ne l'affichez qu'aux personnes à qui vous donneriez le code."),
+("Le QR code wifi expire-t-il ?", "Non. Il fonctionne tant que le nom du réseau et le mot de passe ne changent pas. Si vous les changez, refaites un QR code."),
+("Le QR code ne marche pas, que faire ?", "Vérifiez les majuscules du nom et du mot de passe, le type de sécurité (WPA dans la plupart des cas), puis rapprochez le téléphone. Sur un réseau masqué, cochez la case Réseau masqué."),
+],
+"liees": ["creer-un-qr-code-gratuit", "qr-code-menu-restaurant", "qr-code-avis-google"],
+},
 ]
