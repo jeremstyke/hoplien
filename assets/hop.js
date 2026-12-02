@@ -35,7 +35,7 @@ function dessinerQR(cv,txt){
 if(LOGO_PRO&&ls("hop_logo"))chargerLogo(ls("hop_logo")).then(function(){if(dernierQR)dessinerQR(dernierQR[0],dernierQR[1])});
 // Bloc « Ajouter mon logo » sous un QR code
 // Réservé à l'offre Pro (compte Pro) et au compte de Jérémy
-var LOGO_PRO=(function(){try{var s=(ls("hop_t")||"").split(".")[0].replace(/-/g,"+").replace(/_/g,"/");return decodeURIComponent(escape(atob(s)))==="juryjeremy@gmail.com"||ls("hop_pro")==="1"}catch(e){return false}})();
+var LOGO_PRO=ls("hop_pro")==="1";
 function logoUI(parent,redessiner){
   if(!LOGO_PRO||!parent||parent.querySelector(".qr-logo"))return;
   var d=document.createElement("div");d.className="qr-logo";parent.appendChild(d);

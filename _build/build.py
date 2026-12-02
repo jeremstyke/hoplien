@@ -80,7 +80,7 @@ def page(path, title, desc, body, robots="index,follow", schema=None, qr=False, 
 </footer>
 <div class="toast" id="toast" role="status"></div>
 {f'<script src="{R}assets/qrcode.js"></script>' if qr else ''}
-<script src="{R}assets/hop.js?v=31"></script>
+<script src="{R}assets/hop.js?v=32"></script>
 </body>
 </html>
 '''
