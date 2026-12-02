@@ -501,8 +501,6 @@ from guides_suite import SUITE as _SUITE
 GUIDES += _SUITE
 from guides_mots import MOTS as _MOTS
 GUIDES += _MOTS
-from guides_bio import BIO as _BIO
-GUIDES += _BIO
 
 # Refonte SEO (novembre 2026) : contenus réécrits, mêmes adresses
 from refonte import REFONTE as _REF
