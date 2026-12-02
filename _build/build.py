@@ -20,6 +20,16 @@ def pub(guide=False):
             '<script type="text/javascript">atOptions = {\'key\' : \'e1f6acea8321bb5e5f8ec30ef004cfff\',\'format\' : \'iframe\',\'height\' : 250,\'width\' : 300,\'params\' : {}};</script>'
             '<script data-cfasync="false" src="https://bauval.org/22/e1f6acea8321bb5e5f8ec30ef004cfff"></script></div>')
 
+def pub468():
+    # 2 déc 2026 (Jeremy) : 468x60 sous l'outil de création de lien, accueil seulement. Caché pour les comptes Pro.
+    return ('<style>.hopw{width:468px;height:60px;max-width:100%;overflow:hidden;position:relative;margin:0 auto}@media(max-width:520px){.hopw{width:328px;height:42px}.hopw>div{position:absolute;left:0;top:0;transform:scale(.7);transform-origin:0 0}}</style>'
+            '<div class="hop-pub" style="text-align:center;margin:14px auto 4px">'
+            '<p style="margin:0 0 4px;font-size:12px;color:#667">Publicité</p>'
+            '<script>try{if(localStorage.getItem("hop_pro"))document.currentScript.parentNode.style.display="none"}catch(e){}</script>'
+            '<div class="hopw"><div style="width:468px;height:60px">'
+            '<script type="text/javascript">atOptions = {\'key\' : \'d0c1f8c57928dac11d7b8e84f8536b5b\',\'format\' : \'iframe\',\'height\' : 60,\'width\' : 468,\'params\' : {}};</script>'
+            '<script data-cfasync="false" src="https://bauval.org/22/d0c1f8c57928dac11d7b8e84f8536b5b"></script></div></div></div>')
+
 def page(path, title, desc, body, robots="index,follow", schema=None, qr=False, sitemap=True):
     depth = path.strip("/").count("/") + 1 if path.strip("/") else 0
     R = "../" * depth
@@ -154,6 +164,7 @@ page("/", "Raccourcir un lien gratuitement avec Hoplien, outil français", "Racc
   <h1>Un lien trop long ? Hop<span class="slash">/</span> il est court.</h1>
   <p class="chapo">Collez votre lien, il devient court, propre et facile à partager. Gratuit, sans compte, fait en France.</p>
   {OUTIL}
+  {pub468()}
   <p class="install"><a class="btn petit clair" id="installer" href="appli/">Installer l'appli (téléphone et PC)</a></p>
 </div>
 <section class="blanc">
