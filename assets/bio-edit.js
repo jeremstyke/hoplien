@@ -72,7 +72,7 @@
     b.disabled=true;msg("Enregistrement...");
     post({action:"bio_save",t:tok(),page:d}).then(function(j){b.disabled=false;
       if(!j.ok){return msg(j.raison==="lien"?"Ce lien n'est pas valide : "+(j.lien||""):j.raison==="interdit"?"Ce lien est refusé car il mène vers un site signalé : "+(j.lien||""):RAISONS[j.raison]||"L'enregistrement n'a pas marché, réessayez.")}
-      P=j.page;S=j.stats;editeur();msg("C'est en ligne : hoplien.fr/@"+P.nom,true);
+      P=j.page;S=j.stats;editeur();msg("C'est en ligne : hoplien.fr/@"+P.nom+". L'aperçu sur les réseaux (WhatsApp, Facebook...) se met à jour dans les 30 minutes.",true);
     }).catch(function(){b.disabled=false;msg("Pas de connexion, réessayez.")});
   }
   function charger(){

@@ -29,7 +29,7 @@
     var ul=el("ul","ls");
     (j.liens||[]).forEach(function(l,i){
       if(!/^https?:\/\//i.test(l.u))return;
-      var li=el("li"),a=el("a",null,l.t);a.href=l.u;a.rel="noopener";
+      var li=el("li"),a=el("a",null,l.t);a.href=l.u;a.rel="noopener nofollow ugc";
       a.addEventListener("click",function(){try{rpc("hop_bio_clic",{n:j.nom,i:i})}catch(e){}});
       li.appendChild(a);ul.appendChild(li)});
     m.appendChild(ul);
