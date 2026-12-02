@@ -50,7 +50,7 @@ def page(path, title, desc, body, robots="index,follow", schema=None, qr=False, 
 {ICON}
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/icon-32.png"><link rel="apple-touch-icon" href="/assets/icon-180.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#2F4BFF">
 {FONTS}
-<link rel="stylesheet" href="{R}assets/hop.css?v=25">
+<link rel="stylesheet" href="{R}assets/hop.css?v=27">
 {sch}
 </head>
 <body>
@@ -283,7 +283,7 @@ page("/compte/", "Mon compte Hoplien : mes liens courts et leurs clics", "Retrou
       <button class="btn rouge" id="sup-compte" type="button">Supprimer définitivement mon compte</button>
     </details>
   </div>
-  <script src="/assets/bio-edit.js?v=7" defer></script>
+  <script src="/assets/bio-edit.js?v=9" defer></script>
   <div class="qr-modal cache" id="st-m" role="dialog" aria-modal="true" aria-label="Statistiques du lien"><div class="st-boite"><div class="st-tete"><h2 id="st-t"></h2><button class="btn clair petit" id="st-x" type="button">Fermer</button></div><div id="st-c"></div></div></div>
   <div class="qr-modal cache" id="qr-m" role="dialog" aria-modal="true" aria-label="QR code du lien">
     <div class="qr-boite"><p class="qr-titre" id="qr-t"></p><canvas id="qr-cv" width="240" height="240"></canvas><div class="qr-act"><button class="btn" id="qr-dl" type="button">Télécharger</button><button class="btn clair" id="qr-x" type="button">Fermer</button></div></div>
@@ -302,7 +302,7 @@ page("/pro/", "Hoplien Pro : liens courts pour les professionnels", "Redirection
 <div class="gcarte" style="padding:20px"><span class="gc-t" style="padding:0">Liens modifiables <small>(bientôt)</small></span><span class="gc-d" style="padding:0">Changez la destination sans changer le lien ni réimprimer le QR code.</span></div>
 <div class="gcarte" style="padding:20px"><span class="gc-t" style="padding:0">QR codes à votre logo</span><span class="gc-d" style="padding:0">Votre logo au centre du QR code, prêt à imprimer.</span></div>
 <div class="gcarte" style="padding:20px"><span class="gc-t" style="padding:0">Votre propre domaine <small>(bientôt)</small></span><span class="gc-d" style="padding:0">Des liens à votre nom, comme go.votresite.fr/promo, au lieu de hoplien.fr.</span></div>
-<div class="gcarte" style="padding:20px"><span class="gc-t" style="padding:0">Votre page lien en bio</span><span class="gc-d" style="padding:0">Tous vos liens sur une seule page à votre nom, hoplien.fr/@vous, à mettre dans votre bio Instagram, TikTok ou LinkedIn. Gratuite avec une publicité en bas, sans publicité avec Pro, et les visites et clics de chaque lien.</span></div>
+<div class="gcarte" style="padding:20px"><span class="gc-t" style="padding:0">Votre page lien en bio</span><span class="gc-d" style="padding:0">Tous vos liens sur une seule page à votre nom, hoplien.fr/@vous, à mettre dans votre bio Instagram, TikTok ou LinkedIn. Gratuite avec une publicité en bas. En Pro : jusqu'à 10 pages, sans publicité, et toute la personnalisation (dégradés, couleurs, styles de boutons, polices).</span></div>
 <div class="gcarte" style="padding:20px"><span class="gc-t" style="padding:0">Statistiques détaillées</span><span class="gc-d" style="padding:0">D'où viennent vos clics (Facebook, Google, e-mail...), mobile ou ordinateur, et l'évolution mois par mois sur un an.</span></div>
 </div>
 <div class="encart"><p>🎄 <b>Offre spéciale jusqu'au 31 décembre</b> : 0,99 € TTC pour 1 an au lieu de 4,99 €, avec le code NOEL appliqué automatiquement.</p><p><b>4,99 € TTC pour 1 an, payé une seule fois.</b> Pas d'abonnement, pas de renouvellement automatique : vous recevez un rappel avant la fin, et vous décidez si vous reprenez une année. Sans publicité, données hébergées en Europe.</p><p>Votre compte passe en Pro tout seul, quelques secondes après la validation. Les fonctions marquées « bientôt » s'ajoutent sans supplément dès leur sortie.</p><p id="payer"><a class="btn" id="pro-payer" href="{R}compte/" style="display:inline-block;text-decoration:none">Créer mon compte ou me connecter</a></p><p class="petit-txt" id="pro-qui">Un compte Hoplien gratuit est nécessaire avant de payer : c'est lui qui passera en Pro.</p><p class="petit-txt">Paiement sécurisé. Une question : <a href="mailto:contact@hoplien.fr">contact@hoplien.fr</a></p><p><a href="{R}" style="text-decoration:none">Ou continuer avec Hoplien gratuit</a></p></div>

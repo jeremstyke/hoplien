@@ -1,6 +1,6 @@
 // Mon compte : interrupteur « Mes liens courts / Ma page bio » et éditeur de la page lien en bio (hoplien.fr/@nom).
-// Gratuit : profil, réseaux sociaux, liens, emojis, titres de section, 3 thèmes (pub en bas de page).
-// Pro : sans pub, fond uni ou dégradé, couleurs libres, style et forme des boutons, 6 polices, photo, lien mis en avant.
+// Gratuit : profil, réseaux sociaux, liens, image ou logo du site par lien, emojis, titres de section, 3 thèmes (pub en bas de page).
+// Pro : jusqu'à 10 pages, sans pub, fond uni ou dégradé, couleurs libres, style et forme des boutons, 6 polices, photo, lien mis en avant.
 (function(){
   var API="https://txvrlvcxfnylnrpdrxtt.supabase.co/functions/v1/hop";
   var Z=document.getElementById("tb-bio"),V=document.getElementById("v-moi");if(!Z||!V)return;
@@ -8,13 +8,13 @@
   var THEMES=[["bleu","Hoplien","#EDF1FF","#2F4BFF"],["nuit","Nuit","#12173A","#8FA2FF"],["noir","Noir","#000000","#FFFFFF"],["sable","Sable","#F3EBDD","#B4572E"],["menthe","Menthe","#DDF3EA","#1E8A5E"],["rose","Rose","#FCE4EC","#D63A7A"]];
   var RS=[["instagram","Instagram","Pseudo ou lien"],["tiktok","TikTok","Pseudo ou lien"],["youtube","YouTube","Nom de chaîne ou lien"],["facebook","Facebook","Lien de la page"],["x","X (Twitter)","Pseudo ou lien"],["linkedin","LinkedIn","Lien du profil"],["whatsapp","WhatsApp","Numéro, ex : 0612345678"],["snapchat","Snapchat","Pseudo"],["pinterest","Pinterest","Pseudo ou lien"],["twitch","Twitch","Pseudo"],["spotify","Spotify","Lien Spotify"],["threads","Threads","Pseudo"],["telegram","Telegram","Pseudo ou lien"],["discord","Discord","Lien d'invitation"],["github","GitHub","Pseudo"],["bluesky","Bluesky","Pseudo, ex : nom.bsky.social"],["email","E-mail","vous@exemple.fr"],["site","Site web","https://..."]];
   var BASE={instagram:"https://instagram.com/",tiktok:"https://www.tiktok.com/@",youtube:"https://www.youtube.com/@",facebook:"https://facebook.com/",x:"https://x.com/",linkedin:"https://www.linkedin.com/in/",snapchat:"https://www.snapchat.com/add/",pinterest:"https://pinterest.com/",twitch:"https://twitch.tv/",threads:"https://www.threads.net/@",telegram:"https://t.me/",github:"https://github.com/",bluesky:"https://bsky.app/profile/"};
-  var P=null,S=null,charge=false,PRO=false,minuteur=null;
+  var P=null,S=null,charge=false,PRO=false,minuteur=null,PAGES=[],STATS={},MAX=1;
   function tok(){try{return localStorage.getItem("hop_t")}catch(e){return null}}
   function post(o){return fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(o)}).then(function(r){return r.json()})}
   function esc(x){return String(x==null?"":x).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
   function $(s){return Z.querySelector(s)}
   function msg(t,ok){var m=$(".bi-msg");if(m){m.textContent=t;m.className="bi-msg"+(ok?" ok":"")}}
-  var RAISONS={nom:"L'adresse doit faire de 3 à 30 caractères : lettres minuscules, chiffres, point, tiret ou tiret bas.",reserve:"Cette adresse est réservée, choisissez-en une autre.",pris:"Cette adresse est déjà prise, choisissez-en une autre.",photo:"La photo est trop lourde ou dans un format non accepté.",jeton:"Votre connexion a expiré, reconnectez-vous."};
+  var RAISONS={nom:"L'adresse doit faire de 3 à 30 caractères : lettres minuscules, chiffres, point, tiret ou tiret bas.",reserve:"Cette adresse est réservée, choisissez-en une autre.",pris:"Cette adresse est déjà prise, choisissez-en une autre.",photo:"La photo est trop lourde ou dans un format non accepté.",jeton:"Votre connexion a expiré, reconnectez-vous.",pro_multi:"Plusieurs pages, c'est avec Hoplien Pro.",max:"10 pages au maximum."};
 
   // Interrupteur entre le tableau des liens courts et la page bio
   var sw=document.createElement("div");sw.className="bi-switch";sw.setAttribute("role","tablist");
@@ -34,8 +34,9 @@
   function ligneLien(l,i){
     if(l.s)return '<li class="bi-l bi-sec"><div class="bi-lc"><input class="bi-t" maxlength="60" placeholder="Titre de section, ex : Ma boutique" value="'+esc(l.t)+'" aria-label="Titre de section"><span class="bi-n">Titre de section</span></div>'+boutons()+'</li>';
     var n=S&&S.clics?S.clics[i]||0:null;
-    return '<li class="bi-l"><div class="bi-lc"><div class="bi-l1"><input class="bi-e" maxlength="4" placeholder="🙂" value="'+esc(l.e||"")+'" aria-label="Emoji (facultatif)"><input class="bi-t" maxlength="60" placeholder="Texte du bouton, ex : Ma boutique" value="'+esc(l.t)+'" aria-label="Texte du bouton"></div>'+
+    return '<li class="bi-l" data-img="'+esc(l.i||"")+'"><div class="bi-lc"><div class="bi-l1"><input class="bi-e" maxlength="4" placeholder="🙂" value="'+esc(l.e||"")+'" aria-label="Emoji (facultatif)"><input class="bi-t" maxlength="60" placeholder="Texte du bouton, ex : Ma boutique" value="'+esc(l.t)+'" aria-label="Texte du bouton"></div>'+
       '<input class="bi-u" type="url" inputmode="url" placeholder="https://..." value="'+esc(l.u||"")+'" aria-label="Adresse du lien">'+
+      '<div class="bi-img"><span class="bi-ith"></span><label class="bi-ib">Image<input type="file" accept="image/*" class="cache-v bi-if"></label><button type="button" class="bi-ia">Logo du site</button><button type="button" class="bi-ix">Sans image</button></div>'+
       '<label class="bi-mav'+(PRO?"":" lk")+'"><input type="radio" name="bi-avant" class="bi-ra"'+(PRO?"":" disabled")+'> Mettre en avant'+(PRO?"":" 🔒")+'</label>'+
       (n!==null&&P&&l.u?'<span class="bi-n">'+n+' clic'+(n>1?"s":"")+' sur 30 jours</span>':"")+'</div>'+boutons()+'</li>';
   }
@@ -49,11 +50,18 @@
   function coul(id,v,def){return '<input type="color" id="'+id+'" value="'+(v||def)+'"'+(PRO?"":" disabled")+'>'}
   function cadenas(){return PRO?"":' <span class="bi-pro">Pro</span>'}
 
+  function prendre(j){PAGES=j.pages||[];STATS=j.stats||{};MAX=j.max||1;PRO=!!j.pro;P=j.page||null;S=j.stat||null}
+  function barre(){
+    if(!PAGES.length)return"";
+    var h='<div class="bi-pages" role="tablist" aria-label="Mes pages">'+PAGES.map(function(x){return '<button type="button" class="bi-pg'+(P&&P.nom===x.nom?" on":"")+'" data-nom="'+esc(x.nom)+'">@'+esc(x.nom)+'</button>'}).join("");
+    h+=PRO?(PAGES.length<MAX?'<button type="button" class="bi-pg bi-new'+(P?"":" on")+'">+ Nouvelle page</button>':""):'<a class="bi-pg bi-new lk" href="/pro/?src=bio-pages">+ Autre page <span class="bi-pro">Pro</span></a>';
+    return h+'</div>';
+  }
   function editeur(){
     var p=P||{nom:"",titre:"",bio:"",photo:null,theme:"bleu",liens:[{t:"",u:""}],reseaux:[],perso:{}};
     var x=p.perso||{};Z.dataset.photo=p.photo||"";
     var url=P?"hoplien.fr/@"+P.nom:"";
-    Z.innerHTML='<div class="bi-tete"><div><h2>Ma page lien en bio</h2><p>Tous vos liens sur une seule page, à mettre dans votre bio Instagram, TikTok ou LinkedIn. '+(PRO?"Sans publicité, avec toute la personnalisation Pro.":'Gratuite, avec une publicité en bas. <a href="/pro/?src=bio">Sans pub et bien plus personnalisable avec Hoplien Pro, 0,99 € pour 1 an jusqu\'au 31 décembre</a>.')+'</p></div>'+
+    Z.innerHTML=barre()+'<div class="bi-tete"><div><h2>'+(P?'Ma page lien en bio':PAGES.length?'Nouvelle page':'Ma page lien en bio')+'</h2><p>Tous vos liens sur une seule page, à mettre dans votre bio Instagram, TikTok ou LinkedIn. '+(PRO?"Sans publicité, avec toute la personnalisation Pro.":'Gratuite, avec une publicité en bas. <a href="/pro/?src=bio">Sans pub et bien plus personnalisable avec Hoplien Pro, 0,99 € pour 1 an jusqu\'au 31 décembre</a>.')+'</p></div>'+
       (P?'<div class="bi-adr"><a href="https://'+url+'" target="_blank" rel="noopener">'+esc(url)+'</a><button class="btn petit" type="button" id="bi-cp">Copier</button></div>':"")+'</div>'+
       (P&&S?'<p class="bi-vues"><b>'+S.vues+'</b> visite'+(S.vues>1?"s":"")+' sur 30 jours</p>':"")+
       '<div class="bi-cols"><div class="bi-form">'+
@@ -80,8 +88,9 @@
       '<div class="bi-act"><button type="button" class="btn" id="bi-ok">'+(P?"Enregistrer":"Créer ma page")+'</button>'+(P?'<button type="button" class="lien-btn" id="bi-sup">Supprimer ma page</button>':"")+'</div><p class="bi-msg" role="status"></p>'+
       '</div><div class="bi-apercu"><p class="bi-at">Aperçu</p><div class="bi-tel"><iframe id="bi-ifr" title="Aperçu de votre page"></iframe></div></div></div>';
     if(PRO&&typeof x.en_avant==="number")Z.querySelectorAll(".bi-l").forEach(function(li,i){if(i===x.en_avant){var r=li.querySelector(".bi-ra");if(r)r.checked=true}});
-    avatar();brancher();apercu();
+    avatar();vignettes();brancher();apercu();
   }
+  function vignettes(){Z.querySelectorAll(".bi-l:not(.bi-sec)").forEach(function(li){var t=li.querySelector(".bi-ith"),v=li.dataset.img,u=li.querySelector(".bi-u").value;if(!t)return;var src=v==="auto"?(function(){try{return"https://www.google.com/s2/favicons?sz=64&domain="+new URL(/^https?:/i.test(u)?u:"https://"+u).hostname}catch(e){return""}})():v;t.innerHTML=src?'<img src="'+src+'" alt="">':"";li.querySelector(".bi-ix").style.display=v?"":"none"})}
   var branche=false;
   function brancher(){
     $("#bi-plus").onclick=function(){var ul=$(".bi-ls");if(ul.children.length>=30)return msg("30 lignes au maximum.");ul.insertAdjacentHTML("beforeend",ligneLien({t:"",u:""},-1));ul.lastChild.querySelector(".bi-t").focus();apercu()};
@@ -93,22 +102,24 @@
     if($("#bi-cp"))$("#bi-cp").onclick=function(){var b=this;try{navigator.clipboard.writeText("https://hoplien.fr/@"+P.nom).then(function(){b.textContent="Copié";setTimeout(function(){b.textContent="Copier"},1500)})}catch(e){}};
     $("#bi-ok").onclick=enregistrer;
     if($("#bi-sup"))$("#bi-sup").onclick=function(){var b=this;if(b.dataset.ok!=="1"){b.dataset.ok="1";b.textContent="Je confirme : supprimer ma page";return}
-      post({action:"bio_suppr",t:tok()}).then(function(j){if(j.ok){P=null;S=null;editeur();msg("Page supprimée.",true)}})};
+      post({action:"bio_suppr",t:tok(),nom:P.nom}).then(function(j){if(j.ok){prendre(j);editeur();msg("Page supprimée.",true)}})};
     if(branche)return;branche=true;
+    Z.addEventListener("click",function(e){var b=e.target.closest("button.bi-pg");if(!b)return;if(b.classList.contains("bi-new")){P=null;S=null}else{P=PAGES.filter(function(x){return x.nom===b.dataset.nom})[0]||null;S=P?STATS[P.nom]||{vues:0,clics:{}}:null}editeur()});
     Z.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var li=b.closest(".bi-l,.bi-r");if(!li)return;
+      if(b.classList.contains("bi-ia")||b.classList.contains("bi-ix")){li.dataset.img=b.classList.contains("bi-ia")?"auto":"";vignettes();apercu();return}
       if(b.classList.contains("bi-x"))li.remove();else if(b.classList.contains("bi-h")&&li.previousElementSibling)li.parentNode.insertBefore(li,li.previousElementSibling);else if(b.classList.contains("bi-b")&&li.nextElementSibling)li.parentNode.insertBefore(li.nextElementSibling,li);else return;apercu()});
     Z.addEventListener("input",function(e){var id=e.target.id;
       if((id==="bi-f1"||id==="bi-f2")&&$("#bi-ft").value==="theme")$("#bi-ft").value=id==="bi-f2"?"degrade":"uni";
       if(id==="bi-txc")$("#bi-tx").value="perso";if(id==="bi-bc"||id==="bi-btc")$("#bi-bo").value="perso";
       clearTimeout(minuteur);minuteur=setTimeout(apercu,250)});
-    Z.addEventListener("change",function(e){if(e.target.classList.contains("bi-rk")){var ph=(RS.filter(function(x){return x[0]===e.target.value})[0]||RS[0])[2];e.target.nextElementSibling.placeholder=ph}apercu()});
+    Z.addEventListener("change",function(e){if(e.target.classList.contains("bi-if")){var li=e.target.closest(".bi-l"),f=e.target.files&&e.target.files[0];if(f){var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var c=document.createElement("canvas"),s=96,w=im.width,h=im.height,m=Math.min(w,h);c.width=c.height=s;var g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,s,s);g.drawImage(im,(w-m)/2,(h-m)/2,m,m,0,0,s,s);li.dataset.img=c.toDataURL("image/jpeg",.82);vignettes();apercu()};im.src=r.result};r.readAsDataURL(f)}return}if(e.target.classList.contains("bi-rk")){var ph=(RS.filter(function(x){return x[0]===e.target.value})[0]||RS[0])[2];e.target.nextElementSibling.placeholder=ph}apercu()});
   }
   function avatar(){var a=$("#bi-avt"),ph=Z.dataset.photo;if(!a)return;a.innerHTML=ph?'<img src="'+ph+'" alt="">':"";$("#bi-phx").style.display=ph?"":"none"}
   function lire(){
     var liens=[],avant=-1;
     Z.querySelectorAll(".bi-l").forEach(function(li,i){
       if(li.classList.contains("bi-sec"))liens.push({s:1,t:li.querySelector(".bi-t").value.trim()});
-      else{liens.push({e:li.querySelector(".bi-e").value.trim(),t:li.querySelector(".bi-t").value.trim(),u:li.querySelector(".bi-u").value.trim()});if(li.querySelector(".bi-ra").checked)avant=i}});
+      else{liens.push({e:li.querySelector(".bi-e").value.trim(),t:li.querySelector(".bi-t").value.trim(),u:li.querySelector(".bi-u").value.trim(),i:li.dataset.img||undefined});if(li.querySelector(".bi-ra").checked)avant=i}});
     var reseaux=[];Z.querySelectorAll(".bi-r").forEach(function(li){var k=li.querySelector(".bi-rk").value,u=versUrl(k,li.querySelector(".bi-ru").value);if(u)reseaux.push({k:k,u:k==="email"?"mailto:"+u:u})});
     var th=Z.querySelector('input[name="bi-th"]:checked'),perso={};
     if(PRO){
@@ -124,24 +135,24 @@
   function apercu(){
     var f=$("#bi-ifr");if(!f)return;var d=lire();
     var j={etat:"ok",pro:true,nom:d.nom||"votrenom",titre:d.titre||"Votre nom",bio:d.bio,photo:d.photo,theme:d.theme,perso:d.perso,
-      liens:d.liens.filter(function(l){return l.s?l.t:l.t||l.u}).map(function(l){return l.s?l:{e:l.e,t:l.t||l.u,u:/^https?:/i.test(l.u)?l.u:"https://"+(l.u||"exemple.fr")}}),
+      liens:d.liens.filter(function(l){return l.s?l.t:l.t||l.u}).map(function(l){return l.s?l:{e:l.e,i:l.i,t:l.t||l.u,u:/^https?:/i.test(l.u)?l.u:"https://"+(l.u||"exemple.fr")}}),
       reseaux:d.reseaux.map(function(r){return{k:r.k,u:/^(https?:|mailto:)/i.test(r.u)?r.u:"https://"+r.u}})};
-    var doc='<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet"><style>a{pointer-events:none}</style><script>window.HOP_BIO_APERCU=1<\/script><script src="/assets/bio.js?v=5"><\/script></head><body><script>HOP_BIO_RENDU('+JSON.stringify(j).replace(/</g,"\\u003c")+')<\/script>'+(PRO?"":'<div style="margin:0 auto 30px;width:260px;height:70px;border:2px dashed rgba(127,127,127,.5);border-radius:10px;display:flex;align-items:center;justify-content:center;font:13px system-ui;color:#888">Publicité (version gratuite)</div>')+'</body></html>';
+    var doc='<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet"><style>a{pointer-events:none}</style><script>window.HOP_BIO_APERCU=1<\/script><script src="/assets/bio.js?v=6"><\/script></head><body><script>HOP_BIO_RENDU('+JSON.stringify(j).replace(/</g,"\\u003c")+')<\/script>'+(PRO?"":'<div style="margin:0 auto 30px;width:260px;height:70px;border:2px dashed rgba(127,127,127,.5);border-radius:10px;display:flex;align-items:center;justify-content:center;font:13px system-ui;color:#888">Publicité (version gratuite)</div>')+'</body></html>';
     f.srcdoc=doc;
   }
   function enregistrer(){
     var d=lire(),b=$("#bi-ok");
     if(!d.nom)return msg("Choisissez l'adresse de votre page.");
     if(!d.liens.some(function(l){return l.u})&&!d.reseaux.length)return msg("Ajoutez au moins un lien ou un réseau.");
-    b.disabled=true;msg("Enregistrement...");
+    d.ancien=P?P.nom:"";b.disabled=true;msg("Enregistrement...");
     post({action:"bio_save",t:tok(),page:d}).then(function(j){b.disabled=false;
       if(!j.ok)return msg(j.raison==="lien"?"Ce lien n'est pas valide : "+(j.lien||""):j.raison==="interdit"?"Ce lien est refusé car il mène vers un site signalé : "+(j.lien||""):RAISONS[j.raison]||"L'enregistrement n'a pas marché, réessayez.");
-      P=j.page;S=j.stats;editeur();msg("C'est en ligne : hoplien.fr/@"+P.nom+". L'aperçu sur les réseaux (WhatsApp, Facebook...) se met à jour dans les 30 minutes.",true);
+      prendre(j);editeur();msg("C'est en ligne : hoplien.fr/@"+P.nom+". L'aperçu sur les réseaux (WhatsApp, Facebook...) se met à jour dans les 30 minutes.",true);
     }).catch(function(){b.disabled=false;msg("Pas de connexion, réessayez.")});
   }
   function charger(){
     if(charge||!tok())return;charge=true;Z.innerHTML='<p class="bi-msg">Chargement de votre page...</p>';
-    post({action:"bio_get",t:tok()}).then(function(j){if(!j.ok){charge=false;Z.innerHTML="";return}P=j.page;S=j.stats;PRO=!!j.pro;editeur()}).catch(function(){charge=false;Z.innerHTML=""});
+    post({action:"bio_get",t:tok()}).then(function(j){if(!j.ok){charge=false;Z.innerHTML="";return}prendre(j);editeur()}).catch(function(){charge=false;Z.innerHTML=""});
   }
   function verif(){if(V.classList.contains("cache")){charge=false;Z.innerHTML="";return}
     var v="liens";try{v=location.hash==="#bio"?"bio":localStorage.getItem("hop_vue")||"liens"}catch(e){}vue(v)}
