@@ -248,7 +248,7 @@ function aboCompte(j){var e=document.getElementById("moi-abo");if(!e)return;e.cl
   b.textContent="Chargement...";
   post({action:"moi",t:t,liens:[]}).then(function(j){if(!j.ok||!j.gid){ls("hop_t",null);b.textContent="Créer mon compte ou me connecter";b.onclick=function(){ls("hop_suite","pro")};return}
     if(j.pro&&!(j.pro_jusqu&&j.pro_jusqu<"2090")){b.textContent="Votre compte est déjà Pro";b.href="/compte/";if(q)q.textContent="Compte Pro : "+j.email;return}
-    var noel=Date.now()<Date.parse("2027-01-01T00:00:00+01:00");b.href="https://jeremstyke.gumroad.com/l/flkvpv?wanted=true"+(noel?"&code=NOEL":"")+"&hop="+encodeURIComponent(j.gid);b.className+=" gumroad-button";b.textContent=(j.pro?"Ajouter 1 an pour ":"Prendre 1 an pour ")+(noel?"3,74 € (-25 % Noël)":"4,99 €");
+    var noel=Date.now()<Date.parse("2027-01-01T00:00:00+01:00");b.href="https://jeremstyke.gumroad.com/l/flkvpv?wanted=true"+(noel?"&code=NOEL":"")+"&hop="+encodeURIComponent(j.gid);b.className+=" gumroad-button";b.textContent=(j.pro?"Ajouter 1 an pour ":"Prendre 1 an pour ")+(noel?"0,99 € (offre spéciale)":"4,99 €");
     if(q)q.textContent="Compte qui passera en Pro : "+j.email+".";
     var g=document.createElement("script");g.src="https://gumroad.com/js/gumroad.js";document.head.appendChild(g);
     b.addEventListener("click",function(){hit("lead","pro_paiement");var n=0,iv=setInterval(function(){if(++n>120){clearInterval(iv);return}
