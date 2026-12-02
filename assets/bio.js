@@ -1,4 +1,4 @@
-// Page lien en bio Hoplien (hoplien.fr/@nom). Gratuite avec une pub en bas ; sans pub et très personnalisable en Pro.
+// Page lien en bio Hoplien (hoplien.fr/@nom). Gratuite avec un bouton « Créez votre page » en bas ; sans mention et très personnalisable en Pro.
 (function(){
   var SB="https://txvrlvcxfnylnrpdrxtt.supabase.co/rest/v1/rpc/",KEY="sb_publishable_7aA-njoU5fU2ialO0ExwQQ_REHjAEIe";
   var nom=decodeURIComponent(location.pathname).replace(/^\/+|\/+$/g,"").replace(/^@/,"").toLowerCase();
@@ -36,7 +36,7 @@
       ".ls a:focus-visible,.rs a:focus-visible{outline:3px solid var(--a);outline-offset:3px}.ls .em{font-size:1.2em;line-height:1}.ls h2{font:700 15px/1.3 "+FT+";margin:12px 0 0;opacity:.8;text-transform:none}"+
       ".ls .av1{animation:pulse 1.8s ease-in-out infinite}.ls .av2{position:relative;overflow:hidden}.ls .av2:after{content:'';position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);animation:brille 2.6s ease-in-out infinite}"+
       "@keyframes pulse{50%{transform:scale(1.035)}}@keyframes brille{to{left:130%}}"+
-      ".pied{margin-top:40px;font-size:14px}.pz{margin:0 auto 18px}.pz p{margin:0 0 4px;font-size:12px;opacity:.6}.pw{width:300px;height:250px;margin:0 auto}.pied a{color:var(--e);opacity:.75;text-decoration:none;font-weight:700}.pied a b{color:var(--a)}"+
+      ".pied{margin-top:44px}.pied .cta{display:block;text-decoration:none;background:#2F4BFF;color:#fff;border-radius:18px;padding:16px 18px;box-shadow:0 10px 28px rgba(47,75,255,.35);font-family:'Atkinson Hyperlegible',system-ui,sans-serif}.pied .cta span{display:block;font:700 18px/1.25 'Familjen Grotesk',system-ui,sans-serif}.pied .cta small{display:block;margin-top:4px;font-size:14px;opacity:.9}.pied .cta b{color:#FFD34D}.pied .cta:hover{transform:translateY(-2px)}.pied .cta:focus-visible{outline:3px solid #FFD34D;outline-offset:3px}"+
       ".msg{max-width:440px;text-align:center}@media(prefers-reduced-motion:reduce){.ls a,.rs a{transition:none}.ls .av1,.ls .av2:after{animation:none}}";
     var s=el("style");s.textContent=css;document.head.appendChild(s);
     var m=el("main","bio");
@@ -61,11 +61,8 @@
     if(rs&&x.reseaux_pos==="bas"){rs.className="rs bas";m.appendChild(rs)}
     if(!j.pro){
       var f=el("footer","pied");
-      f.innerHTML='<div class="pz"><p>Publicité</p><div class="pw"><div class="pi"></div></div></div><a href="/?src=bio-'+j.nom+'">Créez votre page gratuite avec hop<b>/</b>lien</a>';
+      f.innerHTML='<a class="cta" href="/compte/?src=bio-'+j.nom+'#bio"><span>Créez votre page comme celle-ci</span><small>Gratuit, en 2 minutes, avec hop<b>/</b>lien</small></a>';
       m.appendChild(f);
-      var fr=document.createElement("iframe");fr.width=300;fr.height=250;fr.title="Publicité";fr.setAttribute("scrolling","no");fr.style.border="0";fr.style.display="block";
-      fr.srcdoc='<!doctype html><html><body style="margin:0"><script type="text/javascript">atOptions = {\'key\' : \'e1f6acea8321bb5e5f8ec30ef004cfff\',\'format\' : \'iframe\',\'height\' : 250,\'width\' : 300,\'params\' : {}};<\/script><script data-cfasync="false" src="https://bauval.org/22/e1f6acea8321bb5e5f8ec30ef004cfff"><\/script></body></html>';
-      f.querySelector(".pi").appendChild(fr);
     }
     document.body.innerHTML="";document.body.appendChild(m);document.documentElement.className="";
     document.title=(j.titre||"@"+j.nom)+" | Hoplien";

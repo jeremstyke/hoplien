@@ -61,7 +61,7 @@
     var p=P||{nom:"",titre:"",bio:"",photo:null,theme:"bleu",liens:[{t:"",u:""}],reseaux:[],perso:{}};
     var x=p.perso||{};Z.dataset.photo=p.photo||"";
     var url=P?"hoplien.fr/@"+P.nom:"";
-    Z.innerHTML=barre()+'<div class="bi-tete"><div><h2>'+(P?'Ma page lien en bio':PAGES.length?'Nouvelle page':'Ma page lien en bio')+'</h2><p>Tous vos liens sur une seule page, à mettre dans votre bio Instagram, TikTok ou LinkedIn. '+(PRO?"Sans publicité, avec toute la personnalisation Pro.":'Gratuite, avec une publicité en bas. <a href="/pro/?src=bio">Sans pub et bien plus personnalisable avec Hoplien Pro, 0,99 € pour 1 an jusqu\'au 31 décembre</a>.')+'</p></div>'+
+    Z.innerHTML=barre()+'<div class="bi-tete"><div><h2>'+(P?'Ma page lien en bio':PAGES.length?'Nouvelle page':'Ma page lien en bio')+'</h2><p>Tous vos liens sur une seule page, à mettre dans votre bio Instagram, TikTok ou LinkedIn. '+(PRO?"Sans mention Hoplien, avec toute la personnalisation Pro.":'Gratuite, avec un bouton « Créez votre page » de Hoplien en bas. <a href="/pro/?src=bio">Sans ce bouton, plusieurs pages et bien plus personnalisable avec Hoplien Pro, 0,99 € pour 1 an jusqu\'au 31 décembre</a>.')+'</p></div>'+
       (P?'<div class="bi-adr"><a href="https://'+url+'" target="_blank" rel="noopener">'+esc(url)+'</a><button class="btn petit" type="button" id="bi-cp">Copier</button></div>':"")+'</div>'+
       (P&&S?'<p class="bi-vues"><b>'+S.vues+'</b> visite'+(S.vues>1?"s":"")+' sur 30 jours</p>':"")+
       '<div class="bi-cols"><div class="bi-form">'+
@@ -78,7 +78,7 @@
         '<label>Effet sur le lien mis en avant'+cadenas()+sel("bi-anim",[["pulse","Il pulse doucement"],["brille","Un reflet passe dessus"],["aucune","Aucun effet"]],x.animation||"pulse")+'</label></details>'+
       '<details class="bi-bloc" open><summary>Apparence</summary>'+
         '<fieldset class="bi-th"><legend>Thème</legend>'+THEMES.map(function(t){var lk=!PRO&&!GRATUITS[t[0]];return '<label title="'+t[1]+'"'+(lk?' class="lk"':'')+'><input type="radio" name="bi-th" value="'+t[0]+'"'+(lk?' disabled':'')+(p.theme===t[0]?" checked":"")+'><span style="background:'+t[2]+';border-color:'+t[3]+'"><i style="background:'+t[3]+'"></i></span>'+t[1]+(lk?' 🔒':'')+'</label>'}).join("")+'</fieldset>'+
-        '<div class="bi-pp'+(PRO?"":" lk")+'"><p class="bi-ppt">Personnalisation Pro'+(PRO?"":' 🔒')+'</p>'+(PRO?'<p class="bi-aide">Vos réglages remplacent les couleurs du thème.</p>':'<p class="bi-aide">Fond en dégradé, vos propres couleurs, 5 styles de boutons, 6 polices et pas de publicité. <a href="/pro/?src=bio-perso">Passer à Pro pour 0,99 € (1 an, offre jusqu\'au 31 décembre)</a></p>')+
+        '<div class="bi-pp'+(PRO?"":" lk")+'"><p class="bi-ppt">Personnalisation Pro'+(PRO?"":' 🔒')+'</p>'+(PRO?'<p class="bi-aide">Vos réglages remplacent les couleurs du thème.</p>':'<p class="bi-aide">Fond en dégradé, vos propres couleurs, 5 styles de boutons, 6 polices, jusqu\'à 10 pages et pas de bouton Hoplien en bas. <a href="/pro/?src=bio-perso">Passer à Pro pour 0,99 € (1 an, offre jusqu\'au 31 décembre)</a></p>')+
         '<div class="bi-g2"><label>Fond'+sel("bi-ft",[["theme","Celui du thème"],["uni","Couleur unie"],["degrade","Dégradé"]],x.fond?(x.fond_type||"uni"):"theme")+'</label><label>Couleurs du fond<span class="bi-c">'+coul("bi-f1",x.fond,"#2f4bff")+coul("bi-f2",x.fond2,"#8fa2ff")+'</span></label>'+
         '<label>Sens du dégradé'+sel("bi-ang",[["180","Vers le bas"],["135","En diagonale"],["90","Vers la droite"],["45","Diagonale montante"]],String(x.angle||180))+'</label><label>Couleur du texte'+sel("bi-tx",[["auto","Automatique"],["perso","Choisie"]],x.texte?"perso":"auto")+'<span class="bi-c">'+coul("bi-txc",x.texte,"#12173a")+'</span></label>'+
         '<label>Style des boutons'+sel("bi-st",[["ombre","Ombre décalée"],["plein","Plein"],["contour","Contour"],["doux","Ombre douce"],["verre","Verre dépoli"]],x.style||"ombre")+'</label><label>Forme des boutons'+sel("bi-forme",[["arrondi","Arrondis"],["carre","Carrés"],["pilule","Pilules"]],x.forme||"arrondi")+'</label>'+
@@ -134,10 +134,10 @@
   // Aperçu en direct : la vraie page, rendue par assets/bio.js dans un cadre
   function apercu(){
     var f=$("#bi-ifr");if(!f)return;var d=lire();
-    var j={etat:"ok",pro:true,nom:d.nom||"votrenom",titre:d.titre||"Votre nom",bio:d.bio,photo:d.photo,theme:d.theme,perso:d.perso,
+    var j={etat:"ok",pro:PRO,nom:d.nom||"votrenom",titre:d.titre||"Votre nom",bio:d.bio,photo:d.photo,theme:d.theme,perso:d.perso,
       liens:d.liens.filter(function(l){return l.s?l.t:l.t||l.u}).map(function(l){return l.s?l:{e:l.e,i:l.i,t:l.t||l.u,u:/^https?:/i.test(l.u)?l.u:"https://"+(l.u||"exemple.fr")}}),
       reseaux:d.reseaux.map(function(r){return{k:r.k,u:/^(https?:|mailto:)/i.test(r.u)?r.u:"https://"+r.u}})};
-    var doc='<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet"><style>a{pointer-events:none}</style><script>window.HOP_BIO_APERCU=1<\/script><script src="/assets/bio.js?v=6"><\/script></head><body><script>HOP_BIO_RENDU('+JSON.stringify(j).replace(/</g,"\\u003c")+')<\/script>'+(PRO?"":'<div style="margin:0 auto 30px;width:260px;height:70px;border:2px dashed rgba(127,127,127,.5);border-radius:10px;display:flex;align-items:center;justify-content:center;font:13px system-ui;color:#888">Publicité (version gratuite)</div>')+'</body></html>';
+    var doc='<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet"><style>a{pointer-events:none}</style><script>window.HOP_BIO_APERCU=1<\/script><script src="/assets/bio.js?v=7"><\/script></head><body><script>HOP_BIO_RENDU('+JSON.stringify(j).replace(/</g,"\\u003c")+')<\/script></body></html>';
     f.srcdoc=doc;
   }
   function enregistrer(){

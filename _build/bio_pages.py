@@ -99,7 +99,7 @@ def page(p, v):
 </head>
 <body>
 <main><h1>{e(titre)}</h1>{f"<p>{e(p['bio'])}</p>" if p.get("bio") else ""}<ul>{liens}</ul></main>
-<script src="/assets/bio.js?v=6"></script>
+<script src="/assets/bio.js?v=7"></script>
 </body>
 </html>
 '''
