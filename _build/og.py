@@ -86,6 +86,16 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from guides import GUIDES as _G
 _SOUS = {
+    "comment-scanner-un-qr-code": "iPhone ou Android : l'appareil photo suffit.",
+    "transformer-un-lien-en-qr-code": "Collez le lien, téléchargez le QR code. Gratuit.",
+    "qr-code-carte-de-visite": "Quel lien, quelle taille, où le placer.",
+    "arnaque-qr-code": "Repérer les faux QR codes et se protéger.",
+    "qr-code-faire-part-mariage": "Réponses, liste et plan d'accès en un scan.",
+    "taille-minimale-qr-code": "La règle simple selon la distance de lecture.",
+    "qr-code-dynamique-gratuit": "La différence, et les pièges du gratuit.",
+    "qr-code-avec-logo": "Votre logo au centre, sans gêner la lecture.",
+    "qr-code-pdf": "Un menu, une brochure, un programme en un scan.",
+    "lire-un-qr-code-sur-pc": "Windows ou Mac, avec ou sans webcam.",
     "raccourcir-un-lien-amazon": "De 300 caractères à un lien propre en quelques secondes.",
     "creer-un-qr-code-gratuit": "Sans abonnement caché, pour une affiche, un menu ou une carte.",
     "alternative-francaise-a-bitly": "Comparatif honnête : gratuit, en français, liens vérifiés.",

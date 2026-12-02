@@ -506,6 +506,8 @@ page("/mentions-legales/", "Mentions légales et confidentialité : Hoplien", "M
 # Guides
 def page_guide(g):
     corps = g["corps"]
+    # Un guide programmé peut citer un guide pas encore publié : le lien devient du texte simple jusqu'à sa publication
+    corps = _re.sub(r'<a href="\{R\}guides/([a-z0-9-]+)/">(.*?)</a>', lambda m: m.group(0) if m.group(1) in GPAR else m.group(2), corps)
     sommaire = []
     def _h2(m):
         t = m.group(1); i = slugid(t); sommaire.append((i, _re.sub(r"<[^>]+>", "", t)))
