@@ -9,6 +9,18 @@ pages = []
 
 def esc(s): return s.replace("&", "&amp;").replace('"', "&quot;").replace("<", "&lt;")
 
+
+# 2 déc 2026 (Jeremy) : bannières Adsterra (468x60 sur ordinateur, 300x250 sur téléphone et dans les guides).
+# Jamais pour les comptes Pro (hop_pro), jamais sur l'aperçu de redirection ni la page de l'appli (promesse « sans pub »).
+def pub(guide=False):
+    k468, k300 = "d0c1f8c57928dac11d7b8e84f8536b5b", "e1f6acea8321bb5e5f8ec30ef004cfff"
+    return ('<div class="hop-pub" style="text-align:center;margin:22px auto;overflow:hidden;max-width:100%">'
+            '<p style="margin:0 0 4px;font-size:12px;color:#667">Publicité</p><script>(function(){var d=document.currentScript.parentNode;try{if(localStorage.getItem("hop_pro")){d.style.display="none";return}}catch(e){}'
+            + ('var g=1;' if guide else 'var g=innerWidth<520;')
+            + 'var k=g?"' + k300 + '":"' + k468 + '",w=g?300:468,h=g?250:60;'
+            'window.atOptions={key:k,format:"iframe",height:h,width:w,params:{}};'
+            'document.write(\'<script data-cfasync="false" src="https://bauval.org/22/\'+k+\'"><\\/script>\')})();</script></div>')
+
 def page(path, title, desc, body, robots="index,follow", schema=None, qr=False, sitemap=True):
     depth = path.strip("/").count("/") + 1 if path.strip("/") else 0
     R = "../" * depth
@@ -143,6 +155,7 @@ page("/", "Raccourcir un lien gratuitement avec Hoplien, outil français", "Racc
   <h1>Un lien trop long ? Hop<span class="slash">/</span> il est court.</h1>
   <p class="chapo">Collez votre lien, il devient court, propre et facile à partager. Gratuit, sans compte, fait en France.</p>
   {OUTIL}
+  {pub()}
   <p class="install"><a class="btn petit clair" id="installer" href="appli/">Installer l'appli (téléphone et PC)</a></p>
 </div>
 <section class="blanc">
@@ -512,6 +525,7 @@ def page_guide(g):
 <div class="wrap g-grille">
 <article class="g-corps">
 <nav class="g-som" aria-label="Sommaire"><p>Dans ce guide</p><ol>{som}</ol></nav>
+{pub(True)}
 {corps}
 {mat}
 <h2 id="questions">Questions fréquentes</h2>
