@@ -36,7 +36,7 @@
     var n=S&&S.clics?S.clics[i]||0:null;
     return '<li class="bi-l"><div class="bi-lc"><div class="bi-l1"><input class="bi-e" maxlength="4" placeholder="🙂" value="'+esc(l.e||"")+'" aria-label="Emoji (facultatif)"><input class="bi-t" maxlength="60" placeholder="Texte du bouton, ex : Ma boutique" value="'+esc(l.t)+'" aria-label="Texte du bouton"></div>'+
       '<input class="bi-u" type="url" inputmode="url" placeholder="https://..." value="'+esc(l.u||"")+'" aria-label="Adresse du lien">'+
-      '<label class="bi-av'+(PRO?"":" lk")+'"><input type="radio" name="bi-avant" class="bi-ra"'+(PRO?"":" disabled")+'> Mettre en avant'+(PRO?"":" 🔒")+'</label>'+
+      '<label class="bi-mav'+(PRO?"":" lk")+'"><input type="radio" name="bi-avant" class="bi-ra"'+(PRO?"":" disabled")+'> Mettre en avant'+(PRO?"":" 🔒")+'</label>'+
       (n!==null&&P&&l.u?'<span class="bi-n">'+n+' clic'+(n>1?"s":"")+' sur 30 jours</span>':"")+'</div>'+boutons()+'</li>';
   }
   function boutons(){return '<div class="bi-la"><button type="button" class="bi-h" aria-label="Monter">↑</button><button type="button" class="bi-b" aria-label="Descendre">↓</button><button type="button" class="bi-x" aria-label="Retirer">✕</button></div>'}
