@@ -13,13 +13,12 @@ def esc(s): return s.replace("&", "&amp;").replace('"', "&quot;").replace("<", "
 # 2 déc 2026 (Jeremy) : bannières Adsterra (468x60 sur ordinateur, 300x250 sur téléphone et dans les guides).
 # Jamais pour les comptes Pro (hop_pro), jamais sur l'aperçu de redirection ni la page de l'appli (promesse « sans pub »).
 def pub(guide=False):
-    k468, k300 = "d0c1f8c57928dac11d7b8e84f8536b5b", "e1f6acea8321bb5e5f8ec30ef004cfff"
-    return ('<div class="hop-pub" style="text-align:center;margin:22px auto;overflow:hidden;max-width:100%">'
-            '<p style="margin:0 0 4px;font-size:12px;color:#667">Publicité</p><script>(function(){var d=document.currentScript.parentNode;try{if(localStorage.getItem("hop_pro")){d.style.display="none";return}}catch(e){}'
-            + ('var g=1;' if guide else 'var g=innerWidth<520;')
-            + 'var k=g?"' + k300 + '":"' + k468 + '",w=g?300:468,h=g?250:60;'
-            'window.atOptions={key:k,format:"iframe",height:h,width:w,params:{}};'
-            'document.write(\'<script data-cfasync="false" src="https://bauval.org/22/\'+k+\'"><\\/script>\')})();</script></div>')
+    # Code Adsterra tel quel (300x250, s'adapte à tous les écrans). Caché pour les comptes Pro.
+    return ('<div class="hop-pub" style="text-align:center;margin:22px auto">'
+            '<p style="margin:0 0 4px;font-size:12px;color:#667">Publicité</p>'
+            '<script>try{if(localStorage.getItem("hop_pro"))document.currentScript.parentNode.style.display="none"}catch(e){}</script>'
+            '<script type="text/javascript">atOptions = {\'key\' : \'e1f6acea8321bb5e5f8ec30ef004cfff\',\'format\' : \'iframe\',\'height\' : 250,\'width\' : 300,\'params\' : {}};</script>'
+            '<script data-cfasync="false" src="https://bauval.org/22/e1f6acea8321bb5e5f8ec30ef004cfff"></script></div>')
 
 def page(path, title, desc, body, robots="index,follow", schema=None, qr=False, sitemap=True):
     depth = path.strip("/").count("/") + 1 if path.strip("/") else 0
