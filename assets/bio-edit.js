@@ -4,8 +4,8 @@
 (function(){
   var API="https://txvrlvcxfnylnrpdrxtt.supabase.co/functions/v1/hop";
   var Z=document.getElementById("tb-bio"),V=document.getElementById("v-moi");if(!Z||!V)return;
-  var GRATUITS={bleu:1,nuit:1,noir:1};
-  var THEMES=[["bleu","Hoplien","#EDF1FF","#2F4BFF"],["nuit","Nuit","#12173A","#8FA2FF"],["noir","Noir","#000000","#FFFFFF"],["sable","Sable","#F3EBDD","#B4572E"],["menthe","Menthe","#DDF3EA","#1E8A5E"],["rose","Rose","#FCE4EC","#D63A7A"]];
+  var GRATUITS={bleu:1,nuit:1,noir:1,blanc:1};
+  var THEMES=[["bleu","Hoplien","#EDF1FF","#2F4BFF"],["nuit","Nuit","#12173A","#8FA2FF"],["noir","Noir","#000000","#FFFFFF"],["blanc","Blanc","#FFFFFF","#111111"],["sable","Sable","#F3EBDD","#B4572E"],["menthe","Menthe","#DDF3EA","#1E8A5E"],["rose","Rose","#FCE4EC","#D63A7A"],["lavande","Lavande","#E9E3FF","#7B61FF"],["citron","Citron","#FFF6B8","#2B2A10"],["papier","Papier","#F7F3EA","#2A2620"],["foret","Forêt","#1F3B2D","#C9B458"],["coucher","Coucher de soleil","linear-gradient(170deg,#FF9A62,#D8456B)","#FFE3C2"],["ocean","Océan","linear-gradient(160deg,#0E5E8C,#16B3A8)","#7FE3E0"],["bonbon","Bonbon","linear-gradient(150deg,#FF8FD0,#8A6CFF)","#FFFFFF"],["aurore","Aurore","linear-gradient(135deg,#2BC0A0,#6A5BE2)","#FFFFFF"],["minuit","Minuit","linear-gradient(200deg,#0B1026,#2A1B5C)","#6EE7FF"]];
   var RS=[["instagram","Instagram","Pseudo ou lien"],["tiktok","TikTok","Pseudo ou lien"],["youtube","YouTube","Nom de chaîne ou lien"],["facebook","Facebook","Lien de la page"],["x","X (Twitter)","Pseudo ou lien"],["linkedin","LinkedIn","Lien du profil"],["whatsapp","WhatsApp","Numéro, ex : 0612345678"],["snapchat","Snapchat","Pseudo"],["pinterest","Pinterest","Pseudo ou lien"],["twitch","Twitch","Pseudo"],["spotify","Spotify","Lien Spotify"],["threads","Threads","Pseudo"],["telegram","Telegram","Pseudo ou lien"],["discord","Discord","Lien d'invitation"],["github","GitHub","Pseudo"],["bluesky","Bluesky","Pseudo, ex : nom.bsky.social"],["email","E-mail","vous@exemple.fr"],["site","Site web","https://..."]];
   var BASE={instagram:"https://instagram.com/",tiktok:"https://www.tiktok.com/@",youtube:"https://www.youtube.com/@",facebook:"https://facebook.com/",x:"https://x.com/",linkedin:"https://www.linkedin.com/in/",snapchat:"https://www.snapchat.com/add/",pinterest:"https://pinterest.com/",twitch:"https://twitch.tv/",threads:"https://www.threads.net/@",telegram:"https://t.me/",github:"https://github.com/",bluesky:"https://bsky.app/profile/"};
   var P=null,S=null,charge=false,PRO=false,minuteur=null,PAGES=[],STATS={},MAX=1;
@@ -37,7 +37,10 @@
     return '<li class="bi-l" data-img="'+esc(l.i||"")+'"><div class="bi-lc"><div class="bi-l1"><input class="bi-e" maxlength="4" placeholder="🙂" value="'+esc(l.e||"")+'" aria-label="Emoji (facultatif)"><input class="bi-t" maxlength="60" placeholder="Texte du bouton, ex : Ma boutique" value="'+esc(l.t)+'" aria-label="Texte du bouton"></div>'+
       '<input class="bi-u" type="url" inputmode="url" placeholder="https://..." value="'+esc(l.u||"")+'" aria-label="Adresse du lien">'+
       '<div class="bi-img"><span class="bi-ith"></span><label class="bi-ib">Image<input type="file" accept="image/*" class="cache-v bi-if"></label><button type="button" class="bi-ia">Logo du site</button><button type="button" class="bi-ix">Sans image</button></div>'+
-      '<label class="bi-mav'+(PRO?"":" lk")+'"><input type="radio" name="bi-avant" class="bi-ra"'+(PRO?"":" disabled")+'> Mettre en avant'+(PRO?"":" 🔒")+'</label>'+
+      '<div class="bi-opts"><label class="bi-mav'+(PRO?"":" lk")+'"><input type="radio" name="bi-avant" class="bi-ra"'+(PRO?"":" disabled")+'> Mettre en avant'+(PRO?"":" 🔒")+'</label>'+
+      '<label class="bi-mav"><input type="checkbox" class="bi-hid"'+(l.h?" checked":"")+'> Masquer</label>'+
+      '<label class="bi-mav'+(PRO?"":" lk")+'" title="Pour un lien YouTube ou Spotify"><input type="checkbox" class="bi-vid"'+(l.v?" checked":"")+(PRO?"":" disabled")+'> Lecteur vidéo ou musique dans la page'+(PRO?"":" 🔒")+'</label></div>'+
+      '<div class="bi-dates'+(PRO?"":" lk")+'"><span>Visible'+(PRO?"":" 🔒")+'</span><label>du <input type="date" class="bi-d1" value="'+esc(l.d1||"")+'"'+(PRO?"":" disabled")+'></label><label>au <input type="date" class="bi-d2" value="'+esc(l.d2||"")+'"'+(PRO?"":" disabled")+'></label></div>'+
       (n!==null&&P&&l.u?'<span class="bi-n">'+n+' clic'+(n>1?"s":"")+' sur 30 jours</span>':"")+'</div>'+boutons()+'</li>';
   }
   function boutons(){return '<div class="bi-la"><button type="button" class="bi-h" aria-label="Monter">↑</button><button type="button" class="bi-b" aria-label="Descendre">↓</button><button type="button" class="bi-x" aria-label="Retirer">✕</button></div>'}
@@ -59,7 +62,7 @@
   }
   function editeur(){
     var p=P||{nom:"",titre:"",bio:"",photo:null,theme:"bleu",liens:[{t:"",u:""}],reseaux:[],perso:{}};
-    var x=p.perso||{};Z.dataset.photo=p.photo||"";
+    var x=p.perso||{};Z.dataset.photo=p.photo||"";Z.dataset.fimg=x.fond_img||"";
     var url=P?"hoplien.fr/@"+P.nom:"";
     Z.innerHTML=barre()+'<div class="bi-tete"><div><h2>'+(P?'Ma page lien en bio':PAGES.length?'Nouvelle page':'Ma page lien en bio')+'</h2><p>Tous vos liens sur une seule page, à mettre dans votre bio Instagram, TikTok ou LinkedIn. '+(PRO?"Sans mention Hoplien, avec toute la personnalisation Pro.":'Gratuite, avec un bouton « Créez votre page » de Hoplien en bas. <a href="/pro/?src=bio">Sans ce bouton, plusieurs pages et bien plus personnalisable avec Hoplien Pro, 0,99 € pour 1 an jusqu\'au 31 décembre</a>.')+'</p></div>'+
       (P?'<div class="bi-adr"><a href="https://'+url+'" target="_blank" rel="noopener">'+esc(url)+'</a><button class="btn petit" type="button" id="bi-cp">Copier</button></div>':"")+'</div>'+
@@ -75,21 +78,37 @@
       '<details class="bi-bloc" open><summary>Réseaux sociaux</summary><p class="bi-aide">Des icônes cliquables sous votre nom.</p><ul class="bi-rs">'+(p.reseaux||[]).map(ligneRs).join("")+'</ul><button type="button" class="btn clair petit" id="bi-rplus">Ajouter un réseau</button>'+
         '<label>Position des icônes'+cadenas()+sel("bi-rp",[["haut","Sous le nom"],["bas","En bas de la page"]],x.reseaux_pos||"haut")+'</label></details>'+
       '<details class="bi-bloc" open><summary>Liens</summary><ul class="bi-ls">'+p.liens.map(ligneLien).join("")+'</ul><div class="bi-act2"><button type="button" class="btn clair petit" id="bi-plus">Ajouter un lien</button><button type="button" class="btn clair petit" id="bi-splus">Ajouter un titre de section</button></div>'+
-        '<label>Effet sur le lien mis en avant'+cadenas()+sel("bi-anim",[["pulse","Il pulse doucement"],["brille","Un reflet passe dessus"],["aucune","Aucun effet"]],x.animation||"pulse")+'</label></details>'+
+        '<label>Effet sur le lien mis en avant'+cadenas()+sel("bi-anim",[["pulse","Il pulse doucement"],["brille","Un reflet passe dessus"],["secoue","Il se secoue"],["rebond","Il rebondit"],["aucune","Aucun effet"]],x.animation||"pulse")+'</label></details>'+
       '<details class="bi-bloc" open><summary>Apparence</summary>'+
         '<fieldset class="bi-th"><legend>Thème</legend>'+THEMES.map(function(t){var lk=!PRO&&!GRATUITS[t[0]];return '<label title="'+t[1]+'"'+(lk?' class="lk"':'')+'><input type="radio" name="bi-th" value="'+t[0]+'"'+(lk?' disabled':'')+(p.theme===t[0]?" checked":"")+'><span style="background:'+t[2]+';border-color:'+t[3]+'"><i style="background:'+t[3]+'"></i></span>'+t[1]+(lk?' 🔒':'')+'</label>'}).join("")+'</fieldset>'+
         '<div class="bi-pp'+(PRO?"":" lk")+'"><p class="bi-ppt">Personnalisation Pro'+(PRO?"":' 🔒')+'</p>'+(PRO?'<p class="bi-aide">Vos réglages remplacent les couleurs du thème.</p>':'<p class="bi-aide">Fond en dégradé, vos propres couleurs, 5 styles de boutons, 6 polices, jusqu\'à 10 pages et pas de bouton Hoplien en bas. <a href="/pro/?src=bio-perso">Passer à Pro pour 0,99 € (1 an, offre jusqu\'au 31 décembre)</a></p>')+
-        '<div class="bi-g2"><label>Fond'+sel("bi-ft",[["theme","Celui du thème"],["uni","Couleur unie"],["degrade","Dégradé"]],x.fond?(x.fond_type||"uni"):"theme")+'</label><label>Couleurs du fond<span class="bi-c">'+coul("bi-f1",x.fond,"#2f4bff")+coul("bi-f2",x.fond2,"#8fa2ff")+'</span></label>'+
-        '<label>Sens du dégradé'+sel("bi-ang",[["180","Vers le bas"],["135","En diagonale"],["90","Vers la droite"],["45","Diagonale montante"]],String(x.angle||180))+'</label><label>Couleur du texte'+sel("bi-tx",[["auto","Automatique"],["perso","Choisie"]],x.texte?"perso":"auto")+'<span class="bi-c">'+coul("bi-txc",x.texte,"#12173a")+'</span></label>'+
-        '<label>Style des boutons'+sel("bi-st",[["ombre","Ombre décalée"],["plein","Plein"],["contour","Contour"],["doux","Ombre douce"],["verre","Verre dépoli"]],x.style||"ombre")+'</label><label>Forme des boutons'+sel("bi-forme",[["arrondi","Arrondis"],["carre","Carrés"],["pilule","Pilules"]],x.forme||"arrondi")+'</label>'+
+        '<div class="bi-g2">'+
+        '<label>Mise en page'+sel("bi-lay",[["classique","Classique, photo au centre"],["banniere","Bannière en haut"],["gauche","Photo à gauche du nom"]],x.layout||"classique")+'</label>'+
+        '<label>Disposition des liens'+sel("bi-ll",[["liste","Liste"],["grille","Grille de 2 colonnes"]],x.liens_layout||"liste")+'</label>'+
+        '<label>Fond'+sel("bi-ft",[["theme","Celui du thème"],["uni","Couleur unie"],["degrade","Dégradé"],["motif","Motif"],["image","Image"]],x.fond_type&&(x.fond||x.fond_type==="image")?x.fond_type:"theme")+'</label>'+
+        '<label>Couleurs du fond<span class="bi-c">'+coul("bi-f1",x.fond,"#2f4bff")+coul("bi-f2",x.fond2,"#8fa2ff")+'</span></label>'+
+        '<label>Sens du dégradé'+sel("bi-ang",[["180","Vers le bas"],["135","En diagonale"],["90","Vers la droite"],["45","Diagonale montante"],["0","Vers le haut"]],String(x.angle==null?180:x.angle))+'</label>'+
+        '<label>Motif'+sel("bi-motif",[["points","Points"],["grille","Grille"],["diagonales","Rayures"],["vagues","Vagues"],["confettis","Confettis"]],x.motif||"points")+'</label>'+
+        '<label>Image de fond<span class="bi-c"><span class="bi-fim" id="bi-fim"></span><label class="bi-ib">Choisir<input type="file" accept="image/*" id="bi-fif" class="cache-v"'+(PRO?"":" disabled")+'></label></span></label>'+
+        '<label>Assombrir l\'image <output id="bi-vo">'+(x.voile==null?35:x.voile)+' %</output><input type="range" id="bi-voile" min="0" max="80" step="5" value="'+(x.voile==null?35:x.voile)+'"'+(PRO?"":" disabled")+'></label>'+
+        '<label>Couleur du texte'+sel("bi-tx",[["auto","Automatique"],["perso","Choisie"]],x.texte?"perso":"auto")+'<span class="bi-c">'+coul("bi-txc",x.texte,"#12173a")+'</span></label>'+
+        '<label>Taille du texte'+sel("bi-ts",[["petit","Petite"],["normal","Normale"],["grand","Grande"]],x.taille_texte||"normal")+'</label>'+
+        '<label>Style des boutons'+sel("bi-st",[["ombre","Ombre décalée"],["plein","Plein"],["contour","Contour"],["doux","Ombre douce"],["verre","Verre dépoli"],["neon","Néon"],["minimal","Souligné"]],x.style||"ombre")+'</label>'+
+        '<label>Forme des boutons'+sel("bi-forme",[["arrondi","Arrondis"],["carre","Carrés"],["pilule","Pilules"]],x.forme||"arrondi")+'</label>'+
         '<label>Couleur des boutons'+sel("bi-bo",[["theme","Celle du thème"],["perso","Choisie"]],x.bouton?"perso":"theme")+'<span class="bi-c">'+coul("bi-bc",x.bouton,"#ffffff")+coul("bi-btc",x.bouton_texte,"#12173a")+'</span><small>Fond, puis texte</small></label>'+
-        '<label>Police'+sel("bi-police",[["moderne","Moderne"],["classique","Classique (élégante)"],["ronde","Ronde (douce)"],["machine","Machine à écrire"],["manuscrite","Manuscrite"],["affiche","Affiche (titres en capitales)"]],x.police||"moderne")+'</label></div></div>'+
+        '<label>Couleur de l\'ombre et du contour<span class="bi-c">'+coul("bi-om",x.ombre,"#12173a")+'</span></label>'+
+        '<label>Police'+sel("bi-police",[["moderne","Moderne"],["geometrique","Géométrique"],["douce","Douce"],["ronde","Ronde"],["classique","Classique"],["elegante","Élégante"],["magazine","Magazine"],["machine","Machine à écrire"],["manuscrite","Manuscrite"],["affiche","Affiche"],["impact","Impact"],["retro","Rétro"]],x.police||"moderne")+'</label>'+
+        '</div></div>'+
+        '<div class="bi-pp'+(PRO?"":" lk")+'"><p class="bi-ppt">Référencement et partage'+(PRO?"":' 🔒')+'</p><p class="bi-aide">Le titre et la description affichés par Google et dans les aperçus.</p>'+
+        '<label>Titre de la page<input id="bi-seot" maxlength="70" placeholder="Ex : Atelier Lucie, bijoux faits main" value="'+esc(x.seo_titre||"")+'"'+(PRO?"":" disabled")+'></label>'+
+        '<label>Description<textarea id="bi-seod" maxlength="170" rows="2"'+(PRO?"":" disabled")+'>'+esc(x.seo_desc||"")+'</textarea></label></div>'+
       '</details>'+
       '<div class="bi-act"><button type="button" class="btn" id="bi-ok">'+(P?"Enregistrer":"Créer ma page")+'</button>'+(P?'<button type="button" class="lien-btn" id="bi-sup">Supprimer ma page</button>':"")+'</div><p class="bi-msg" role="status"></p>'+
       '</div><div class="bi-apercu"><p class="bi-at">Aperçu</p><div class="bi-tel"><iframe id="bi-ifr" title="Aperçu de votre page"></iframe></div></div></div>';
     if(PRO&&typeof x.en_avant==="number")Z.querySelectorAll(".bi-l").forEach(function(li,i){if(i===x.en_avant){var r=li.querySelector(".bi-ra");if(r)r.checked=true}});
-    avatar();vignettes();brancher();apercu();
+    if(x.ombre)$("#bi-om").dataset.on="1";fondImg();avatar();vignettes();brancher();apercu();
   }
+  function fondImg(){var t=$("#bi-fim");if(t)t.innerHTML=Z.dataset.fimg?'<img src="'+Z.dataset.fimg+'" alt="">':""}
   function vignettes(){Z.querySelectorAll(".bi-l:not(.bi-sec)").forEach(function(li){var t=li.querySelector(".bi-ith"),v=li.dataset.img,u=li.querySelector(".bi-u").value;if(!t)return;var src=v==="auto"?(function(){try{return"https://www.google.com/s2/favicons?sz=64&domain="+new URL(/^https?:/i.test(u)?u:"https://"+u).hostname}catch(e){return""}})():v;t.innerHTML=src?'<img src="'+src+'" alt="">':"";li.querySelector(".bi-ix").style.display=v?"":"none"})}
   var branche=false;
   function brancher(){
@@ -110,23 +129,29 @@
       if(b.classList.contains("bi-x"))li.remove();else if(b.classList.contains("bi-h")&&li.previousElementSibling)li.parentNode.insertBefore(li,li.previousElementSibling);else if(b.classList.contains("bi-b")&&li.nextElementSibling)li.parentNode.insertBefore(li.nextElementSibling,li);else return;apercu()});
     Z.addEventListener("input",function(e){var id=e.target.id;
       if((id==="bi-f1"||id==="bi-f2")&&$("#bi-ft").value==="theme")$("#bi-ft").value=id==="bi-f2"?"degrade":"uni";
-      if(id==="bi-txc")$("#bi-tx").value="perso";if(id==="bi-bc"||id==="bi-btc")$("#bi-bo").value="perso";
+      if(id==="bi-txc")$("#bi-tx").value="perso";if(id==="bi-om")e.target.dataset.on="1";if(id==="bi-voile")$("#bi-vo").textContent=e.target.value+" %";if(id==="bi-bc"||id==="bi-btc")$("#bi-bo").value="perso";
       clearTimeout(minuteur);minuteur=setTimeout(apercu,250)});
-    Z.addEventListener("change",function(e){if(e.target.classList.contains("bi-if")){var li=e.target.closest(".bi-l"),f=e.target.files&&e.target.files[0];if(f){var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var c=document.createElement("canvas"),s=96,w=im.width,h=im.height,m=Math.min(w,h);c.width=c.height=s;var g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,s,s);g.drawImage(im,(w-m)/2,(h-m)/2,m,m,0,0,s,s);li.dataset.img=c.toDataURL("image/jpeg",.82);vignettes();apercu()};im.src=r.result};r.readAsDataURL(f)}return}if(e.target.classList.contains("bi-rk")){var ph=(RS.filter(function(x){return x[0]===e.target.value})[0]||RS[0])[2];e.target.nextElementSibling.placeholder=ph}apercu()});
+    Z.addEventListener("change",function(e){if(e.target.id==="bi-fif"){var ff=e.target.files&&e.target.files[0];if(ff){var rr=new FileReader();rr.onload=function(){var im=new Image();im.onload=function(){var c=document.createElement("canvas"),W=720,H=Math.round(W*im.height/im.width);if(H>1280)H=1280;c.width=W;c.height=H;c.getContext("2d").drawImage(im,0,0,W,H);var q=.8,d=c.toDataURL("image/jpeg",q);while(d.length>250000&&q>.35){q-=.1;d=c.toDataURL("image/jpeg",q)}Z.dataset.fimg=d;$("#bi-ft").value="image";fondImg();apercu()};im.src=rr.result};rr.readAsDataURL(ff)}return}
+      if(e.target.classList.contains("bi-if")){var li=e.target.closest(".bi-l"),f=e.target.files&&e.target.files[0];if(f){var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var c=document.createElement("canvas"),s=96,w=im.width,h=im.height,m=Math.min(w,h);c.width=c.height=s;var g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,s,s);g.drawImage(im,(w-m)/2,(h-m)/2,m,m,0,0,s,s);li.dataset.img=c.toDataURL("image/jpeg",.82);vignettes();apercu()};im.src=r.result};r.readAsDataURL(f)}return}if(e.target.classList.contains("bi-rk")){var ph=(RS.filter(function(x){return x[0]===e.target.value})[0]||RS[0])[2];e.target.nextElementSibling.placeholder=ph}apercu()});
   }
   function avatar(){var a=$("#bi-avt"),ph=Z.dataset.photo;if(!a)return;a.innerHTML=ph?'<img src="'+ph+'" alt="">':"";$("#bi-phx").style.display=ph?"":"none"}
   function lire(){
     var liens=[],avant=-1;
     Z.querySelectorAll(".bi-l").forEach(function(li,i){
       if(li.classList.contains("bi-sec"))liens.push({s:1,t:li.querySelector(".bi-t").value.trim()});
-      else{liens.push({e:li.querySelector(".bi-e").value.trim(),t:li.querySelector(".bi-t").value.trim(),u:li.querySelector(".bi-u").value.trim(),i:li.dataset.img||undefined});if(li.querySelector(".bi-ra").checked)avant=i}});
+      else{liens.push({e:li.querySelector(".bi-e").value.trim(),t:li.querySelector(".bi-t").value.trim(),u:li.querySelector(".bi-u").value.trim(),i:li.dataset.img||undefined,h:li.querySelector(".bi-hid").checked?1:undefined,v:li.querySelector(".bi-vid").checked?1:undefined,d1:li.querySelector(".bi-d1").value||undefined,d2:li.querySelector(".bi-d2").value||undefined});if(li.querySelector(".bi-ra").checked)avant=i}});
     var reseaux=[];Z.querySelectorAll(".bi-r").forEach(function(li){var k=li.querySelector(".bi-rk").value,u=versUrl(k,li.querySelector(".bi-ru").value);if(u)reseaux.push({k:k,u:k==="email"?"mailto:"+u:u})});
     var th=Z.querySelector('input[name="bi-th"]:checked'),perso={};
     if(PRO){
-      var ft=$("#bi-ft").value;if(ft!=="theme"){perso.fond_type=ft;perso.fond=$("#bi-f1").value;if(ft==="degrade"){perso.fond2=$("#bi-f2").value;perso.angle=+$("#bi-ang").value}}
+      var ft=$("#bi-ft").value;
+      if(ft==="uni"||ft==="degrade"||ft==="motif"){perso.fond_type=ft;perso.fond=$("#bi-f1").value;if(ft==="degrade"){perso.fond2=$("#bi-f2").value;perso.angle=+$("#bi-ang").value}if(ft==="motif")perso.motif=$("#bi-motif").value}
+      if(ft==="image"&&Z.dataset.fimg){perso.fond_type="image";perso.fond_img=Z.dataset.fimg;perso.voile=+$("#bi-voile").value}
       if($("#bi-tx").value==="perso")perso.texte=$("#bi-txc").value;
       if($("#bi-bo").value==="perso"){perso.bouton=$("#bi-bc").value;perso.bouton_texte=$("#bi-btc").value}
+      if($("#bi-om").dataset.on)perso.ombre=$("#bi-om").value;
       perso.style=$("#bi-st").value;perso.forme=$("#bi-forme").value;perso.police=$("#bi-police").value;perso.photo_forme=$("#bi-pf").value;perso.photo_taille=$("#bi-pt").value;perso.reseaux_pos=$("#bi-rp").value;perso.animation=$("#bi-anim").value;
+      perso.layout=$("#bi-lay").value;perso.liens_layout=$("#bi-ll").value;perso.taille_texte=$("#bi-ts").value;
+      if($("#bi-seot").value.trim())perso.seo_titre=$("#bi-seot").value.trim();if($("#bi-seod").value.trim())perso.seo_desc=$("#bi-seod").value.trim();
       if(avant>=0)perso.en_avant=avant;
     }
     return{nom:$("#bi-nom").value.trim().toLowerCase().replace(/^@/,""),titre:$("#bi-titre").value.trim(),bio:$("#bi-bio").value.trim(),photo:Z.dataset.photo||null,theme:th?th.value:"bleu",liens:liens,reseaux:reseaux,perso:perso};
@@ -135,9 +160,9 @@
   function apercu(){
     var f=$("#bi-ifr");if(!f)return;var d=lire();
     var j={etat:"ok",pro:PRO,nom:d.nom||"votrenom",titre:d.titre||"Votre nom",bio:d.bio,photo:d.photo,theme:d.theme,perso:d.perso,
-      liens:d.liens.filter(function(l){return l.s?l.t:l.t||l.u}).map(function(l){return l.s?l:{e:l.e,i:l.i,t:l.t||l.u,u:/^https?:/i.test(l.u)?l.u:"https://"+(l.u||"exemple.fr")}}),
+      liens:d.liens.filter(function(l){return l.s?l.t:l.t||l.u}).map(function(l){return l.s?l:{e:l.e,i:l.i,h:l.h,v:l.v,d1:l.d1,d2:l.d2,t:l.t||l.u,u:/^https?:/i.test(l.u)?l.u:"https://"+(l.u||"exemple.fr")}}),
       reseaux:d.reseaux.map(function(r){return{k:r.k,u:/^(https?:|mailto:)/i.test(r.u)?r.u:"https://"+r.u}})};
-    var doc='<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet"><style>a{pointer-events:none}</style><script>window.HOP_BIO_APERCU=1<\/script><script src="/assets/bio.js?v=7"><\/script></head><body><script>HOP_BIO_RENDU('+JSON.stringify(j).replace(/</g,"\\u003c")+')<\/script></body></html>';
+    var doc='<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet"><style>a{pointer-events:none}</style><script>window.HOP_BIO_APERCU=1<\/script><script src="/assets/bio.js?v=8"><\/script></head><body><script>HOP_BIO_RENDU('+JSON.stringify(j).replace(/</g,"\\u003c")+')<\/script></body></html>';
     f.srcdoc=doc;
   }
   function enregistrer(){

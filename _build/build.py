@@ -50,7 +50,7 @@ def page(path, title, desc, body, robots="index,follow", schema=None, qr=False, 
 {ICON}
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/icon-32.png"><link rel="apple-touch-icon" href="/assets/icon-180.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#2F4BFF">
 {FONTS}
-<link rel="stylesheet" href="{R}assets/hop.css?v=29">
+<link rel="stylesheet" href="{R}assets/hop.css?v=30">
 {sch}
 </head>
 <body>
@@ -129,7 +129,7 @@ FAQ = [
  ("Faut-il créer un compte ?", "Non, pas pour raccourcir un lien. Le compte, gratuit et sans mot de passe, sert à choisir un nom personnalisé (hoplien.fr/soldes-noel), à retrouver tous vos liens et à voir combien de personnes ont cliqué, jour par jour."),
  ("Comment choisir le nom de mon lien ?", "Connectez-vous à votre compte gratuit, puis remplissez la case Nom personnalisé sous le lien à raccourcir. Lettres, chiffres et tirets, de 3 à 40 caractères. Si le nom est déjà pris, essayez une variante."),
  ("Mes liens courts expirent-ils ?", "Non. Un lien créé reste actif, sauf s'il mène vers un site dangereux ou s'il est signalé comme une arnaque."),
- ("Que voient les personnes qui cliquent ?", "Une page Hoplien de 5 secondes qui montre le site de destination, pour vérifier qu'il n'y a pas d'arnaque. Aucune pub, et un bouton « Y aller maintenant » pour passer tout de suite."),
+ ("Que voient les personnes qui cliquent ?", "Une page Hoplien de 10 secondes qui montre le site de destination, pour vérifier qu'il n'y a pas d'arnaque. Aucune pub, et un bouton « Y aller maintenant » pour passer tout de suite."),
  ("Je peux créer un QR code avec mon lien ?", "Oui, en un clic après avoir raccourci votre lien, puis vous le téléchargez en image pour l'imprimer."),
  ("Puis-je raccourcir un lien depuis ChatGPT ou Claude ?", "Oui. Ajoutez le connecteur Hoplien à votre IA (Claude, ChatGPT, Le Chat) et demandez simplement « raccourcis ce lien ». Les étapes sont sur hoplien.fr/ia/."),
  ("Un problème, une question ?", "Écrivez-nous à contact@hoplien.fr, nous répondons rapidement."),
@@ -165,7 +165,6 @@ page("/", "Raccourcir un lien gratuitement avec Hoplien, outil français", "Racc
   <h1>Un lien trop long ? Hop<span class="slash">/</span> il est court.</h1>
   <p class="chapo">Collez votre lien, il devient court, propre et facile à partager. Gratuit, sans compte, fait en France.</p>
   {OUTIL}
-  {pub468()}
   <p class="install"><a class="btn petit clair" id="installer" href="appli/">Installer l'appli (téléphone et PC)</a></p>
 </div>
 <section class="lb-promo"><div class="wrap"><a href="lien-en-bio/"><span class="lb-new">Nouveau</span><b>Votre page lien en bio, gratuite</b><span>Tous vos liens et réseaux sur hoplien.fr/@vous, pour Instagram et TikTok.</span><i aria-hidden="true">Créer ma page</i></a></div></section>
@@ -174,7 +173,7 @@ page("/", "Raccourcir un lien gratuitement avec Hoplien, outil français", "Racc
     <h2>Simple, propre, sans mauvaise surprise.</h2>
     <p class="sous">Un raccourcisseur qui fait une seule chose, et la fait bien.</p>
     <div class="trois">
-      <div><h3>Un aperçu qui rassure</h3><p>Avant d'arriver, vos visiteurs voient pendant 5 secondes où mène le lien. Jamais de pub, et un bouton pour y aller tout de suite.</p></div>
+      <div><h3>Un aperçu qui rassure</h3><p>Avant d'arriver, vos visiteurs voient pendant 10 secondes où mène le lien. Jamais de pub, et un bouton pour y aller tout de suite.</p></div>
       <div><h3>Un QR code offert</h3><p>Chaque lien court a son QR code, à télécharger et imprimer sur une affiche, un menu ou une carte.</p></div>
       <div><h3>Un compte gratuit</h3><p>Sans mot de passe : choisissez le nom de vos liens (hoplien.fr/soldes-noel) et voyez combien de personnes cliquent, jour par jour.</p></div>
     </div>
@@ -285,7 +284,7 @@ page("/compte/", "Mon compte Hoplien : mes liens courts et leurs clics", "Retrou
       <button class="btn rouge" id="sup-compte" type="button">Supprimer définitivement mon compte</button>
     </details>
   </div>
-  <script src="/assets/bio-edit.js?v=10" defer></script>
+  <script src="/assets/bio-edit.js?v=11" defer></script>
   <div class="qr-modal cache" id="st-m" role="dialog" aria-modal="true" aria-label="Statistiques du lien"><div class="st-boite"><div class="st-tete"><h2 id="st-t"></h2><button class="btn clair petit" id="st-x" type="button">Fermer</button></div><div id="st-c"></div></div></div>
   <div class="qr-modal cache" id="qr-m" role="dialog" aria-modal="true" aria-label="QR code du lien">
     <div class="qr-boite"><p class="qr-titre" id="qr-t"></p><canvas id="qr-cv" width="240" height="240"></canvas><div class="qr-act"><button class="btn" id="qr-dl" type="button">Télécharger</button><button class="btn clair" id="qr-x" type="button">Fermer</button></div></div>
@@ -300,7 +299,7 @@ page("/pro/", "Hoplien Pro : liens courts pour les professionnels", "Redirection
 </div></div>
 <div class="wrap g-index">
 <div class="gcartes">
-<div class="gcarte" style="padding:20px"><span class="gc-t" style="padding:0">Redirection directe</span><span class="gc-d" style="padding:0">Vos visiteurs arrivent tout de suite sur votre page, sans aperçu de 5 secondes.</span></div>
+<div class="gcarte" style="padding:20px"><span class="gc-t" style="padding:0">Redirection directe</span><span class="gc-d" style="padding:0">Vos visiteurs arrivent tout de suite sur votre page, sans aperçu de 10 secondes.</span></div>
 <div class="gcarte" style="padding:20px"><span class="gc-t" style="padding:0">Liens modifiables <small>(bientôt)</small></span><span class="gc-d" style="padding:0">Changez la destination sans changer le lien ni réimprimer le QR code.</span></div>
 <div class="gcarte" style="padding:20px"><span class="gc-t" style="padding:0">QR codes à votre logo</span><span class="gc-d" style="padding:0">Votre logo au centre du QR code, prêt à imprimer.</span></div>
 <div class="gcarte" style="padding:20px"><span class="gc-t" style="padding:0">Votre propre domaine <small>(bientôt)</small></span><span class="gc-d" style="padding:0">Des liens à votre nom, comme go.votresite.fr/promo, au lieu de hoplien.fr.</span></div>
@@ -663,7 +662,7 @@ Allow: /
 Sitemap: https://hoplien.fr/sitemap.xml
 """
 open(os.path.join(ROOT, "robots.txt"), "w").write(ROBOTS)
-LLMS = "# Hoplien\n\n> Hoplien (hoplien.fr) est un raccourcisseur de liens français, gratuit et sans inscription. Il transforme un long lien en lien court (hoplien.fr/ab3k9), crée un QR code téléchargeable, affiche un aperçu de 5 secondes sans pub qui montre la destination avant la redirection, et vérifie chaque lien contre les arnaques.\n\n## Fonctions\n\n- Raccourcir un lien gratuitement, sans compte : collez le lien sur https://hoplien.fr/\n- QR code gratuit, sans expiration, à télécharger en image\n- Compte gratuit sans mot de passe (code à 6 chiffres par e-mail) : nom personnalisé (hoplien.fr/soldes-noel), liste de ses liens et nombre de clics par jour\n- Anti-arnaque : sites dangereux, traceurs d'adresse IP et liens déjà raccourcis refusés ; signalement public des liens (https://hoplien.fr/signaler/)\n- Connecteur IA (MCP) pour Claude, ChatGPT et Le Chat : https://hoplien.fr/ia/ (adresse personnelle dans Mon compte, compte gratuit requis ; transport HTTP ; outils raccourcir_lien, qr_code, mes_liens)\n- Page lien en bio gratuite (alternative française à Linktree) : https://hoplien.fr/lien-en-bio/ ; chaque page a l'adresse hoplien.fr/@nom (réseaux sociaux, liens, images, statistiques de clics ; en Pro jusqu'à 10 pages et personnalisation complète)\n- Appli installable (PWA) sur Android, iPhone et ordinateur, avec partage de lien depuis le menu Partager sur Android : https://hoplien.fr/appli/\n- Données hébergées dans l'Union européenne, aucune adresse IP des visiteurs enregistrée\n\n## Pages utiles\n\n" + "".join(f"- [{g['titre']}]({BASE}/guides/{g['slug']}/): {g['desc']}\n" for g in GUIDES) + "- [Mentions légales](https://hoplien.fr/mentions-legales/)\n\n## Contact\n\ncontact@hoplien.fr\n"
+LLMS = "# Hoplien\n\n> Hoplien (hoplien.fr) est un raccourcisseur de liens français, gratuit et sans inscription. Il transforme un long lien en lien court (hoplien.fr/ab3k9), crée un QR code téléchargeable, affiche un aperçu de 10 secondes sans pub qui montre la destination avant la redirection, et vérifie chaque lien contre les arnaques.\n\n## Fonctions\n\n- Raccourcir un lien gratuitement, sans compte : collez le lien sur https://hoplien.fr/\n- QR code gratuit, sans expiration, à télécharger en image\n- Compte gratuit sans mot de passe (code à 6 chiffres par e-mail) : nom personnalisé (hoplien.fr/soldes-noel), liste de ses liens et nombre de clics par jour\n- Anti-arnaque : sites dangereux, traceurs d'adresse IP et liens déjà raccourcis refusés ; signalement public des liens (https://hoplien.fr/signaler/)\n- Connecteur IA (MCP) pour Claude, ChatGPT et Le Chat : https://hoplien.fr/ia/ (adresse personnelle dans Mon compte, compte gratuit requis ; transport HTTP ; outils raccourcir_lien, qr_code, mes_liens)\n- Page lien en bio gratuite (alternative française à Linktree) : https://hoplien.fr/lien-en-bio/ ; chaque page a l'adresse hoplien.fr/@nom (réseaux sociaux, liens, images, statistiques de clics ; en Pro jusqu'à 10 pages et personnalisation complète)\n- Appli installable (PWA) sur Android, iPhone et ordinateur, avec partage de lien depuis le menu Partager sur Android : https://hoplien.fr/appli/\n- Données hébergées dans l'Union européenne, aucune adresse IP des visiteurs enregistrée\n\n## Pages utiles\n\n" + "".join(f"- [{g['titre']}]({BASE}/guides/{g['slug']}/): {g['desc']}\n" for g in GUIDES) + "- [Mentions légales](https://hoplien.fr/mentions-legales/)\n\n## Contact\n\ncontact@hoplien.fr\n"
 open(os.path.join(ROOT, "llms.txt"), "w").write(LLMS)
 MANIF = {"id": "/", "name": "Hoplien : raccourcisseur de liens", "short_name": "Hoplien", "description": "Raccourcisseur de liens gratuit, QR codes et clics", "start_url": "/?pwa=1", "scope": "/", "display": "standalone", "orientation": "portrait", "categories": ["utilities", "productivity"], "share_target": {"action": "/", "method": "GET", "params": {"title": "t", "text": "x", "url": "u"}}, "shortcuts": [{"name": "Mes liens", "url": "/compte/", "icons": [{"src": "/assets/icon-192.png", "sizes": "192x192"}]}, {"name": "Connecteur IA", "url": "/ia/", "icons": [{"src": "/assets/icon-192.png", "sizes": "192x192"}]}], "background_color": "#EDF1FF", "theme_color": "#2F4BFF", "lang": "fr", "icons": [{"src": "/assets/icon-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "/assets/icon-512.png", "sizes": "512x512", "type": "image/png"}]}
 open(os.path.join(ROOT, "site.webmanifest"), "w").write(json.dumps(MANIF, ensure_ascii=False, indent=1))

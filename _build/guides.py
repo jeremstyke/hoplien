@@ -30,7 +30,7 @@ GUIDES = [
 <ul>
 <li><b>Avec un compte gratuit</b>, vous pouvez choisir un nom parlant : hoplien.fr/bouilloire-cuisine. Plus facile à dicter et à retenir.</li>
 <li><b>Un QR code</b> est créé en un clic, pour une affiche ou une liste de cadeaux imprimée.</li>
-<li><b>Pas de piège pour la personne qui clique</b> : elle voit pendant 5 secondes qu'elle va sur amazon.fr, avec un bouton pour y aller tout de suite.</li>
+<li><b>Pas de piège pour la personne qui clique</b> : elle voit pendant 10 secondes qu'elle va sur amazon.fr, avec un bouton pour y aller tout de suite.</li>
 </ul>
 
 <h2>Vous êtes partenaire Amazon ? Lisez ceci</h2>
@@ -48,7 +48,7 @@ GUIDES = [
 <p>Vous organisez un échange de cadeaux en famille ? Le site <a href="https://qui-offre-a-qui.fr/?src=hoplien">Qui offre à qui</a> fait le tirage au sort et chacun peut y mettre sa liste d'envies.</p>
 """,
  "faq": [
-  ("Un lien Amazon raccourci est-il sûr ?", "Avec Hoplien, oui : la personne qui clique voit pendant 5 secondes qu'elle va sur amazon.fr avant d'y arriver. Méfiez-vous en revanche des liens courts reçus d'inconnus qui promettent une offre trop belle."),
+  ("Un lien Amazon raccourci est-il sûr ?", "Avec Hoplien, oui : la personne qui clique voit pendant 10 secondes qu'elle va sur amazon.fr avant d'y arriver. Méfiez-vous en revanche des liens courts reçus d'inconnus qui promettent une offre trop belle."),
   ("Le lien court expire-t-il ?", "Non. Le lien reste actif tant que le produit existe sur Amazon. Si le produit est retiré, la personne arrive sur une page Amazon indiquant qu'il n'est plus disponible."),
   ("Puis-je savoir combien de personnes ont cliqué ?", "Oui, avec un compte Hoplien gratuit : le nombre de clics s'affiche jour par jour pour chaque lien."),
  ],
@@ -140,7 +140,7 @@ GUIDES = [
 <tr><td>Nombre de liens</td><td>5 par mois</td><td>Usage normal sans limite</td></tr>
 <tr><td>QR code</td><td>2 par mois</td><td>Gratuit, sans expiration</td></tr>
 <tr><td>Nom personnalisé</td><td>3 par mois</td><td>Gratuit avec un compte</td></tr>
-<tr><td>Page avant la redirection</td><td>Avec publicité</td><td>Aperçu de 5 secondes, sans pub</td></tr>
+<tr><td>Page avant la redirection</td><td>Avec publicité</td><td>Aperçu de 10 secondes, sans pub</td></tr>
 <tr><td>Clics jour par jour</td><td>Oui</td><td>Oui, avec un compte</td></tr>
 <tr><td>Langue</td><td>Anglais</td><td>Français</td></tr>
 <tr><td>Domaine à votre marque</td><td>Payant</td><td>Pas encore disponible</td></tr>
@@ -151,7 +151,7 @@ GUIDES = [
 <p>Hoplien fait une seule chose : rendre vos liens courts, propres et dignes de confiance.</p>
 <ul>
 <li><b>Pas besoin de compte</b> pour raccourcir un lien : vous collez, c'est fait.</li>
-<li><b>Aucune pub</b> : juste un aperçu de 5 secondes qui montre où mène le lien, avec un bouton pour y aller tout de suite. C'est ce qui rassure les gens qui hésitent à cliquer sur un lien court.</li>
+<li><b>Aucune pub</b> : juste un aperçu de 10 secondes qui montre où mène le lien, avec un bouton pour y aller tout de suite. C'est ce qui rassure les gens qui hésitent à cliquer sur un lien court.</li>
 <li><b>Des liens vérifiés</b> : les sites dangereux, les traceurs d'adresse IP et les liens déjà raccourcis sont refusés, et chacun peut <a href="{R}signaler/">signaler un lien</a>.</li>
 <li><b>Des données en Europe</b>, et aucune adresse IP des visiteurs enregistrée.</li>
 </ul>
@@ -189,7 +189,7 @@ GUIDES = [
 <ol class="pas">
 <li><b>Appui long sur téléphone.</b> Sur iPhone comme sur Android, laissez le doigt appuyé sur le lien sans le lâcher : un aperçu ou l'adresse complète s'affiche. Relâchez en dehors pour ne pas l'ouvrir.</li>
 <li><b>Survol à la souris sur ordinateur.</b> Passez la souris sur le lien sans cliquer : l'adresse réelle apparaît en bas à gauche du navigateur.</li>
-<li><b>L'aperçu du raccourcisseur.</b> Certains services montrent la destination avant de rediriger. C'est le cas de Hoplien : chaque lien hoplien.fr affiche pendant 5 secondes le site de destination et son adresse complète, avec un bouton pour rester sur la page.</li>
+<li><b>L'aperçu du raccourcisseur.</b> Certains services montrent la destination avant de rediriger. C'est le cas de Hoplien : chaque lien hoplien.fr affiche pendant 10 secondes le site de destination et son adresse complète, avec un bouton pour rester sur la page.</li>
 <li><b>Un vérificateur de liens.</b> Des outils gratuits en ligne déplient un lien court et indiquent l'adresse finale, sans que vous visitiez le site.</li>
 <li><b>Demander à l'expéditeur.</b> Si le message vient d'un proche au ton inhabituel, appelez-le. Les comptes piratés envoient souvent des liens à tous leurs contacts.</li>
 </ol>
@@ -208,7 +208,7 @@ GUIDES = [
 <p>Un raccourcisseur peut servir d'écran aux escrocs. Hoplien a été conçu pour l'éviter :</p>
 <ul>
 <li><b>Contrôle à la création</b> : les sites connus pour être dangereux, les traceurs d'adresse IP et les liens déjà raccourcis ailleurs sont refusés.</li>
-<li><b>Aperçu obligatoire</b> : 5 secondes pour voir la destination réelle, sans pub.</li>
+<li><b>Aperçu obligatoire</b> : 10 secondes pour voir la destination réelle, sans pub.</li>
 <li><b>Signalement ouvert à tous</b> : un lien signalé par plusieurs personnes est bloqué automatiquement, en attendant notre vérification. <a href="{R}signaler/">Signaler un lien</a>.</li>
 </ul>
 
@@ -222,7 +222,7 @@ GUIDES = [
 <div class="astuce"><p><b>Pour limiter les arnaques à la source</b>, utilisez une adresse e-mail temporaire quand un site vous demande votre e-mail sans raison valable. Vous pouvez en créer une en un clic sur <a href="https://adresse-temporaire.fr/?src=hoplien">Adresse-Temporaire.fr</a>.</p></div>
 """,
  "faq": [
-  ("Un lien hoplien.fr peut-il être dangereux ?", "Nous refusons les sites connus pour être dangereux et nous bloquons les liens signalés. Comme aucun contrôle n'est parfait, la page de 5 secondes vous montre toujours la destination réelle avant d'y aller : vous gardez la main."),
+  ("Un lien hoplien.fr peut-il être dangereux ?", "Nous refusons les sites connus pour être dangereux et nous bloquons les liens signalés. Comme aucun contrôle n'est parfait, la page de 10 secondes vous montre toujours la destination réelle avant d'y aller : vous gardez la main."),
   ("Comment signaler un lien Hoplien frauduleux ?", "Sur la page Signaler un lien, collez le lien et indiquez le motif. Un lien signalé par plusieurs personnes est bloqué automatiquement."),
   ("Ouvrir un lien suffit-il à pirater un téléphone ?", "C'est rare sur un téléphone à jour. Le danger vient surtout de ce que l'on saisit ensuite : mot de passe, code reçu par SMS ou numéro de carte."),
  ],
@@ -277,7 +277,7 @@ GUIDES = [
 </ul>
 """,
  "faq": [
-  ("Le lien court ouvre-t-il l'application YouTube ?", "Oui. Après l'aperçu de 5 secondes, le téléphone ouvre la vidéo dans l'application YouTube si elle est installée, sinon dans le navigateur."),
+  ("Le lien court ouvre-t-il l'application YouTube ?", "Oui. Après l'aperçu de 10 secondes, le téléphone ouvre la vidéo dans l'application YouTube si elle est installée, sinon dans le navigateur."),
   ("Le minutage ?t= fonctionne-t-il avec un lien raccourci ?", "Oui. Raccourcissez le lien qui contient déjà le minutage : la vidéo démarrera au bon moment."),
   ("Puis-je raccourcir un lien vers une playlist ou une chaîne ?", "Oui, tous les liens YouTube peuvent être raccourcis : vidéo, Short, playlist ou chaîne."),
  ],
@@ -364,7 +364,7 @@ GUIDES = [
 <li><b>Pas d'urgence artificielle</b> : « dernière chance », « votre compte sera bloqué » sont les formules des escrocs.</li>
 <li><b>Ne demandez jamais de données bancaires</b> par un lien envoyé par SMS.</li>
 </ul>
-<div class="astuce"><p><b>Ce qui rassure vos clients :</b> en cliquant sur un lien Hoplien, ils voient pendant 5 secondes le nom de votre site avant d'y arriver. Ils savent où ils vont.</p></div>
+<div class="astuce"><p><b>Ce qui rassure vos clients :</b> en cliquant sur un lien Hoplien, ils voient pendant 10 secondes le nom de votre site avant d'y arriver. Ils savent où ils vont.</p></div>
 
 <h2>Créer le lien en 3 étapes</h2>
 <ol class="pas">

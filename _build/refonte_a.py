@@ -40,7 +40,7 @@ corps="""
 <li>Vous obtenez un lien du type hoplien.fr/ab3k9, prêt à copier.</li>
 <li>Avec un <a href="{R}compte/">compte gratuit</a>, choisissez plutôt un nom parlant : hoplien.fr/bouilloire-cuisine. Le guide <a href="{R}guides/nom-personnalise-pour-un-lien/">pour choisir un bon nom de lien</a> donne des exemples.</li>
 </ol>
-<p>La personne qui clique voit pendant 5 secondes qu'elle part vers amazon.fr, avec un bouton pour y aller tout de suite. Aucune pub, aucune surprise : c'est ce qui rassure les gens méfiants envers les liens courts.</p>
+<p>La personne qui clique voit pendant 10 secondes qu'elle part vers amazon.fr, avec un bouton pour y aller tout de suite. Aucune pub, aucune surprise : c'est ce qui rassure les gens méfiants envers les liens courts.</p>
 
 <h2>Comparer les trois méthodes</h2>
 <table class="tab">
@@ -141,7 +141,7 @@ corps="""
 </ul>
 
 <h2>Sécurité : rassurer ceux qui scannent</h2>
-<p>Les faux QR codes collés par-dessus les vrais (sur des parcmètres, par exemple) ont rendu les gens prudents. Quand on scanne un QR code Hoplien, une page de 5 secondes montre le nom du site de destination et son adresse complète avant d'y aller, sans publicité. Et chaque lien est vérifié contre les sites dangereux. Pour aller plus loin, lisez <a href="{R}guides/verifier-un-lien-raccourci/">comment vérifier un lien raccourci</a>.</p>
+<p>Les faux QR codes collés par-dessus les vrais (sur des parcmètres, par exemple) ont rendu les gens prudents. Quand on scanne un QR code Hoplien, une page de 10 secondes montre le nom du site de destination et son adresse complète avant d'y aller, sans publicité. Et chaque lien est vérifié contre les sites dangereux. Pour aller plus loin, lisez <a href="{R}guides/verifier-un-lien-raccourci/">comment vérifier un lien raccourci</a>.</p>
 """,
 faq=[
 ("Un QR code Hoplien expire-t-il ?", "Non. Le QR code mène vers un lien court qui reste actif, sans abonnement ni date limite. Il ne sera désactivé que s'il mène vers un site dangereux ou frauduleux."),
@@ -187,7 +187,7 @@ corps="""
 <tr><td>Nombre de liens</td><td>5 par mois</td><td>Usage normal sans limite</td></tr>
 <tr><td>QR code</td><td>2 par mois</td><td>Gratuit, sans expiration</td></tr>
 <tr><td>Nom personnalisé</td><td>3 par mois</td><td>Gratuit avec un compte</td></tr>
-<tr><td>Page avant la redirection</td><td>Avec publicité</td><td>Aperçu de 5 secondes, sans pub</td></tr>
+<tr><td>Page avant la redirection</td><td>Avec publicité</td><td>Aperçu de 10 secondes, sans pub</td></tr>
 <tr><td>Clics jour par jour</td><td>Oui</td><td>Oui, avec un compte</td></tr>
 <tr><td>Vérification anti-arnaque</td><td>Oui</td><td>Oui, avec signalement public</td></tr>
 <tr><td>Langue</td><td>Anglais</td><td>Français</td></tr>
@@ -200,7 +200,7 @@ corps="""
 <p>Hoplien fait une seule chose : rendre vos liens courts, propres et dignes de confiance.</p>
 <ul>
 <li><b>Pas besoin de compte</b> pour raccourcir un lien : vous collez, c'est fait.</li>
-<li><b>Aucune pub</b> : juste un aperçu de 5 secondes qui montre où mène le lien, avec un bouton pour y aller tout de suite. C'est ce qui rassure les gens qui hésitent à cliquer sur un lien court.</li>
+<li><b>Aucune pub</b> : juste un aperçu de 10 secondes qui montre où mène le lien, avec un bouton pour y aller tout de suite. C'est ce qui rassure les gens qui hésitent à cliquer sur un lien court.</li>
 <li><b>Des liens vérifiés</b> : les sites dangereux, les traceurs d'adresse IP et les liens déjà raccourcis sont refusés, et chacun peut <a href="{R}signaler/">signaler un lien</a>.</li>
 <li><b>Des QR codes gratuits</b> qui n'expirent pas (voir <a href="{R}guides/creer-un-qr-code-gratuit/">créer un QR code gratuit</a>).</li>
 <li><b>Un compte sans mot de passe</b> : un e-mail, un code à 6 chiffres, et vous retrouvez vos liens avec leurs clics.</li>
@@ -237,7 +237,7 @@ faq=[
 ("Quelle est la meilleure alternative gratuite à Bitly ?", "Pour un usage courant en France, Hoplien : raccourcissement sans compte, QR codes gratuits sans expiration, aucune pub devant les liens, et un site en français. Pour des besoins d'équipe ou de domaine personnalisé, une offre payante reste plus adaptée."),
 ("Combien de liens gratuits propose Bitly ?", "D'après son offre relevée fin novembre 2026, 5 liens et 2 QR codes par mois sur le plan gratuit. Ces conditions changent souvent, vérifiez-les sur le site de Bitly."),
 ("Mes liens Bitly continuent-ils de marcher si je change ?", "Oui, ils restent gérés par Bitly. Vous pouvez créer vos nouveaux liens sur Hoplien sans toucher aux anciens."),
-("Hoplien affiche-t-il de la publicité ?", "Non. La page de 5 secondes affiche seulement le site de destination et son adresse complète, avec un bouton pour y aller tout de suite."),
+("Hoplien affiche-t-il de la publicité ?", "Non. La page de 10 secondes affiche seulement le site de destination et son adresse complète, avec un bouton pour y aller tout de suite."),
 ("Puis-je raccourcir un lien bit.ly avec Hoplien ?", "Non. Hoplien refuse les liens déjà raccourcis, car enchaîner les raccourcisseurs sert souvent à cacher une arnaque. Collez directement l'adresse d'origine."),
 ("Hoplien propose-t-il des statistiques comme Bitly ?", "Hoplien affiche le nombre de clics par jour pour chaque lien, avec un compte gratuit. Il ne collecte volontairement ni pays ni appareil, pour ne garder aucune donnée sur vos visiteurs."),
 ],
@@ -287,7 +287,7 @@ corps="""
 
 <h2>Comment Hoplien protège ceux qui cliquent</h2>
 <ul>
-<li><b>Un aperçu à chaque clic</b> : pendant 5 secondes, la page affiche le nom du site de destination et son adresse complète, avant de rediriger. Un bouton permet d'y aller tout de suite. Aucune publicité.</li>
+<li><b>Un aperçu à chaque clic</b> : pendant 10 secondes, la page affiche le nom du site de destination et son adresse complète, avant de rediriger. Un bouton permet d'y aller tout de suite. Aucune publicité.</li>
 <li><b>Une vérification à la création</b> : les sites signalés comme dangereux, les traceurs d'adresse IP et les liens déjà raccourcis sont refusés.</li>
 <li><b>Un blocage après coup</b> : un lien qui devient dangereux est bloqué, et le visiteur voit un avertissement au lieu d'arriver sur le site.</li>
 <li><b>Un signalement ouvert à tous</b> : un lien hoplien.fr suspect ? <a href="{R}signaler/">Signalez-le</a>. Un lien signalé plusieurs fois est bloqué en attendant notre vérification.</li>
@@ -312,7 +312,7 @@ corps="""
 <p>Pour les SMS en particulier, lisez <a href="{R}guides/raccourcir-un-lien-pour-un-sms/">comment raccourcir un lien pour un SMS</a> sans ressembler à une arnaque.</p>
 """,
 faq=[
-("Comment savoir où mène un lien raccourci ?", "Copiez-le sans l'ouvrir et collez-le dans un outil d'expansion de lien, qui affiche la destination finale. Sur Hoplien, chaque clic passe par une page de 5 secondes qui montre le site de destination avant d'y aller."),
+("Comment savoir où mène un lien raccourci ?", "Copiez-le sans l'ouvrir et collez-le dans un outil d'expansion de lien, qui affiche la destination finale. Sur Hoplien, chaque clic passe par une page de 10 secondes qui montre le site de destination avant d'y aller."),
 ("Un lien raccourci est-il dangereux ?", "Pas en soi : c'est un outil pratique. Le risque vient du fait qu'il cache la destination. Méfiez-vous surtout des liens courts reçus dans des messages urgents qui demandent de payer ou de se connecter."),
 ("Que faire si j'ai cliqué sur un lien d'arnaque ?", "Fermez la page sans rien saisir. Si vous avez donné un mot de passe, changez-le ; si vous avez donné votre carte, faites-la opposer par votre banque. Signalez le SMS au 33700."),
 ("Comment signaler un lien Hoplien frauduleux ?", "Utilisez la page Signaler un lien sur hoplien.fr. Un lien signalé plusieurs fois est bloqué automatiquement en attendant notre vérification."),

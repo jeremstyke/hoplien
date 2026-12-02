@@ -142,7 +142,7 @@ corps="""
 <li><b>Écrire le lien dans la légende</b> : il ne sera pas cliquable. Écrivez « lien en bio » et mettez-le dans la bio.</li>
 <li><b>Changer de lien sans prévenir</b> : si vous avez annoncé hoplien.fr/concours dans une vidéo, gardez ce lien actif jusqu'à la fin du concours.</li>
 <li><b>Empiler les redirections</b> : ne raccourcissez pas un lien déjà raccourci ailleurs. Hoplien le refuse, car c'est une technique courante des arnaques.</li>
-<li><b>Un lien qui fait peur</b> : un lien court bizarre fait hésiter. Avec Hoplien, vos abonnés voient où ils vont pendant 5 secondes, sans pub, avant d'arriver.</li>
+<li><b>Un lien qui fait peur</b> : un lien court bizarre fait hésiter. Avec Hoplien, vos abonnés voient où ils vont pendant 10 secondes, sans pub, avant d'arriver.</li>
 </ul>
 <p>Vous partagez aussi des vidéos ? Lisez <a href="{R}guides/raccourcir-un-lien-youtube/">comment raccourcir un lien YouTube</a>.</p>
 """,
@@ -192,7 +192,7 @@ corps="""
 <li><b>Utilisez un lien avec un nom parlant</b> : hoplien.fr/noel-martin plutôt que hoplien.fr/x7k2. Avec un <a href="{R}compte/">compte Hoplien gratuit</a>, vous choisissez le nom (voir <a href="{R}guides/nom-personnalise-pour-un-lien/">comment bien nommer un lien</a>).</li>
 <li><b>Ne demandez jamais de paiement par lien SMS</b> si vous pouvez l'éviter : vos clients ont appris à s'en méfier.</li>
 </ol>
-<p>Bonus : avec Hoplien, la personne qui clique voit pendant 5 secondes le nom du site où elle va, sans publicité. De quoi lever le doute.</p>
+<p>Bonus : avec Hoplien, la personne qui clique voit pendant 10 secondes le nom du site où elle va, sans publicité. De quoi lever le doute.</p>
 
 <h2>Modèles de SMS avec lien</h2>
 <div class="modeles">

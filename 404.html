@@ -18,13 +18,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
 <script>
-// Liens courts (hoplien.fr/ab3k9) : on récupère la destination, puis aperçu de 5 secondes avant la redirection
+// Liens courts (hoplien.fr/ab3k9) : on récupère la destination, puis aperçu de 10 secondes avant la redirection
 var HOP={url:null,code:null};
 (function(){
   var p=location.pathname.replace(/^\/+|\/+$/g,"").toLowerCase();
   // Page lien en bio : hoplien.fr/@nom
   try{p=decodeURIComponent(p)}catch(e){}
-  if(p.charAt(0)==="@"){document.documentElement.className="bio";var sc=document.createElement("script");sc.src="/assets/bio.js?v=7";document.head.appendChild(sc);return}
+  if(p.charAt(0)==="@"){document.documentElement.className="bio";var sc=document.createElement("script");sc.src="/assets/bio.js?v=8";document.head.appendChild(sc);return}
   var PAGES={"compte":1,"guides":1,"signaler":1,"bloque":1,"introuvable":1,"mentions-legales":1,"assets":1};
   if(!/^[a-z0-9][a-z0-9-]{1,38}[a-z0-9]$/.test(p)||PAGES[p]){document.documentElement.className="perdu";return}
   HOP.code=p;
@@ -84,7 +84,7 @@ main{flex:1;display:flex;flex-direction:column;justify-content:center;max-width:
 .anneau circle{fill:none;stroke-width:8}
 .anneau .fond{stroke:var(--ciel)}
 .anneau .plein{stroke:var(--bleu);stroke-linecap:round;stroke-dasharray:201;stroke-dashoffset:201}
-html.go .anneau .plein{animation:remplir 5s linear forwards}
+html.go .anneau .plein{animation:remplir 10s linear forwards}
 html.pause .anneau .plein{animation-play-state:paused}
 @keyframes remplir{to{stroke-dashoffset:0}}
 .chiffre{position:absolute;inset:0;display:grid;place-items:center;font-weight:700;font-size:30px}
@@ -137,8 +137,8 @@ html.attente .v-attente,html.go .v-go,html.pause .v-go,html.perdu .v-perdu,html.
       <div class="cible"><span class="ico"><b id="lettre"></b><img id="fav" alt="" width="32" height="32"></span><h1 class="dom" id="dom"></h1></div>
       <p class="url" id="url"></p>
       <div class="decompte">
-        <div class="anneau" aria-hidden="true"><svg viewBox="0 0 76 76"><circle class="fond" cx="38" cy="38" r="32"/><circle class="plein" cx="38" cy="38" r="32"/></svg><span class="chiffre" id="chiffre">5</span></div>
-        <p id="etat" aria-live="polite"><b>Redirection dans 5 secondes</b>Prenez le temps de vérifier l'adresse.</p>
+        <div class="anneau" aria-hidden="true"><svg viewBox="0 0 76 76"><circle class="fond" cx="38" cy="38" r="32"/><circle class="plein" cx="38" cy="38" r="32"/></svg><span class="chiffre" id="chiffre">10</span></div>
+        <p id="etat" aria-live="polite"><b>Redirection dans 10 secondes</b>Prenez le temps de vérifier l'adresse.</p>
       </div>
       <div class="actions">
         <a class="btn p" id="aller" href="#">Y aller maintenant</a>
@@ -172,7 +172,7 @@ html.attente .v-attente,html.go .v-go,html.pause .v-go,html.perdu .v-perdu,html.
     $("sig").href="/signaler/#"+HOP.code;
     document.title="Vers "+dom+" : Hoplien";
     R.className="go";
-    var reste=5,fini=false,stop=false;
+    var reste=10,fini=false,stop=false;
     function partir(){if(fini)return;fini=true;location.replace(HOP.url)}
     var t=setInterval(function(){
       if(stop)return;
@@ -183,7 +183,7 @@ html.attente .v-attente,html.go .v-go,html.pause .v-go,html.perdu .v-perdu,html.
     $("aller").onclick=function(e){e.preventDefault();partir()};
     $("stop").onclick=function(){
       if(!stop){stop=true;R.className="pause";$("etat").innerHTML="<b>Redirection en pause</b>Cliquez sur « Y aller maintenant » quand vous êtes prêt.";this.textContent="Reprendre"}
-      else{stop=false;R.className="go";reste=5;$("chiffre").textContent=5;var c=document.querySelector(".plein");c.style.animation="none";void c.offsetWidth;c.style.animation="";$("etat").innerHTML="<b>Redirection dans 5 secondes</b>Prenez le temps de vérifier l'adresse.";this.textContent="Rester ici"}
+      else{stop=false;R.className="go";reste=10;$("chiffre").textContent=10;var c=document.querySelector(".plein");c.style.animation="none";void c.offsetWidth;c.style.animation="";$("etat").innerHTML="<b>Redirection dans 10 secondes</b>Prenez le temps de vérifier l'adresse.";this.textContent="Rester ici"}
     };
   });
 })();

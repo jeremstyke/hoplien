@@ -1,7 +1,7 @@
 # Liens Hoplien de Jeremy utilisés dans ses posts (Facebook...).
 # Pour chacun, on crée une vraie page /<nom>/ (statut 200) qui reprend le titre, la description
 # et l'image de la page de destination : l'aperçu Facebook montre la page de Qui offre à qui,
-# pas une carte Hoplien. La page fait ensuite la même redirection de 5 secondes que 404.html.
+# pas une carte Hoplien. La page fait ensuite la même redirection de 10 secondes que 404.html.
 # Les liens eux-mêmes sont créés dans son compte avec : select hop_creer_jeremy(url, nom);
 import os, re, html
 

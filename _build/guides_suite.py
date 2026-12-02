@@ -31,7 +31,7 @@ SUITE = [
 <tr><td>Rebrandly</td><td>10 par mois</td><td>Pensé pour les liens à votre marque, QR codes gratuits avec filigrane</td></tr>
 <tr><td>Short.io</td><td>1 000 au total</td><td>Votre propre domaine possible gratuitement, très complet mais technique</td></tr>
 <tr><td>Dub</td><td>25 par mois</td><td>Outil moderne en anglais, statistiques limitées sur l'offre gratuite</td></tr>
-<tr><td>Hoplien</td><td>Usage normal sans limite</td><td>Sans compte, QR code offert, aperçu de 5 secondes sans pub, en français</td></tr>
+<tr><td>Hoplien</td><td>Usage normal sans limite</td><td>Sans compte, QR code offert, aperçu de 10 secondes sans pub, en français</td></tr>
 </tbody></table>
 """ + NOTE_PRIX + """
 
@@ -46,7 +46,7 @@ SUITE = [
 
 <h2>Le piège de la page de pub</h2>
 <p>Certains services gratuits se financent en affichant une publicité avant d'envoyer vers votre lien. Pour vous, c'est gratuit ; pour la personne qui clique, c'est une page inconnue, parfois douteuse, qui donne envie de fermer l'onglet. Avant de choisir, testez toujours un de vos liens en navigation privée pour voir exactement ce que voient vos contacts.</p>
-<div class="astuce"><p><b>Chez Hoplien</b>, la page de 5 secondes ne contient aucune publicité : elle affiche le nom du site de destination et son adresse complète, avec un bouton pour y aller tout de suite. C'est une sécurité, pas une pub.</p></div>
+<div class="astuce"><p><b>Chez Hoplien</b>, la page de 10 secondes ne contient aucune publicité : elle affiche le nom du site de destination et son adresse complète, avec un bouton pour y aller tout de suite. C'est une sécurité, pas une pub.</p></div>
 
 <h2>Notre avis</h2>
 <p>Si vous avez besoin de domaines à votre marque, de statistiques par pays ou de gestion d'équipe, une offre payante spécialisée vaut son prix. Pour tout le reste (partager un lien, imprimer un QR code, suivre les clics d'une affiche ou d'un post), un service gratuit sans limite mensuelle suffit. C'est exactement pour cet usage que <a href="{R}">Hoplien</a> a été conçu.</p>
@@ -141,13 +141,13 @@ SUITE = [
 <tr><td>Nom personnalisé</td><td>Oui</td><td>Oui, avec un compte</td></tr>
 <tr><td>QR code</td><td>Oui</td><td>Oui, téléchargeable</td></tr>
 <tr><td>Clics jour par jour</td><td>Basiques</td><td>Oui, graphique sur 14 jours</td></tr>
-<tr><td>Aperçu de la destination</td><td>Non</td><td>Oui, 5 secondes sans pub</td></tr>
+<tr><td>Aperçu de la destination</td><td>Non</td><td>Oui, 10 secondes sans pub</td></tr>
 <tr><td>Langue</td><td>Anglais</td><td>Français</td></tr>
 </tbody></table>
 """ + NOTE_PRIX + """
 
 <h2>Pourquoi l'aperçu compte</h2>
-<p>Un lien tinyurl.com ne dit rien de sa destination. C'est pratique pour les escrocs, et c'est pourquoi beaucoup de gens se méfient des liens courts. Hoplien affiche le nom du site et l'adresse complète pendant 5 secondes, avec un bouton pour y aller tout de suite : vos contacts savent où ils vont, et cliquent plus volontiers.</p>
+<p>Un lien tinyurl.com ne dit rien de sa destination. C'est pratique pour les escrocs, et c'est pourquoi beaucoup de gens se méfient des liens courts. Hoplien affiche le nom du site et l'adresse complète pendant 10 secondes, avec un bouton pour y aller tout de suite : vos contacts savent où ils vont, et cliquent plus volontiers.</p>
 
 <h2>Changer sans rien casser</h2>
 <ol class="pas">
@@ -240,7 +240,7 @@ SUITE = [
 <tr><td>Sans compte</td><td>Non</td><td>Oui</td></tr>
 <tr><td>Statistiques</td><td>30 jours, détaillées</td><td>Clics par jour, simples</td></tr>
 <tr><td>Domaine à votre marque</td><td>1 domaine</td><td>Pas encore</td></tr>
-<tr><td>Aperçu de la destination</td><td>Non</td><td>Oui, 5 secondes sans pub</td></tr>
+<tr><td>Aperçu de la destination</td><td>Non</td><td>Oui, 10 secondes sans pub</td></tr>
 </tbody></table>
 """ + NOTE_PRIX + """
 

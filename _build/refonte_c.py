@@ -98,7 +98,7 @@ corps="""
 <tr><td>Rebrandly</td><td>10 par mois</td><td>Pensé pour les liens à votre marque, QR codes gratuits avec filigrane</td></tr>
 <tr><td>Short.io</td><td>1 000 au total</td><td>Votre propre domaine possible gratuitement, très complet mais technique</td></tr>
 <tr><td>Dub</td><td>25 par mois</td><td>Outil moderne en anglais, statistiques limitées sur l'offre gratuite</td></tr>
-<tr><td>Hoplien</td><td>Usage normal sans limite</td><td>Sans compte, QR code offert, aperçu de 5 secondes sans pub, en français</td></tr>
+<tr><td>Hoplien</td><td>Usage normal sans limite</td><td>Sans compte, QR code offert, aperçu de 10 secondes sans pub, en français</td></tr>
 </tbody>
 </table>
 """ + NOTE_PRIX + """
@@ -118,7 +118,7 @@ corps="""
 
 <h2>Le piège de la page de pub</h2>
 <p>Certains services gratuits se financent en affichant une publicité avant d'envoyer vers votre lien. Pour vous, c'est gratuit ; pour la personne qui clique, c'est une page inconnue, parfois douteuse, qui donne envie de fermer l'onglet. Avant de choisir, testez toujours un de vos liens en navigation privée pour voir exactement ce que voient vos contacts.</p>
-<p>Chez Hoplien, la page de 5 secondes ne contient aucune publicité : elle affiche le nom du site de destination et son adresse complète, avec un bouton pour y aller tout de suite. C'est une sécurité, pas une pub. Pour comprendre pourquoi c'est utile, lisez <a href="{R}guides/verifier-un-lien-raccourci/">comment vérifier un lien raccourci</a>.</p>
+<p>Chez Hoplien, la page de 10 secondes ne contient aucune publicité : elle affiche le nom du site de destination et son adresse complète, avec un bouton pour y aller tout de suite. C'est une sécurité, pas une pub. Pour comprendre pourquoi c'est utile, lisez <a href="{R}guides/verifier-un-lien-raccourci/">comment vérifier un lien raccourci</a>.</p>
 
 <h2>Le piège du QR code qui expire</h2>
 <p>Beaucoup de générateurs de QR codes « gratuits » créent un QR code qui passe par leur serveur, puis le désactivent à la fin d'un essai. Si vous l'avez imprimé sur des flyers ou des menus, vos clients tombent sur une page qui demande de payer. Vérifiez toujours la durée de vie du QR code avant d'imprimer. Notre guide pour <a href="{R}guides/creer-un-qr-code-gratuit/">créer un QR code gratuit</a> détaille la méthode.</p>
@@ -177,7 +177,7 @@ corps="""
 <tr><td>Nom personnalisé</td><td>Oui</td><td>Oui, avec un compte</td></tr>
 <tr><td>QR code</td><td>Oui</td><td>Oui, téléchargeable, sans expiration</td></tr>
 <tr><td>Clics jour par jour</td><td>Basiques</td><td>Oui, graphique sur 30 jours</td></tr>
-<tr><td>Aperçu de la destination</td><td>Non</td><td>Oui, 5 secondes sans pub</td></tr>
+<tr><td>Aperçu de la destination</td><td>Non</td><td>Oui, 10 secondes sans pub</td></tr>
 <tr><td>Vérification anti-arnaque</td><td>Oui</td><td>Oui, avec signalement public</td></tr>
 <tr><td>Langue</td><td>Anglais</td><td>Français</td></tr>
 <tr><td>Domaine à votre marque</td><td>Payant</td><td>Pas encore disponible</td></tr>
@@ -186,7 +186,7 @@ corps="""
 """ + NOTE_PRIX + """
 
 <h2>Pourquoi l'aperçu compte</h2>
-<p>Un lien tinyurl.com ne dit rien de sa destination. C'est pratique pour les escrocs, et c'est pourquoi beaucoup de gens se méfient des liens courts. Hoplien affiche le nom du site et l'adresse complète pendant 5 secondes, avec un bouton pour y aller tout de suite : vos contacts savent où ils vont, et cliquent plus volontiers.</p>
+<p>Un lien tinyurl.com ne dit rien de sa destination. C'est pratique pour les escrocs, et c'est pourquoi beaucoup de gens se méfient des liens courts. Hoplien affiche le nom du site et l'adresse complète pendant 10 secondes, avec un bouton pour y aller tout de suite : vos contacts savent où ils vont, et cliquent plus volontiers.</p>
 <p>Ajoutez un <a href="{R}guides/nom-personnalise-pour-un-lien/">nom personnalisé</a> (hoplien.fr/menu-noel) et le lien rassure avant même le clic. Pour aller plus loin, lisez <a href="{R}guides/verifier-un-lien-raccourci/">comment vérifier un lien raccourci</a>.</p>
 
 <h2>Ce que vous gagnez en plus avec Hoplien</h2>
@@ -215,7 +215,7 @@ faq=[
 ("TinyURL est-il gratuit ?", "Oui, le raccourcissement simple est gratuit. Le compte gratuit, qui permet de retrouver ses liens, est limité à 30 liens par mois d'après l'offre relevée fin novembre 2026."),
 ("Les liens TinyURL expirent-ils ?", "TinyURL annonce ses liens gratuits comme permanents. Les liens Hoplien n'expirent pas non plus."),
 ("Puis-je raccourcir un lien TinyURL avec Hoplien ?", "Non, Hoplien refuse les liens déjà raccourcis pour garantir que l'aperçu montre la vraie destination. Collez l'adresse d'origine."),
-("Hoplien est-il plus lent que TinyURL ?", "Par défaut, Hoplien affiche un aperçu de 5 secondes avec un bouton pour passer tout de suite. C'est un choix de sécurité, pour que vos contacts voient où ils vont."),
+("Hoplien est-il plus lent que TinyURL ?", "Par défaut, Hoplien affiche un aperçu de 10 secondes avec un bouton pour passer tout de suite. C'est un choix de sécurité, pour que vos contacts voient où ils vont."),
 ("Hoplien propose-t-il un nom personnalisé comme TinyURL ?", "Oui, avec un compte gratuit et sans quota mensuel : hoplien.fr/le-nom-de-votre-choix."),
 ],
 liees=["meilleur-raccourcisseur-de-lien-gratuit", "alternative-francaise-a-bitly", "verifier-un-lien-raccourci"],
@@ -253,7 +253,7 @@ corps="""
 <tr><td>Statistiques</td><td>30 jours, détaillées</td><td>Clics par jour, simples</td></tr>
 <tr><td>Domaine à votre marque</td><td>1 domaine</td><td>Pas encore</td></tr>
 <tr><td>Page « lien en bio »</td><td>Oui</td><td>Non</td></tr>
-<tr><td>Aperçu de la destination</td><td>Non</td><td>Oui, 5 secondes sans pub</td></tr>
+<tr><td>Aperçu de la destination</td><td>Non</td><td>Oui, 10 secondes sans pub</td></tr>
 <tr><td>QR code</td><td>Oui</td><td>Oui, sans limite ni expiration</td></tr>
 </tbody>
 </table>

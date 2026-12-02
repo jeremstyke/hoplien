@@ -32,7 +32,7 @@ corps="""
 <li>Avec un <a href="{R}compte/">compte gratuit</a>, choisissez un nom clair : hoplien.fr/whatsapp-martin (voir <a href="{R}guides/nom-personnalise-pour-un-lien/">comment bien nommer un lien</a>).</li>
 <li>Téléchargez le <a href="{R}guides/creer-un-qr-code-gratuit/">QR code</a> pour votre vitrine, vos flyers ou votre carte de visite.</li>
 </ol>
-<p>La personne qui clique voit d'abord, pendant 5 secondes, qu'elle part vers WhatsApp, sans pub. Un bouton permet d'y aller tout de suite.</p>
+<p>La personne qui clique voit d'abord, pendant 10 secondes, qu'elle part vers WhatsApp, sans pub. Un bouton permet d'y aller tout de suite.</p>
 
 <h2>Un lien par support pour savoir d'où viennent vos contacts</h2>
 <table class="tab">

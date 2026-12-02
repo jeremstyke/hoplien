@@ -513,3 +513,7 @@ a.btn.gumroad-button .gumroad-button-logo,a.btn.gumroad-button img,a.btn.gumroad
 .lb-tab th,.lb-tab td{padding:11px 12px;text-align:left;border-bottom:1px solid #E3E8FB;font-size:15px}.lb-tab thead th{background:var(--encre);color:#fff}.lb-tab tbody th{font-weight:400}
 .lb-promo .wrap>a{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;text-decoration:none;color:var(--encre);background:#fff;border-radius:18px;padding:16px 20px;box-shadow:0 0 0 2px var(--encre),5px 5px 0 var(--bleu);margin:8px auto 24px}
 .lb-promo .lb-new{background:#FFD23F;font-weight:700;font-size:13px;padding:3px 9px;border-radius:999px}.lb-promo b{font-size:18px}.lb-promo span:not(.lb-new){flex:1 1 260px;color:#5A6185}.lb-promo i{font-style:normal;font-weight:700;color:var(--bleu)}
+.bi-opts{display:flex;flex-wrap:wrap;gap:4px 14px}
+.bi-dates{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;font-size:13px;color:#5A6185}.bi-dates.lk{opacity:.55}.bi-dates label{display:flex!important;align-items:center;gap:4px;margin:0!important;font-weight:400!important;font-size:13px!important}.bi-dates input{width:auto!important;padding:4px 6px!important;font-size:13px!important;border-width:1px!important}
+.bi-fim{width:56px;height:38px;border-radius:8px;border:2px dashed #B8C2F0;overflow:hidden;background:#fff}.bi-fim img{width:100%;height:100%;object-fit:cover;display:block}
+.bi-bloc input[type=range]{width:100%;margin-top:6px}
