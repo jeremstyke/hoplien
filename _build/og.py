@@ -78,6 +78,7 @@ PAGES = {
     "compte": ("Suivez vos liens et leurs clics", "Compte gratuit sans mot de passe : nom personnalisé, clics jour par jour.", "hoplien.fr/compte", "Compte gratuit"),
     "signaler": ("Signaler un lien dangereux", "Arnaque, faux site, virus : dites-le nous, le lien est examiné rapidement.", "hoplien.fr/signaler", "Sécurité"),
     "guides": ("Guides : liens courts et QR codes", "Tout pour partager vos liens plus simplement.", "hoplien.fr/guides", "Guides"),
+    "lien-en-bio": ("Tous vos liens sur une seule page", "Votre lien en bio gratuit : hoplien.fr/@vous", "hoplien.fr/lien-en-bio", "Lien en bio"),
     "ia": ("Raccourcir un lien depuis votre IA", "Claude, ChatGPT, Le Chat : « raccourcis ce lien », et hop.", "hoplien.fr/ia", "Connecteur IA"),
     "appli": ("L'appli Hoplien", "Android, iPhone, PC : installée en un clic, sans store.", "hoplien.fr/appli", "Appli"),
     "mentions-legales": ("Mentions légales et confidentialité", "Aucune adresse IP des visiteurs enregistrée. Données hébergées en Europe.", "hoplien.fr", None),
@@ -86,6 +87,11 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from guides import GUIDES as _G
 _SOUS = {
+    "linktree-c-est-quoi": "Le lien en bio expliqué simplement, et en français.",
+    "lien-en-bio-instagram": "Un seul lien dans la bio, tous vos liens derrière.",
+    "mettre-un-lien-en-bio-tiktok": "Conditions, étapes, et que faire si l'option manque.",
+    "que-veut-dire-lien-en-bio": "Signification, et où trouver ce fameux lien.",
+    "creer-un-linktree-gratuit": "Votre page de liens en 2 minutes, gratuite.",
     "raccourcir-un-lien-amazon": "De 300 caractères à un lien propre en quelques secondes.",
     "creer-un-qr-code-gratuit": "Sans abonnement caché, pour une affiche, un menu ou une carte.",
     "alternative-francaise-a-bitly": "Comparatif honnête : gratuit, en français, liens vérifiés.",

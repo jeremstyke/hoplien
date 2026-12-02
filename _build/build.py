@@ -50,7 +50,7 @@ def page(path, title, desc, body, robots="index,follow", schema=None, qr=False, 
 {ICON}
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/icon-32.png"><link rel="apple-touch-icon" href="/assets/icon-180.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#2F4BFF">
 {FONTS}
-<link rel="stylesheet" href="{R}assets/hop.css?v=28">
+<link rel="stylesheet" href="{R}assets/hop.css?v=29">
 {sch}
 </head>
 <body>
@@ -58,6 +58,7 @@ def page(path, title, desc, body, robots="index,follow", schema=None, qr=False, 
 <nav aria-label="Principal">
   <a class="logo" href="{R}./">hop<i>/</i>lien</a>
   <ul>
+    <li><a href="{R}lien-en-bio/">Lien en bio</a></li>
     <li><a href="{R}guides/">Guides</a></li>
     <li><a href="{R}ia/">Dans votre IA</a></li>
     <li><a href="{R}signaler/">Signaler un lien</a></li>
@@ -75,7 +76,7 @@ def page(path, title, desc, body, robots="index,follow", schema=None, qr=False, 
   <div class="wrap">
     <span><b class="logo" style="font-size:18px;color:var(--encre)">hop<i>/</i>lien</b>, raccourcisseur de liens fait en France.</span>
     <span>Nos autres outils gratuits : <a href="https://pdfdemarches.fr/?src=hoplien">PDF Démarches</a>, pour vos papiers, votre CV et vos lettres, <a href="https://adresse-temporaire.fr/?src=hoplien">Adresse temporaire</a>, adresse mail jetable, et <a href="https://pdfdemarches.fr/?src=hoplien">PDF Démarches</a>, pour préparer ses documents administratifs.</span>
-    <span><a href="{R}guides/">Guides</a> <a href="{R}ia/">Connecteur IA</a> <a href="{R}appli/">Installer l'appli</a> <a href="{R}mentions-legales/">Mentions légales</a> <a href="{R}signaler/">Signaler un abus</a> <a href="mailto:contact@hoplien.fr">Contact</a></span>
+    <span><a href="{R}lien-en-bio/">Lien en bio gratuit</a> <a href="{R}guides/">Guides</a> <a href="{R}ia/">Connecteur IA</a> <a href="{R}appli/">Installer l'appli</a> <a href="{R}mentions-legales/">Mentions légales</a> <a href="{R}signaler/">Signaler un abus</a> <a href="mailto:contact@hoplien.fr">Contact</a></span>
   </div>
 </footer>
 <div class="toast" id="toast" role="status"></div>
@@ -167,6 +168,7 @@ page("/", "Raccourcir un lien gratuitement avec Hoplien, outil français", "Racc
   {pub468()}
   <p class="install"><a class="btn petit clair" id="installer" href="appli/">Installer l'appli (téléphone et PC)</a></p>
 </div>
+<section class="lb-promo"><div class="wrap"><a href="lien-en-bio/"><span class="lb-new">Nouveau</span><b>Votre page lien en bio, gratuite</b><span>Tous vos liens et réseaux sur hoplien.fr/@vous, pour Instagram et TikTok.</span><i aria-hidden="true">Créer ma page</i></a></div></section>
 <section class="blanc">
   <div class="wrap">
     <h2>Simple, propre, sans mauvaise surprise.</h2>
@@ -321,6 +323,75 @@ page("/newsletter/", "Newsletter Hoplien", "Inscription et désinscription aux n
 <p class="chapo" id="nl-texte">Recevez les nouvelles fonctions et nos astuces pour vos liens, 2 e-mails par mois au maximum.</p>
 <form class="nl-f" data-src="page" style="max-width:520px"><div class="nl-l"><input type="email" required placeholder="votre@email.fr" autocomplete="email" aria-label="Votre adresse e-mail"><button class="btn" type="submit">S'inscrire</button></div><p class="nl-msg" role="status"></p></form>
 </div></div>''', robots="noindex,follow", sitemap=False)
+
+# Page lien en bio (2 déc 2026) : alternative française à Linktree. Mots-clés : lien en bio, linktree gratuit, linktree français, créer un linktree.
+BIO_FAQ = [
+ ("La page lien en bio Hoplien est-elle vraiment gratuite ?", "Oui. Vous créez votre page, ajoutez jusqu'à 30 liens et 18 réseaux sociaux et voyez les clics, sans payer. Un bouton « Créez votre page » s'affiche en bas de la page gratuite."),
+ ("Quelle est la différence avec Linktree ?", "Le principe est le même : une page qui regroupe tous vos liens, à mettre dans votre bio. Hoplien est en français, sans mot de passe, avec une adresse courte hoplien.fr/@vous, et il est relié au raccourcisseur de liens et aux QR codes Hoplien."),
+ ("Comment mettre ma page dans ma bio Instagram ou TikTok ?", "Copiez l'adresse hoplien.fr/@votrenom depuis Mon compte, puis collez-la dans Modifier le profil, au champ Liens (Instagram) ou Site web (TikTok)."),
+ ("Puis-je voir combien de personnes cliquent ?", "Oui : le nombre de visites de la page et le nombre de clics de chaque lien sur 30 jours, dans Mon compte."),
+ ("Que contient l'offre Pro ?", "Jusqu'à 10 pages, plus de bouton Hoplien en bas, fond uni ou dégradé, couleurs libres pour le texte et les boutons, 5 styles et 3 formes de boutons, 6 polices, photo ronde ou carrée en 3 tailles et un lien mis en avant qui pulse ou brille. 0,99 € pour un an jusqu'au 31 décembre, puis 4,99 €."),
+ ("Mes liens sont-ils vérifiés ?", "Oui. Comme pour les liens courts, les sites dangereux connus sont refusés, et chaque page peut être signalée."),
+]
+_BIO_FAQ_HTML = "".join(f"<details><summary>{q}</summary><p>{r}</p></details>" for q, r in BIO_FAQ)
+page("/lien-en-bio/", "Lien en bio gratuit : l'alternative française à Linktree", "Créez gratuitement votre page lien en bio : tous vos liens, vos réseaux et votre photo sur une seule page, hoplien.fr/@vous. En français, sans mot de passe, avec les clics de chaque lien.", """
+<div class="g-tete lb-tete"><div class="wrap lb-hero">
+<div class="lb-txt">
+<p class="fil"><a href="{R}">Hoplien</a> <span aria-hidden="true">/</span> Lien en bio</p>
+<h1>Tous vos liens sur une seule page, gratuite.</h1>
+<p class="chapo">Votre lien en bio pour Instagram, TikTok ou LinkedIn : une page à votre nom, <b>hoplien.fr/@vous</b>, avec votre photo, vos réseaux sociaux et tous vos boutons. En français, sans mot de passe.</p>
+<p class="lb-cta"><a class="btn" href="{R}compte/?src=lien-en-bio#bio">Créer ma page gratuite</a> <a class="lien-btn" href="{R}@hoplien">Voir un exemple</a></p>
+<ul class="lb-pts"><li>Prête en 2 minutes</li><li>Les clics de chaque lien</li><li>Aperçu en direct pendant que vous la créez</li></ul>
+</div>
+<div class="lb-tel" aria-hidden="true"><iframe src="{R}@hoplien/" title="Exemple de page lien en bio" loading="lazy" tabindex="-1"></iframe></div>
+</div></div>
+<div class="wrap g-corps lb-corps">
+<h2>Ce que vous mettez sur votre page</h2>
+<div class="trois">
+<div><h3>Vos liens</h3><p>Boutique, prise de rendez-vous, dernière vidéo, formulaire : jusqu'à 30 lignes, avec un emoji, une image ou le logo du site, et des titres de section pour ranger.</p></div>
+<div><h3>Vos réseaux</h3><p>Instagram, TikTok, YouTube, WhatsApp, Snapchat, LinkedIn, Spotify, Twitch et d'autres : tapez votre pseudo, l'icône et le lien se font tout seuls.</p></div>
+<div><h3>Votre style</h3><p>Photo ou logo, nom, présentation et thème de couleurs. En Pro : dégradés, couleurs libres, styles de boutons, polices.</p></div>
+</div>
+<h2>Créer votre page en 3 étapes</h2>
+<ol class="pas">
+<li><b>Ouvrez Mon compte</b> et entrez votre e-mail : un code arrive, pas de mot de passe à retenir.</li>
+<li><b>Touchez « Ma page bio »</b>, choisissez votre adresse hoplien.fr/@vous et ajoutez vos liens. L'aperçu se met à jour à chaque modification.</li>
+<li><b>Copiez l'adresse</b> et collez-la dans la bio de vos réseaux. C'est en ligne.</li>
+</ol>
+<h2>Gratuit ou Pro</h2>
+<table class="lb-tab">
+<thead><tr><th scope="col"></th><th scope="col">Gratuit</th><th scope="col">Pro</th></tr></thead>
+<tbody>
+<tr><th scope="row">Pages</th><td>1</td><td>Jusqu'à 10</td></tr>
+<tr><th scope="row">Liens, réseaux, image par lien</th><td>Oui</td><td>Oui</td></tr>
+<tr><th scope="row">Visites et clics sur 30 jours</th><td>Oui</td><td>Oui</td></tr>
+<tr><th scope="row">Thèmes</th><td>3</td><td>6, plus vos couleurs</td></tr>
+<tr><th scope="row">Dégradés, styles de boutons, polices</th><td>Non</td><td>Oui</td></tr>
+<tr><th scope="row">Lien mis en avant (animation)</th><td>Non</td><td>Oui</td></tr>
+<tr><th scope="row">Bouton Hoplien en bas</th><td>Oui</td><td>Non</td></tr>
+</tbody></table>
+<p class="petit-txt">Pro : 0,99 € pour un an jusqu'au 31 décembre, puis 4,99 €, payé une fois. <a href="{R}pro/?src=lien-en-bio">Voir l'offre Pro</a></p>
+<h2>Pourquoi Hoplien pour votre lien en bio</h2>
+<ul>
+<li><b>En français, de bout en bout</b> : l'éditeur, l'aide et le support.</li>
+<li><b>Une adresse courte</b> qui se dit à voix haute et tient sur une carte de visite : hoplien.fr/@vous.</li>
+<li><b>Tout au même endroit</b> : votre page, vos <a href="{R}">liens courts</a> et vos QR codes dans le même compte.</li>
+<li><b>Des liens vérifiés</b> contre les sites dangereux connus, et des données hébergées en Europe.</li>
+</ul>
+<h2 id="questions">Questions fréquentes</h2>
+<div class="faq">""" + _BIO_FAQ_HTML + """</div>
+<h2>Nos guides sur le lien en bio</h2>
+<ul>
+<li><a href="{R}guides/linktree-c-est-quoi/">Linktree, c'est quoi ?</a></li>
+<li><a href="{R}guides/lien-en-bio-instagram/">Lien en bio Instagram : l'ajouter et mettre plusieurs liens</a></li>
+<li><a href="{R}guides/mettre-un-lien-en-bio-tiktok/">Mettre un lien en bio TikTok</a></li>
+<li><a href="{R}guides/que-veut-dire-lien-en-bio/">Que veut dire « lien en bio » ?</a></li>
+<li><a href="{R}guides/creer-un-linktree-gratuit/">Créer un Linktree gratuit en français</a></li>
+</ul>
+<p class="lb-cta"><a class="btn" href="{R}compte/?src=lien-en-bio-bas#bio">Créer ma page lien en bio</a></p>
+</div>""", schema=[{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": r}} for q, r in BIO_FAQ]},
+ {"@context": "https://schema.org", "@type": "WebApplication", "name": "Hoplien, lien en bio", "url": BASE + "/lien-en-bio/", "applicationCategory": "SocialNetworkingApplication", "operatingSystem": "Tous", "inLanguage": "fr", "offers": [{"@type": "Offer", "price": "0", "priceCurrency": "EUR", "name": "Gratuit"}, {"@type": "Offer", "price": "0.99", "priceCurrency": "EUR", "name": "Pro, 1 an (offre jusqu'au 31 décembre 2026)"}]},
+ {"@context": "https://schema.org", "@type": "HowTo", "name": "Créer sa page lien en bio gratuite", "step": [{"@type": "HowToStep", "text": "Ouvrez Mon compte et entrez votre e-mail, puis le code reçu."}, {"@type": "HowToStep", "text": "Touchez Ma page bio, choisissez votre adresse hoplien.fr/@vous et ajoutez vos liens."}, {"@type": "HowToStep", "text": "Copiez l'adresse et collez-la dans la bio de vos réseaux."}]}])
 
 # Connecteur IA (MCP)
 MCP_URL = "https://txvrlvcxfnylnrpdrxtt.supabase.co/functions/v1/hop-mcp"
@@ -592,7 +663,7 @@ Allow: /
 Sitemap: https://hoplien.fr/sitemap.xml
 """
 open(os.path.join(ROOT, "robots.txt"), "w").write(ROBOTS)
-LLMS = "# Hoplien\n\n> Hoplien (hoplien.fr) est un raccourcisseur de liens français, gratuit et sans inscription. Il transforme un long lien en lien court (hoplien.fr/ab3k9), crée un QR code téléchargeable, affiche un aperçu de 5 secondes sans pub qui montre la destination avant la redirection, et vérifie chaque lien contre les arnaques.\n\n## Fonctions\n\n- Raccourcir un lien gratuitement, sans compte : collez le lien sur https://hoplien.fr/\n- QR code gratuit, sans expiration, à télécharger en image\n- Compte gratuit sans mot de passe (code à 6 chiffres par e-mail) : nom personnalisé (hoplien.fr/soldes-noel), liste de ses liens et nombre de clics par jour\n- Anti-arnaque : sites dangereux, traceurs d'adresse IP et liens déjà raccourcis refusés ; signalement public des liens (https://hoplien.fr/signaler/)\n- Connecteur IA (MCP) pour Claude, ChatGPT et Le Chat : https://hoplien.fr/ia/ (adresse personnelle dans Mon compte, compte gratuit requis ; transport HTTP ; outils raccourcir_lien, qr_code, mes_liens)\n- Appli installable (PWA) sur Android, iPhone et ordinateur, avec partage de lien depuis le menu Partager sur Android : https://hoplien.fr/appli/\n- Données hébergées dans l'Union européenne, aucune adresse IP des visiteurs enregistrée\n\n## Pages utiles\n\n" + "".join(f"- [{g['titre']}]({BASE}/guides/{g['slug']}/): {g['desc']}\n" for g in GUIDES) + "- [Mentions légales](https://hoplien.fr/mentions-legales/)\n\n## Contact\n\ncontact@hoplien.fr\n"
+LLMS = "# Hoplien\n\n> Hoplien (hoplien.fr) est un raccourcisseur de liens français, gratuit et sans inscription. Il transforme un long lien en lien court (hoplien.fr/ab3k9), crée un QR code téléchargeable, affiche un aperçu de 5 secondes sans pub qui montre la destination avant la redirection, et vérifie chaque lien contre les arnaques.\n\n## Fonctions\n\n- Raccourcir un lien gratuitement, sans compte : collez le lien sur https://hoplien.fr/\n- QR code gratuit, sans expiration, à télécharger en image\n- Compte gratuit sans mot de passe (code à 6 chiffres par e-mail) : nom personnalisé (hoplien.fr/soldes-noel), liste de ses liens et nombre de clics par jour\n- Anti-arnaque : sites dangereux, traceurs d'adresse IP et liens déjà raccourcis refusés ; signalement public des liens (https://hoplien.fr/signaler/)\n- Connecteur IA (MCP) pour Claude, ChatGPT et Le Chat : https://hoplien.fr/ia/ (adresse personnelle dans Mon compte, compte gratuit requis ; transport HTTP ; outils raccourcir_lien, qr_code, mes_liens)\n- Page lien en bio gratuite (alternative française à Linktree) : https://hoplien.fr/lien-en-bio/ ; chaque page a l'adresse hoplien.fr/@nom (réseaux sociaux, liens, images, statistiques de clics ; en Pro jusqu'à 10 pages et personnalisation complète)\n- Appli installable (PWA) sur Android, iPhone et ordinateur, avec partage de lien depuis le menu Partager sur Android : https://hoplien.fr/appli/\n- Données hébergées dans l'Union européenne, aucune adresse IP des visiteurs enregistrée\n\n## Pages utiles\n\n" + "".join(f"- [{g['titre']}]({BASE}/guides/{g['slug']}/): {g['desc']}\n" for g in GUIDES) + "- [Mentions légales](https://hoplien.fr/mentions-legales/)\n\n## Contact\n\ncontact@hoplien.fr\n"
 open(os.path.join(ROOT, "llms.txt"), "w").write(LLMS)
 MANIF = {"id": "/", "name": "Hoplien : raccourcisseur de liens", "short_name": "Hoplien", "description": "Raccourcisseur de liens gratuit, QR codes et clics", "start_url": "/?pwa=1", "scope": "/", "display": "standalone", "orientation": "portrait", "categories": ["utilities", "productivity"], "share_target": {"action": "/", "method": "GET", "params": {"title": "t", "text": "x", "url": "u"}}, "shortcuts": [{"name": "Mes liens", "url": "/compte/", "icons": [{"src": "/assets/icon-192.png", "sizes": "192x192"}]}, {"name": "Connecteur IA", "url": "/ia/", "icons": [{"src": "/assets/icon-192.png", "sizes": "192x192"}]}], "background_color": "#EDF1FF", "theme_color": "#2F4BFF", "lang": "fr", "icons": [{"src": "/assets/icon-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "/assets/icon-512.png", "sizes": "512x512", "type": "image/png"}]}
 open(os.path.join(ROOT, "site.webmanifest"), "w").write(json.dumps(MANIF, ensure_ascii=False, indent=1))

@@ -9,6 +9,7 @@
 - Compte gratuit sans mot de passe (code à 6 chiffres par e-mail) : nom personnalisé (hoplien.fr/soldes-noel), liste de ses liens et nombre de clics par jour
 - Anti-arnaque : sites dangereux, traceurs d'adresse IP et liens déjà raccourcis refusés ; signalement public des liens (https://hoplien.fr/signaler/)
 - Connecteur IA (MCP) pour Claude, ChatGPT et Le Chat : https://hoplien.fr/ia/ (adresse personnelle dans Mon compte, compte gratuit requis ; transport HTTP ; outils raccourcir_lien, qr_code, mes_liens)
+- Page lien en bio gratuite (alternative française à Linktree) : https://hoplien.fr/lien-en-bio/ ; chaque page a l'adresse hoplien.fr/@nom (réseaux sociaux, liens, images, statistiques de clics ; en Pro jusqu'à 10 pages et personnalisation complète)
 - Appli installable (PWA) sur Android, iPhone et ordinateur, avec partage de lien depuis le menu Partager sur Android : https://hoplien.fr/appli/
 - Données hébergées dans l'Union européenne, aucune adresse IP des visiteurs enregistrée
 
