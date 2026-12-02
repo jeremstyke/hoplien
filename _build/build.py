@@ -50,7 +50,7 @@ def page(path, title, desc, body, robots="index,follow", schema=None, qr=False, 
 {ICON}
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/icon-32.png"><link rel="apple-touch-icon" href="/assets/icon-180.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#2F4BFF">
 {FONTS}
-<link rel="stylesheet" href="{R}assets/hop.css?v=23">
+<link rel="stylesheet" href="{R}assets/hop.css?v=25">
 {sch}
 </head>
 <body>
@@ -283,7 +283,7 @@ page("/compte/", "Mon compte Hoplien : mes liens courts et leurs clics", "Retrou
       <button class="btn rouge" id="sup-compte" type="button">Supprimer définitivement mon compte</button>
     </details>
   </div>
-  <script src="/assets/bio-edit.js?v=4" defer></script>
+  <script src="/assets/bio-edit.js?v=6" defer></script>
   <div class="qr-modal cache" id="st-m" role="dialog" aria-modal="true" aria-label="Statistiques du lien"><div class="st-boite"><div class="st-tete"><h2 id="st-t"></h2><button class="btn clair petit" id="st-x" type="button">Fermer</button></div><div id="st-c"></div></div></div>
   <div class="qr-modal cache" id="qr-m" role="dialog" aria-modal="true" aria-label="QR code du lien">
     <div class="qr-boite"><p class="qr-titre" id="qr-t"></p><canvas id="qr-cv" width="240" height="240"></canvas><div class="qr-act"><button class="btn" id="qr-dl" type="button">Télécharger</button><button class="btn clair" id="qr-x" type="button">Fermer</button></div></div>

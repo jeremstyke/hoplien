@@ -461,3 +461,34 @@ pre.code{white-space:pre;overflow-x:auto;word-break:normal}
 .bi-pg{display:grid;grid-template-columns:1fr 1fr;gap:4px 14px}.bi-pg label{margin:8px 0 0!important;font-size:14px!important}
 .bi-pg select{display:block;width:100%;margin-top:4px;font:inherit;padding:8px;border:2px solid var(--encre);border-radius:10px;background:#fff}
 .bi-c{display:flex;align-items:center;gap:8px;margin-top:4px}.bi-c input[type=color]{width:56px;height:38px;border:2px solid var(--encre);border-radius:10px;padding:2px;background:#fff}
+/* Interrupteur Mes liens courts / Ma page bio */
+.bi-switch{display:inline-flex;background:var(--blanc);border-radius:999px;padding:4px;box-shadow:0 0 0 2px var(--encre);margin:0 0 18px}
+.bi-switch button{font:700 15px/1 inherit;font-family:inherit;border:0;background:none;color:var(--encre);padding:11px 18px;border-radius:999px;cursor:pointer}
+.bi-switch button.on{background:var(--encre);color:#fff}.bi-switch button:focus-visible{outline:3px solid var(--bleu);outline-offset:2px}
+#v-moi:not(.vue-bio) #tb-bio{display:none}
+#v-moi.vue-bio>:not(.bi-switch):not(#tb-bio){display:none}
+/* Éditeur enrichi */
+.bi-cols{display:grid;gap:26px;margin-top:16px}@media(min-width:980px){.bi-cols{grid-template-columns:minmax(0,1fr) 340px;align-items:start}}
+.bi-bloc{border:2px solid #D5DCF7;border-radius:16px;padding:4px 16px 16px;margin:0 0 14px;background:#fff}
+.bi-bloc summary{font:700 18px/1.3 "Familjen Grotesk",system-ui,sans-serif;padding:12px 0 4px;cursor:pointer}
+.bi-bloc label{display:block;font-weight:700;font-size:15px;margin:12px 0 5px}
+.bi-bloc input:not([type=radio]):not([type=file]):not([type=color]),.bi-bloc textarea,.bi-bloc select{width:100%;box-sizing:border-box;font:inherit;padding:10px 12px;border:2px solid var(--encre);border-radius:12px;background:#fff;color:var(--encre)}
+.bi-bloc select:disabled,.bi-bloc input:disabled{opacity:.55;cursor:not-allowed}
+.bi-bloc label>select{margin-top:5px;font-weight:400}
+.bi-g2{display:grid;gap:0 14px}@media(min-width:560px){.bi-g2{grid-template-columns:1fr 1fr}}
+.bi-aide{margin:2px 0 8px;font-size:14px;color:#5A6185}
+.bi-pro{display:inline-block;font-size:11px;background:var(--encre);color:#fff;border-radius:6px;padding:2px 6px;vertical-align:2px;margin-left:4px}
+.bi-avt{width:56px;height:56px;border-radius:50%;background:var(--ciel);border:2px solid var(--encre);overflow:hidden;flex:none}.bi-avt img{width:100%;height:100%;object-fit:cover;display:block}
+.bi-l1{display:flex;gap:6px}.bi-l1 .bi-e{width:56px!important;flex:none;text-align:center;padding-left:4px!important;padding-right:4px!important}
+.bi-sec{background:#F4F6FF;border:2px dashed #B8C2F0}
+.bi-mav{display:flex!important;align-items:center;gap:6px;font-weight:400!important;font-size:14px!important;margin:4px 0 0!important}.bi-mav.lk{opacity:.55}
+.bi-rs{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:8px}
+.bi-r{display:grid;grid-template-columns:150px 1fr 34px;gap:6px;align-items:center}@media(max-width:520px){.bi-r{grid-template-columns:1fr 34px}.bi-r .bi-ru{grid-column:1}.bi-r .bi-rk{grid-column:1/-1}}
+.bi-r .bi-x{width:34px;height:34px;border:2px solid var(--encre);border-radius:9px;background:#fff;cursor:pointer;font:700 14px system-ui;color:var(--encre)}
+.bi-act2{display:flex;gap:10px;flex-wrap:wrap}
+.bi-ppt{font-weight:700;margin:10px 0 0}
+.bi-c{display:flex;gap:8px;margin-top:5px}
+.bi-apercu{position:sticky;top:16px}.bi-at{font-weight:700;margin:0 0 8px;text-align:center}
+.bi-tel{width:320px;max-width:100%;height:640px;margin:0 auto;border:10px solid var(--encre);border-radius:38px;overflow:hidden;background:#fff}
+.bi-tel iframe{width:100%;height:100%;border:0;display:block}
+@media(max-width:979px){.bi-tel{height:560px}}
