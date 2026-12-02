@@ -24,7 +24,7 @@ var HOP={url:null,code:null};
   var p=location.pathname.replace(/^\/+|\/+$/g,"").toLowerCase();
   // Page lien en bio : hoplien.fr/@nom
   try{p=decodeURIComponent(p)}catch(e){}
-  if(p.charAt(0)==="@"){document.documentElement.className="bio";var sc=document.createElement("script");sc.src="/assets/bio.js?v=8";document.head.appendChild(sc);return}
+  if(p.charAt(0)==="@"){document.documentElement.className="bio";var sc=document.createElement("script");sc.src="/assets/bio.js?v=10";document.head.appendChild(sc);return}
   var PAGES={"compte":1,"guides":1,"signaler":1,"bloque":1,"introuvable":1,"mentions-legales":1,"assets":1};
   if(!/^[a-z0-9][a-z0-9-]{1,38}[a-z0-9]$/.test(p)||PAGES[p]){document.documentElement.className="perdu";return}
   HOP.code=p;

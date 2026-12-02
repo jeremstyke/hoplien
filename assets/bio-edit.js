@@ -51,6 +51,8 @@
   }
   function sel(id,opts,v){return '<select id="'+id+'"'+(PRO?"":" disabled")+'>'+opts.map(function(o){return '<option value="'+o[0]+'"'+(v===o[0]?" selected":"")+'>'+o[1]+'</option>'}).join("")+'</select>'}
   function coul(id,v,def){return '<input type="color" id="'+id+'" value="'+(v||def)+'"'+(PRO?"":" disabled")+'>'}
+  // Liste où seules certaines options sont Pro (marquées d'un cadenas pour les comptes gratuits)
+  function selP(id,opts,v){return '<select id="'+id+'">'+opts.map(function(o){var lk=o[2]&&!PRO;return '<option value="'+o[0]+'"'+(v===o[0]?" selected":"")+(lk?" disabled":"")+'>'+o[1]+(lk?" (Pro)":"")+'</option>'}).join("")+'</select>'}
   function cadenas(){return PRO?"":' <span class="bi-pro">Pro</span>'}
 
   function prendre(j){PAGES=j.pages||[];STATS=j.stats||{};MAX=j.max||1;PRO=!!j.pro;P=j.page||null;S=j.stat||null}
@@ -78,7 +80,7 @@
       '<details class="bi-bloc" open><summary>Réseaux sociaux</summary><p class="bi-aide">Des icônes cliquables sous votre nom.</p><ul class="bi-rs">'+(p.reseaux||[]).map(ligneRs).join("")+'</ul><button type="button" class="btn clair petit" id="bi-rplus">Ajouter un réseau</button>'+
         '<label>Position des icônes'+cadenas()+sel("bi-rp",[["haut","Sous le nom"],["bas","En bas de la page"]],x.reseaux_pos||"haut")+'</label></details>'+
       '<details class="bi-bloc" open><summary>Liens</summary><ul class="bi-ls">'+p.liens.map(ligneLien).join("")+'</ul><div class="bi-act2"><button type="button" class="btn clair petit" id="bi-plus">Ajouter un lien</button><button type="button" class="btn clair petit" id="bi-splus">Ajouter un titre de section</button></div>'+
-        '<label>Effet sur le lien mis en avant'+cadenas()+sel("bi-anim",[["pulse","Il pulse doucement"],["brille","Un reflet passe dessus"],["secoue","Il se secoue"],["rebond","Il rebondit"],["aucune","Aucun effet"]],x.animation||"pulse")+'</label></details>'+
+        '<label>Effet sur le lien mis en avant'+cadenas()+sel("bi-anim",[["pulse","Il pulse doucement"],["battement","Battement de cœur"],["brille","Un reflet passe dessus"],["arcenciel","Contour arc-en-ciel"],["secoue","Il se secoue"],["vibre","Il vibre"],["rebond","Il rebondit"],["zoom","Il grossit et rétrécit"],["clignote","Il clignote"],["aucune","Aucun effet"]],x.animation||"pulse")+'</label></details>'+
       '<details class="bi-bloc" open><summary>Apparence</summary>'+
         '<fieldset class="bi-th"><legend>Thème</legend>'+THEMES.map(function(t){var lk=!PRO&&!GRATUITS[t[0]];return '<label title="'+t[1]+'"'+(lk?' class="lk"':'')+'><input type="radio" name="bi-th" value="'+t[0]+'"'+(lk?' disabled':'')+(p.theme===t[0]?" checked":"")+'><span style="background:'+t[2]+';border-color:'+t[3]+'"><i style="background:'+t[3]+'"></i></span>'+t[1]+(lk?' 🔒':'')+'</label>'}).join("")+'</fieldset>'+
         '<div class="bi-pp'+(PRO?"":" lk")+'"><p class="bi-ppt">Personnalisation Pro'+(PRO?"":' 🔒')+'</p>'+(PRO?'<p class="bi-aide">Vos réglages remplacent les couleurs du thème.</p>':'<p class="bi-aide">Fond en dégradé, vos propres couleurs, 5 styles de boutons, 6 polices, jusqu\'à 10 pages et pas de bouton Hoplien en bas. <a href="/pro/?src=bio-perso">Passer à Pro pour 0,99 € (1 an, offre jusqu\'au 31 décembre)</a></p>')+
@@ -103,6 +105,12 @@
         '<label>Titre de la page<input id="bi-seot" maxlength="70" placeholder="Ex : Atelier Lucie, bijoux faits main" value="'+esc(x.seo_titre||"")+'"'+(PRO?"":" disabled")+'></label>'+
         '<label>Description<textarea id="bi-seod" maxlength="170" rows="2"'+(PRO?"":" disabled")+'>'+esc(x.seo_desc||"")+'</textarea></label></div>'+
       '</details>'+
+      '<details class="bi-bloc" open><summary>Animations</summary><p class="bi-aide">Pour donner vie à votre page. Les options marquées Pro sont réservées à Hoplien Pro.</p><div class="bi-g2">'+
+        '<label>À l\'ouverture de la page'+selP("bi-en",[["aucune","Aucune"],["apparition","Fondu"],["glissement","Les liens glissent vers le haut"],["cascade","Les liens arrivent de côté",1],["zoom","Zoom",1],["rebond","Rebond",1]],x.entree||"aucune")+'</label>'+
+        '<label>Au survol des liens'+selP("bi-sv",[["aucun","Aucun"],["souleve","Le lien se soulève"],["grossit","Le lien grossit",1],["penche","Le lien penche",1],["brille","Un reflet passe",1]],x.survol||"aucun")+'</label>'+
+        '<label>Animation du fond'+selP("bi-fa",[["aucune","Aucune"],["neige","Neige qui tombe"],["confettis","Confettis",1],["bulles","Bulles",1],["etoiles","Étoiles qui scintillent",1],["coeurs","Cœurs qui montent",1],["degrade","Dégradé qui bouge",1]],x.fond_anim||"aucune")+'</label>'+
+        '<label>Animation de la photo'+selP("bi-pa",[["aucune","Aucune"],["halo","Halo lumineux",1],["flotte","Elle flotte",1],["tourne","Elle tourne lentement",1]],x.photo_anim||"aucune")+'</label>'+
+        '</div></details>'+
       '<div class="bi-act"><button type="button" class="btn" id="bi-ok">'+(P?"Enregistrer":"Créer ma page")+'</button>'+(P?'<button type="button" class="lien-btn" id="bi-sup">Supprimer ma page</button>':"")+'</div><p class="bi-msg" role="status"></p>'+
       '</div><div class="bi-apercu"><p class="bi-at">Aperçu</p><div class="bi-tel"><iframe id="bi-ifr" title="Aperçu de votre page"></iframe></div></div></div>';
     if(PRO&&typeof x.en_avant==="number")Z.querySelectorAll(".bi-l").forEach(function(li,i){if(i===x.en_avant){var r=li.querySelector(".bi-ra");if(r)r.checked=true}});
@@ -141,7 +149,7 @@
       if(li.classList.contains("bi-sec"))liens.push({s:1,t:li.querySelector(".bi-t").value.trim()});
       else{liens.push({e:li.querySelector(".bi-e").value.trim(),t:li.querySelector(".bi-t").value.trim(),u:li.querySelector(".bi-u").value.trim(),i:li.dataset.img||undefined,h:li.querySelector(".bi-hid").checked?1:undefined,v:li.querySelector(".bi-vid").checked?1:undefined,d1:li.querySelector(".bi-d1").value||undefined,d2:li.querySelector(".bi-d2").value||undefined});if(li.querySelector(".bi-ra").checked)avant=i}});
     var reseaux=[];Z.querySelectorAll(".bi-r").forEach(function(li){var k=li.querySelector(".bi-rk").value,u=versUrl(k,li.querySelector(".bi-ru").value);if(u)reseaux.push({k:k,u:k==="email"?"mailto:"+u:u})});
-    var th=Z.querySelector('input[name="bi-th"]:checked'),perso={};
+    var th=Z.querySelector('input[name="bi-th"]:checked'),perso={entree:$("#bi-en").value,survol:$("#bi-sv").value,fond_anim:$("#bi-fa").value,photo_anim:$("#bi-pa").value};
     if(PRO){
       var ft=$("#bi-ft").value;
       if(ft==="uni"||ft==="degrade"||ft==="motif"){perso.fond_type=ft;perso.fond=$("#bi-f1").value;if(ft==="degrade"){perso.fond2=$("#bi-f2").value;perso.angle=+$("#bi-ang").value}if(ft==="motif")perso.motif=$("#bi-motif").value}
@@ -162,7 +170,7 @@
     var j={etat:"ok",pro:PRO,nom:d.nom||"votrenom",titre:d.titre||"Votre nom",bio:d.bio,photo:d.photo,theme:d.theme,perso:d.perso,
       liens:d.liens.filter(function(l){return l.s?l.t:l.t||l.u}).map(function(l){return l.s?l:{e:l.e,i:l.i,h:l.h,v:l.v,d1:l.d1,d2:l.d2,t:l.t||l.u,u:/^https?:/i.test(l.u)?l.u:"https://"+(l.u||"exemple.fr")}}),
       reseaux:d.reseaux.map(function(r){return{k:r.k,u:/^(https?:|mailto:)/i.test(r.u)?r.u:"https://"+r.u}})};
-    var doc='<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet"><style>a{pointer-events:none}</style><script>window.HOP_BIO_APERCU=1<\/script><script src="/assets/bio.js?v=8"><\/script></head><body><script>HOP_BIO_RENDU('+JSON.stringify(j).replace(/</g,"\\u003c")+')<\/script></body></html>';
+    var doc='<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet"><style>a{pointer-events:none}</style><script>window.HOP_BIO_APERCU=1<\/script><script src="/assets/bio.js?v=10"><\/script></head><body><script>HOP_BIO_RENDU('+JSON.stringify(j).replace(/</g,"\\u003c")+')<\/script></body></html>';
     f.srcdoc=doc;
   }
   function enregistrer(){
