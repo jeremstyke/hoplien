@@ -154,7 +154,6 @@ page("/", "Raccourcir un lien gratuitement avec Hoplien, outil français", "Racc
   <h1>Un lien trop long ? Hop<span class="slash">/</span> il est court.</h1>
   <p class="chapo">Collez votre lien, il devient court, propre et facile à partager. Gratuit, sans compte, fait en France.</p>
   {OUTIL}
-  {pub()}
   <p class="install"><a class="btn petit clair" id="installer" href="appli/">Installer l'appli (téléphone et PC)</a></p>
 </div>
 <section class="blanc">
@@ -524,7 +523,6 @@ def page_guide(g):
 <div class="wrap g-grille">
 <article class="g-corps">
 <nav class="g-som" aria-label="Sommaire"><p>Dans ce guide</p><ol>{som}</ol></nav>
-{pub(True)}
 {corps}
 {mat}
 <h2 id="questions">Questions fréquentes</h2>
