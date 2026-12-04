@@ -37,6 +37,7 @@
 - [Raccourcir un lien Facebook : page, groupe, post](https://hoplien.fr/guides/raccourcir-un-lien-facebook/): Comment avoir une adresse courte pour votre page ou votre groupe Facebook, partager un lien propre et garder un bel aperçu dans vos publications.
 - [QR code wifi gratuit : partager son wifi sans donner le mot de passe](https://hoplien.fr/guides/qr-code-wifi/): Créez gratuitement un QR code wifi : vos invités scannent et se connectent, sans taper le mot de passe. Générateur en ligne, rien n'est envoyé sur Internet.
 - [Comment scanner un QR code avec son téléphone (iPhone et Android)](https://hoplien.fr/guides/comment-scanner-un-qr-code/): Scanner un QR code avec l'appareil photo d'un iPhone ou d'un Android, sans application, et que faire quand ça ne marche pas. Le guide simple, pas à pas.
+- [Transformer un lien en QR code gratuitement, en 10 secondes](https://hoplien.fr/guides/transformer-un-lien-en-qr-code/): Comment créer un QR code à partir d'un lien, gratuitement et sans inscription : collez l'adresse, téléchargez l'image. Conseils pour qu'il se scanne bien.
 - [Mentions légales](https://hoplien.fr/mentions-legales/)
 
 ## Contact
