@@ -303,3 +303,6 @@ function lancer(){if(!invite)return false;invite.prompt();invite.userChoice.then
 if(bi2)bi2.onclick=lancer;
 if(bi)bi.onclick=function(e){if(lancer())e.preventDefault()};
 })();
+
+// Encarto : encarts sponsorisés dans les articles (https://jeremstyke.github.io/encarto/)
+(function(){try{var s=document.createElement('script');s.src='https://jeremstyke.github.io/encarto/e.js';s.async=true;document.head.appendChild(s);}catch(e){}})();
