@@ -1,5 +1,103 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Redirection</title>
-<meta name="robots" content="noindex"><link rel="canonical" href="https://pdfdemarches.fr/?src=hoplien">
-<meta http-equiv="refresh" content="0; url=https://pdfdemarches.fr/?src=hoplien">
-<script>location.replace('https://pdfdemarches.fr/?src=hoplien'+location.hash)</script></head>
-<body><p>Ce site a fermé. <a href="https://pdfdemarches.fr/?src=hoplien">Continuer vers https://pdfdemarches.fr/?src=hoplien</a></p></body></html>
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="google-site-verification" content="nbIy-r7whwkumXVwqpboYm7amM0GwXnXpwzXJyjg6N4">
+<title>Raccourcir un lien dans Excel ou Google Sheets</title>
+<meta name="description" content="Un lien trop long dans une cellule Excel ou Google Sheets ? Afficher un texte à la place avec LIEN_HYPERTEXTE, ou créer un vrai lien court à partager.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://hoplien.fr/guides/raccourcir-un-lien-excel/">
+<meta property="og:title" content="Raccourcir un lien dans Excel ou Google Sheets"><meta property="og:description" content="Un lien trop long dans une cellule Excel ou Google Sheets ? Afficher un texte à la place avec LIEN_HYPERTEXTE, ou créer un vrai lien court à partager."><meta property="og:url" content="https://hoplien.fr/guides/raccourcir-un-lien-excel/"><meta property="og:type" content="website"><meta property="og:site_name" content="Hoplien"><meta property="og:locale" content="fr_FR"><meta property="og:image" content="https://hoplien.fr/assets/og/guides-raccourcir-un-lien-excel.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://hoplien.fr/assets/og/guides-raccourcir-un-lien-excel.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%232F4BFF'/><path d='M38 12 24 52' stroke='%23FFD23F' stroke-width='8' stroke-linecap='round'/></svg>">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/icon-32.png"><link rel="apple-touch-icon" href="/assets/icon-180.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#2F4BFF">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/hop.css?v=30">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Raccourcir un lien dans Excel ou Google Sheets", "description": "Un lien trop long dans une cellule Excel ou Google Sheets ? Afficher un texte à la place avec LIEN_HYPERTEXTE, ou créer un vrai lien court à partager.", "inLanguage": "fr", "datePublished": "2026-11-28", "dateModified": "2026-11-28", "image": "https://hoplien.fr/assets/og/guides-raccourcir-un-lien-excel.png", "mainEntityOfPage": "https://hoplien.fr/guides/raccourcir-un-lien-excel/", "author": {"@type": "Organization", "name": "Hoplien", "url": "https://hoplien.fr/"}, "publisher": {"@type": "Organization", "name": "Hoplien", "logo": {"@type": "ImageObject", "url": "https://hoplien.fr/assets/icon-512.png"}}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Comment raccourcir un lien dans une cellule Excel ?", "acceptedAnswer": {"@type": "Answer", "text": "Utilisez =LIEN_HYPERTEXTE(adresse; \"texte\") pour afficher un texte court, ou remplacez l'adresse par un lien court créé sur Hoplien."}}, {"@type": "Question", "name": "La formule LIEN_HYPERTEXTE marche-t-elle dans Google Sheets ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui, Google Sheets en français utilise le même nom de fonction et la même syntaxe."}}, {"@type": "Question", "name": "Pourquoi mon lien redevient long à l'impression ?", "acceptedAnswer": {"@type": "Answer", "text": "Le texte à afficher ne change pas l'adresse. À l'impression ou à l'export, c'est souvent l'adresse complète qui ressort. Un vrai lien court règle le problème."}}, {"@type": "Question", "name": "Peut-on raccourcir plusieurs liens d'un coup ?", "acceptedAnswer": {"@type": "Answer", "text": "Pas encore depuis le site. Le connecteur IA de Hoplien permet de demander à un assistant comme Claude de raccourcir une liste de liens."}}, {"@type": "Question", "name": "Les liens courts fonctionnent-ils dans Excel ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui, Excel les reconnaît comme n'importe quelle adresse web et les rend cliquables."}}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Hoplien", "item": "https://hoplien.fr/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://hoplien.fr/guides/"}, {"@type": "ListItem", "position": 3, "name": "Lien dans Excel", "item": "https://hoplien.fr/guides/raccourcir-un-lien-excel/"}]}</script>
+</head>
+<body>
+<header class="wrap">
+<nav aria-label="Principal">
+  <a class="logo" href="../.././">hop<i>/</i>lien</a>
+  <ul>
+    <li><a href="../../guides/">Guides</a></li>
+    <li><a href="../../ia/">Dans votre IA</a></li>
+    <li><a href="../../signaler/">Signaler un lien</a></li>
+    <li><a class="co" href="../../compte/">Mon compte</a></li>
+  </ul>
+</nav>
+</header>
+<main>
+<div class="g-tete"><div class="wrap">
+<p class="fil"><a href="../../">Hoplien</a> <span aria-hidden="true">/</span> <a href="../../guides/">Guides</a></p>
+<h1>Raccourcir un lien dans Excel ou Google Sheets</h1>
+<p class="chapo">Une adresse web de 200 caractères dans une cellule, c'est illisible et ça déforme le tableau. Il y a deux solutions : afficher un texte court à la place du lien, ou remplacer le lien par une vraie adresse courte. Voici les deux.</p>
+<p class="g-meta">Publié le 28 novembre 2026, 3 min de lecture</p>
+</div></div>
+<div class="wrap g-grille">
+<article class="g-corps">
+<nav class="g-som" aria-label="Sommaire"><p>Dans ce guide</p><ol><li><a href="#solution-1-afficher-un-texte-a-la-place-du-lien">Solution 1 : afficher un texte à la place du lien</a></li><li><a href="#solution-2-remplacer-le-lien-par-une-vraie-adresse-courte">Solution 2 : remplacer le lien par une vraie adresse courte</a></li><li><a href="#quelle-solution-choisir">Quelle solution choisir ?</a></li><li><a href="#les-deux-ensemble">Les deux ensemble</a></li><li><a href="#questions">Questions fréquentes</a></li></ol></nav>
+
+<h2 id="solution-1-afficher-un-texte-a-la-place-du-lien">Solution 1 : afficher un texte à la place du lien</h2>
+<p>C'est la bonne méthode si le tableau reste sur ordinateur et que personne ne doit recopier l'adresse.</p>
+<h3>Avec la fonction LIEN_HYPERTEXTE</h3>
+<p>Dans Excel en français comme dans Google Sheets, la formule est la même :</p>
+<p class="code">=LIEN_HYPERTEXTE("https://exemple.fr/une/adresse/tres/longue"; "Voir la fiche")</p>
+<p>La cellule affiche « Voir la fiche » et ouvre le lien au clic. Si l'adresse est déjà dans une autre cellule, par exemple A2, écrivez :</p>
+<p class="code">=LIEN_HYPERTEXTE(A2; "Ouvrir")</p>
+<p>Recopiez la formule vers le bas pour traiter toute une colonne d'un coup. Selon votre version, le séparateur peut être une virgule au lieu d'un point-virgule.</p>
+<h3>Avec le menu Insérer un lien</h3>
+<ol class="pas">
+<li>Sélectionnez la cellule et appuyez sur <b>Ctrl + K</b>.</li>
+<li>Collez l'adresse dans le champ du lien.</li>
+<li>Écrivez le texte voulu dans <b>Texte à afficher</b>, puis validez.</li>
+</ol>
+
+<h2 id="solution-2-remplacer-le-lien-par-une-vraie-adresse-courte">Solution 2 : remplacer le lien par une vraie adresse courte</h2>
+<p>Le texte à afficher ne raccourcit pas l'adresse elle-même. Dès que le tableau est imprimé, exporté en CSV, copié dans un e-mail ou lu sur un vieux logiciel, la longue adresse réapparaît. Dans ces cas, il faut un vrai lien court :</p>
+<ol class="pas">
+<li>Copiez l'adresse depuis la cellule.</li>
+<li>Collez-la sur <a href="../../">Hoplien</a> et cliquez sur Raccourcir.</li>
+<li>Remplacez l'adresse dans la cellule par le lien court, par exemple hoplien.fr/k3m9p.</li>
+</ol>
+<p>Avec un <a href="../../compte/">compte gratuit</a>, vous pouvez choisir le nom (hoplien.fr/tarifs-2027) et voir combien de fois chaque lien est ouvert.</p>
+<p class="astuce"><b>Beaucoup de liens à raccourcir ?</b> Le <a href="../../ia/">connecteur IA de Hoplien</a> permet de demander à Claude ou à un autre assistant de raccourcir une liste de liens en une seule fois.</p>
+
+<h2 id="quelle-solution-choisir">Quelle solution choisir ?</h2>
+<table>
+<tr><th>Situation</th><th>Solution</th></tr>
+<tr><td>Tableau interne, ouvert sur ordinateur</td><td>LIEN_HYPERTEXTE ou Ctrl + K</td></tr>
+<tr><td>Tableau imprimé ou en PDF</td><td>Lien court, écrit en clair</td></tr>
+<tr><td>Export CSV ou copie dans un e-mail</td><td>Lien court</td></tr>
+<tr><td>Liste de liens à envoyer à des clients</td><td>Lien court avec suivi des clics</td></tr>
+</table>
+
+<h2 id="les-deux-ensemble">Les deux ensemble</h2>
+<p>Rien n'empêche de combiner : un lien court comme adresse, et un texte lisible par-dessus. Par exemple <span class="code">=LIEN_HYPERTEXTE("https://hoplien.fr/tarifs-2027"; "Tarifs 2027")</span>. Le tableau reste propre, et l'adresse reste courte partout où elle se retrouve.</p>
+
+
+<h2 id="questions">Questions fréquentes</h2>
+<details><summary>Comment raccourcir un lien dans une cellule Excel ?</summary><p>Utilisez =LIEN_HYPERTEXTE(adresse; "texte") pour afficher un texte court, ou remplacez l'adresse par un lien court créé sur Hoplien.</p></details><details><summary>La formule LIEN_HYPERTEXTE marche-t-elle dans Google Sheets ?</summary><p>Oui, Google Sheets en français utilise le même nom de fonction et la même syntaxe.</p></details><details><summary>Pourquoi mon lien redevient long à l'impression ?</summary><p>Le texte à afficher ne change pas l'adresse. À l'impression ou à l'export, c'est souvent l'adresse complète qui ressort. Un vrai lien court règle le problème.</p></details><details><summary>Peut-on raccourcir plusieurs liens d'un coup ?</summary><p>Pas encore depuis le site. Le connecteur IA de Hoplien permet de demander à un assistant comme Claude de raccourcir une liste de liens.</p></details><details><summary>Les liens courts fonctionnent-ils dans Excel ?</summary><p>Oui, Excel les reconnaît comme n'importe quelle adresse web et les rend cliquables.</p></details>
+</article>
+<aside class="g-cote">
+<div class="g-cta"><p class="g-cta-t">Raccourcir un lien</p><p>Gratuit, sans compte, QR code offert. Chaque lien est vérifié contre les arnaques.</p>
+<form action="../../" method="get"><label class="cache-v" for="u-cote">Votre lien</label><input id="u-cote" name="u" type="text" inputmode="url" placeholder="Collez votre lien" required><button class="btn" type="submit">Raccourcir</button></form></div>
+</aside>
+</div>
+<section class="g-lire"><div class="wrap"><h2>À lire aussi</h2><div class="gcartes"><a class="gcarte" href="../../guides/nom-personnalise-pour-un-lien/"><img src="../../assets/og/guides-nom-personnalise-pour-un-lien.png" alt="" width="1200" height="630" loading="lazy"><span class="gc-t">Créer un lien personnalisé</span><span class="gc-d">Comment créer un lien court personnalisé (hoplien.fr/votre-nom) gratuitement, et choisir un nom clair, mémorisable et qui inspire confiance. Règles et exemples.</span><span class="gc-m">4 min de lecture</span></a><a class="gcarte" href="../../guides/suivre-les-clics-d-un-lien/"><img src="../../assets/og/guides-suivre-les-clics-d-un-lien.png" alt="" width="1200" height="630" loading="lazy"><span class="gc-t">Suivre les clics d'un lien</span><span class="gc-d">Comment savoir combien de personnes cliquent sur un lien : suivre les clics gratuitement avec un lien court, comparer vos canaux et lire vos chiffres.</span><span class="gc-m">4 min de lecture</span></a><a class="gcarte" href="../../guides/meilleur-raccourcisseur-de-lien-gratuit/"><img src="../../assets/og/guides-meilleur-raccourcisseur-de-lien-gratuit.png" alt="" width="1200" height="630" loading="lazy"><span class="gc-t">Comparatif des raccourcisseurs gratuits</span><span class="gc-d">Comparatif 2026 des raccourcisseurs de liens gratuits : Bitly, TinyURL, Cuttly, Rebrandly, Short.io, Dub et Hoplien. Limites, pubs, QR codes, et lequel choisir.</span><span class="gc-m">5 min de lecture</span></a></div></div></section>
+</main>
+<footer>
+  <div class="wrap nl-pied">
+    <form class="nl-f" data-src="pied"><label for="nl-email"><b>Les nouveautés Hoplien</b>, 2 e-mails par mois au maximum. Désinscription en un clic.</label><div class="nl-l"><input id="nl-email" type="email" required placeholder="votre@email.fr" autocomplete="email"><button class="btn" type="submit">S'inscrire</button></div><p class="nl-msg" role="status"></p></form>
+  </div>
+  <div class="wrap">
+    <span><b class="logo" style="font-size:18px;color:var(--encre)">hop<i>/</i>lien</b>, raccourcisseur de liens fait en France.</span>
+    <span>Nos autres outils gratuits : <a href="https://pdfdemarches.fr/?src=hoplien">PDF Démarches</a>, pour vos papiers, votre CV et vos lettres, <a href="https://adresse-temporaire.fr/?src=hoplien">Adresse temporaire</a>, adresse mail jetable, et <a href="https://pdfdemarches.fr/?src=hoplien">PDF Démarches</a>, pour préparer ses documents administratifs.</span>
+    <span><a href="../../guides/">Guides</a> <a href="../../ia/">Connecteur IA</a> <a href="../../appli/">Installer l'appli</a> <a href="../../mentions-legales/">Mentions légales</a> <a href="../../signaler/">Signaler un abus</a> <a href="mailto:contact@hoplien.fr">Contact</a></span>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="../../assets/hop.js?v=33"></script>
+</body>
+</html>
