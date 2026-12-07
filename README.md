@@ -124,3 +124,6 @@ Hoplien est édité par un développeur indépendant français, également édit
 **contact@hoplien.fr** · [Mentions légales](https://hoplien.fr/mentions-legales/)
 
 <sub>Le code de ce dépôt est publié pour le service hoplien.fr. Tous droits réservés, sauf la bibliothèque qrcode-generator (licence MIT).</sub>
+
+## Fermé le 7 décembre 2026
+Décision de Jeremy : Hoplien est fermé. L'accueil, les guides, l'IA, l'appli, Pro et la newsletter redirigent vers https://encartoads.com/?src=hoplien. Les liens courts existants (404.html, pages de liens_jeremy.py) continuent de fonctionner, et /compte/ reste ouvert pour que chacun puisse gérer ou supprimer son compte (RGPD). Plus aucune publication.
