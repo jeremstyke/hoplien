@@ -361,7 +361,6 @@ QR = [
 <li><b>Dropbox ou OneDrive</b> : même principe, créez un lien de partage en lecture.</li>
 <li><b>Votre site</b>, si vous en avez un : envoyez le fichier dans la bibliothèque de médias et copiez son adresse.</li>
 </ul>
-<p>Votre PDF est trop lourd pour s'ouvrir vite sur un téléphone ? Réduisez-le d'abord avec l'outil gratuit <a href="https://pdfdemarches.fr/compresser-pdf-2-mo/?src=hoplien">compresser un PDF</a> de PDF Démarches.</p>
 
 <h2>Étape 2 : raccourcir le lien</h2>
 <p>Les liens de partage Google Drive ou Dropbox sont longs. Collez-le sur <a href="{R}">hoplien.fr</a> : vous obtenez un lien court, et donc un QR code plus simple et plus lisible.</p>
