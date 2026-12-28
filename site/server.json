@@ -1,0 +1,14 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "fr.hoplien/hoplien",
+  "title": "Hoplien",
+  "description": "Free French link shortener: short hoplien.fr links, QR codes and click stats.",
+  "version": "1.0.0",
+  "websiteUrl": "https://hoplien.fr/ia/",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://txvrlvcxfnylnrpdrxtt.supabase.co/functions/v1/hop-mcp"
+    }
+  ]
+}

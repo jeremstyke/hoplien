@@ -1,0 +1,35 @@
+name: Renvoi vers JDJWeb
+# 28 déc 2026 (Jeremy) : le site vit sur jdjweb.app/hoplien/ (pages du site) ; hoplien.fr ne sert plus qu'aux liens courts.
+# Les sources sont dans site/ (python3 site/_build/build.py). La racine (servie sur hoplien.fr) est une copie
+# où chaque page renvoie vers sa nouvelle adresse : ne pas la modifier à la main. 404.html y reste actif pour les liens courts hoplien.fr/<code>.
+on:
+  push:
+    branches: [main]
+    paths: ['site/**']
+  schedule:
+    - cron: '54 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: {group: redirect-pages, cancel-in-progress: true}
+jobs:
+  pages:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Construire la copie de renvoi
+        run: |
+          git clone -q --depth 1 https://github.com/jeremstyke/jeremstyke.github.io /tmp/j
+          mkdir /tmp/out
+          cp -r site/. /tmp/out/
+          rm -rf /tmp/out/__pycache__ /tmp/out/_build
+          cp CNAME /tmp/out/
+          JDJ_HOST=https://jdjweb.app JDJ_PREFIX= python3 /tmp/j/.work/jdjweb/hp.py redirect /tmp/out
+      - name: Publier les renvois à la racine (servie sur hoplien.fr)
+        run: |
+          find . -mindepth 1 -maxdepth 1 ! -name .git ! -name .github ! -name site -exec rm -rf {} +
+          cp -r /tmp/out/. .
+          git config user.name "github-actions[bot]"
+          git config user.email "41898499+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || (git commit -qm "Renvois vers JDJWeb" && git pull -q --rebase -X ours && git push -q)

@@ -1,8 +1,9 @@
-// Hoplien : création de liens courts et signalements. La redirection passe par la fonction SQL hop_go (appelée par le Worker Cloudflare).
+// Hoplien : création de liens courts et signalements. La redirection passe par la fonction SQL hop_go (appelée par 404.html).
+// 28 déc 2026 : copie de la version déployée (v23) ; les pages du site vivent sur jdjweb.app/hoplien/ (ajouté aux origines), les liens courts restent en hoplien.fr.
 import { createClient } from "npm:@supabase/supabase-js@2";
 
 const sb = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
-const ORIGINS = ["https://hoplien.fr", "https://www.hoplien.fr", "https://jeremstyke.github.io", "http://localhost:8766"];
+const ORIGINS = ["https://jdjweb.app", "https://hoplien.fr", "https://www.hoplien.fr", "https://jeremstyke.github.io", "http://localhost:8766"];
 const SITE = "https://hoplien.fr";
 const ALPHA = "abcdefghjkmnpqrstuvwxyz23456789";
 const RESERVES = new Set(["admin", "login", "guide", "guides", "aide", "stats", "about", "media", "image", "debug", "compte", "signaler", "bloque", "introuvable", "mentions-legales", "assets", "sitemap", "robots", "api", "contact", "cgu", "confidentialite", "hoplien", "www", "favicon", "static", "app", "connexion", "inscription", "faq", "blog", "pro", "tarifs", "prix", "aide-en-ligne", "support", "admin-hop"]);
@@ -108,6 +109,44 @@ async function mesLiens(email: string) {
   (cs || []).forEach((c: any) => { (parCode[c.code] ||= {})[c.day] = c.n; });
   return (ls || []).map((l) => ({ ...l, jours: parCode[l.code] || {} }));
 }
+// Le compte de Jérémy est Pro d'office, sauf si tm_cfg.hop_jeremy_gratuit = 1 (pour voir la version gratuite)
+async function jeremyPro(em: string) {
+  if (em !== "juryjeremy@gmail.com") return false;
+  const { data } = await sb.from("tm_cfg").select("v").eq("k", "hop_jeremy_gratuit").maybeSingle();
+  return data?.v !== "1";
+}
+async function estPro(em: string) {
+  if (await jeremyPro(em)) return true;
+  const { data: k } = await sb.from("hop_comptes").select("pro_jusqu").eq("email", em).maybeSingle();
+  return !!k?.pro_jusqu && new Date(k.pro_jusqu).getTime() > Date.now();
+}
+// Page lien en bio (hoplien.fr/@nom) : gratuite avec une pub en bas, sans pub en Pro
+const NOM_BIO = /^[a-z0-9][a-z0-9._-]{1,28}[a-z0-9]$/;
+const THEMES = new Set(["bleu", "nuit", "noir", "blanc", "sable", "menthe", "rose", "coucher", "ocean", "foret", "lavande", "citron", "bonbon", "minuit", "aurore", "papier"]);
+const THEMES_GRATUITS = new Set(["bleu", "nuit", "noir", "blanc"]);
+const HEX = /^#[0-9a-f]{6}$/i;
+const IMG = /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/;
+const RESEAUX = new Set(["instagram", "tiktok", "youtube", "facebook", "x", "linkedin", "whatsapp", "snapchat", "pinterest", "twitch", "spotify", "threads", "telegram", "discord", "github", "bluesky", "email", "site"]);
+const JOUR = /^\d{4}-\d{2}-\d{2}$/;
+function perso(x: any) {
+  const o: Record<string, string | number> = {};
+  for (const k of ["fond", "fond2", "texte", "bouton", "bouton_texte", "ombre"]) if (HEX.test(x?.[k])) o[k] = String(x[k]).toLowerCase();
+  const un = (k: string, l: string[]) => { if (l.includes(x?.[k])) o[k] = x[k]; };
+  un("fond_type", ["uni", "degrade", "image", "motif"]); un("motif", ["points", "grille", "vagues", "diagonales", "confettis"]);
+  un("style", ["plein", "contour", "ombre", "doux", "verre", "neon", "minimal"]); un("forme", ["carre", "arrondi", "pilule"]);
+  un("police", ["moderne", "classique", "ronde", "machine", "manuscrite", "affiche", "elegante", "geometrique", "douce", "impact", "magazine", "retro"]);
+  un("photo_forme", ["rond", "carre"]); un("photo_taille", ["petite", "moyenne", "grande"]); un("reseaux_pos", ["haut", "bas"]);
+  un("animation", ["aucune", "pulse", "brille", "secoue", "rebond"]); un("layout", ["classique", "banniere", "gauche"]); un("liens_layout", ["liste", "grille"]);
+  un("taille_texte", ["petit", "normal", "grand"]);
+  const a = Number(x?.angle); if (Number.isInteger(a) && a >= 0 && a <= 360) o.angle = a;
+  const v = Number(x?.voile); if (Number.isInteger(v) && v >= 0 && v <= 80) o.voile = v;
+  const e = Number(x?.en_avant); if (Number.isInteger(e) && e >= 0 && e < 30) o.en_avant = e;
+  if (typeof x?.fond_img === "string" && IMG.test(x.fond_img) && x.fond_img.length <= 260000) o.fond_img = x.fond_img;
+  const st = propre(x?.seo_titre, 70), sd = propre(x?.seo_desc, 170);
+  if (st) o.seo_titre = st; if (sd) o.seo_desc = sd;
+  return o;
+}
+const propre = (x: unknown, n: number) => String(x || "").replace(/[\u0000-\u0009\u000b-\u001f\u007f]/g, "").trim().slice(0, n);
 
 Deno.serve(async (req) => {
   const H = cors(req);
@@ -198,6 +237,8 @@ Deno.serve(async (req) => {
     const { data: ls } = await sb.from("hop_links").select("code").eq("compte", em);
     const codes = (ls || []).map((x) => x.code);
     if (codes.length) { await sb.from("hop_clicks").delete().in("code", codes); await sb.from("hop_links").delete().in("code", codes); }
+    const { data: bios } = await sb.from("hop_bio").select("nom").eq("email", em);
+    if (bios && bios.length) { await sb.from("hop_bio_stats").delete().in("nom", bios.map((x: any) => x.nom)); await sb.from("hop_bio").delete().eq("email", em); }
     const eh = await sha("hope|" + em);
     await sb.from("hop_codes").delete().eq("email", em);
     await sb.from("hop_envois").delete().eq("email_hash", eh);
@@ -216,6 +257,75 @@ Deno.serve(async (req) => {
       await sb.from("hop_comptes").upsert({ email: em, mcp_cle: k }, { onConflict: "email" });
     }
     return J({ ok: true, url: `https://txvrlvcxfnylnrpdrxtt.supabase.co/functions/v1/hop-mcp/k/${k}` });
+  }
+  // Pages lien en bio : 1 page en gratuit, jusqu'à 10 en Pro. Lecture (avec stats 30 jours), enregistrement, suppression
+  if (b.action === "bio_get" || b.action === "bio_save" || b.action === "bio_suppr") {
+    const em = await lireJeton(b.t);
+    if (!em) return J({ ok: false, raison: "jeton" }, 401);
+    const pro = await estPro(em);
+    const { data: mes } = await sb.from("hop_bio").select("nom").eq("email", em);
+    const noms = (mes || []).map((x: any) => x.nom);
+    let choisi = "";
+    if (b.action === "bio_suppr") {
+      const n = String(b.nom || "");
+      if (noms.includes(n)) { await sb.from("hop_bio_stats").delete().eq("nom", n); await sb.from("hop_bio").delete().eq("email", em).eq("nom", n); }
+    }
+    if (b.action === "bio_save") {
+      const p = b.page || {};
+      const ancien = noms.includes(String(p.ancien || "")) ? String(p.ancien) : "";
+      if (!ancien && noms.length >= (pro ? 10 : 1)) return J({ ok: false, raison: pro ? "max" : "pro_multi" }, 403);
+      const nom = String(p.nom || "").toLowerCase().trim().replace(/^@/, "");
+      if (!NOM_BIO.test(nom)) return J({ ok: false, raison: "nom" }, 400);
+      if (RESERVES.has(nom)) return J({ ok: false, raison: "reserve" }, 400);
+      if (nom !== ancien) {
+        const { data: pris } = await sb.from("hop_bio").select("email").eq("nom", nom).maybeSingle();
+        if (pris) return J({ ok: false, raison: "pris" }, 409);
+      }
+      let photo: string | null = p.photo ? String(p.photo) : null;
+      if (photo && (!/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(photo) || photo.length > 120000)) return J({ ok: false, raison: "photo" }, 400);
+      const liens: any[] = [];
+      for (const l of (Array.isArray(p.liens) ? p.liens.slice(0, 30) : [])) {
+        const t = propre(l?.t, 60);
+        if (l?.s) { if (t) liens.push({ s: 1, t }); continue; }
+        if (!String(l?.u || "").trim()) continue;
+        const c = nettoyer(l?.u);
+        if (c.refus) return J({ ok: false, raison: "lien", lien: t || String(l?.u || "").slice(0, 60) }, 400);
+        if (await bloque(c.hote!)) return J({ ok: false, raison: "interdit", lien: t || c.hote }, 400);
+        const e = propre(l?.e, 8).replace(/[<>&"]/g, "");
+        const im = typeof l?.i === "string" && (l.i === "auto" || (IMG.test(l.i) && l.i.length <= 30000)) ? l.i : "";
+        const plus: Record<string, unknown> = {};
+        if (l?.h) plus.h = 1;
+        if (pro && l?.v && /(youtube\.com|youtu\.be|open\.spotify\.com)/.test(c.hote!)) plus.v = 1;
+        if (pro && JOUR.test(String(l?.d1 || ""))) plus.d1 = l.d1;
+        if (pro && JOUR.test(String(l?.d2 || ""))) plus.d2 = l.d2;
+        liens.push({ t: t || c.hote!, u: c.url!, ...(e ? { e } : {}), ...(im ? { i: im } : {}), ...plus });
+      }
+      const reseaux: { k: string; u: string }[] = [];
+      for (const r of (Array.isArray(p.reseaux) ? p.reseaux.slice(0, 18) : [])) {
+        if (!RESEAUX.has(r?.k) || !String(r?.u || "").trim()) continue;
+        if (r.k === "email") { const m = String(r.u).trim().replace(/^mailto:/i, "").slice(0, 254); if (!EMAIL.test(m)) return J({ ok: false, raison: "lien", lien: "e-mail" }, 400); reseaux.push({ k: "email", u: "mailto:" + m }); continue; }
+        const c = nettoyer(r.u);
+        if (c.refus) return J({ ok: false, raison: "lien", lien: r.k }, 400);
+        if (await bloque(c.hote!)) return J({ ok: false, raison: "interdit", lien: r.k }, 400);
+        reseaux.push({ k: r.k, u: c.url! });
+      }
+      for (const l of liens) if (l.u && await dangereux(l.u)) return J({ ok: false, raison: "interdit", lien: l.t }, 400);
+      const ligne = { email: em, nom, titre: propre(p.titre, 60), bio: propre(p.bio, 240), photo, theme: THEMES.has(p.theme) && (pro || THEMES_GRATUITS.has(p.theme)) ? p.theme : "bleu", perso: pro ? perso(p.perso) : {}, liens, reseaux, maj: new Date().toISOString() };
+      const { error } = ancien ? await sb.from("hop_bio").update(ligne).eq("email", em).eq("nom", ancien) : await sb.from("hop_bio").insert(ligne);
+      if (error) { const dup = String(error.code).startsWith("23505"); return J({ ok: false, raison: dup ? "pris" : "serveur" }, dup ? 409 : 500); }
+      if (ancien && ancien !== nom) await sb.from("hop_bio_stats").update({ nom }).eq("nom", ancien);
+      choisi = nom;
+    }
+    const { data: pgs } = await sb.from("hop_bio").select("nom,titre,bio,photo,theme,perso,liens,reseaux").eq("email", em).order("cree");
+    const pages = pgs || [];
+    const stats: Record<string, { vues: number; clics: Record<string, number> }> = {};
+    if (pages.length) {
+      const dep = new Date(Date.now() - 30 * 864e5).toISOString().slice(0, 10);
+      const { data: st } = await sb.from("hop_bio_stats").select("nom,i,n").in("nom", pages.map((x: any) => x.nom)).gte("day", dep).limit(20000);
+      (st || []).forEach((x: any) => { const o = (stats[x.nom] ||= { vues: 0, clics: {} }); if (x.i < 0) o.vues += x.n; else o.clics[x.i] = (o.clics[x.i] || 0) + x.n; });
+    }
+    const page = pages.find((x: any) => x.nom === choisi) || pages[0] || null;
+    return J({ ok: true, pro, max: pro ? 10 : 1, pages, stats, choisi: choisi || (page ? page.nom : null), page, stat: page ? stats[page.nom] || { vues: 0, clics: {} } : null });
   }
   // Newsletter : inscription avec confirmation par e-mail (double opt-in), désinscription en un clic
   if (b.action === "nl_inscrire") {
@@ -257,7 +367,7 @@ Deno.serve(async (req) => {
     const em = await lireJeton(b.t);
     if (!em) return J({ ok: false, raison: "jeton" }, 401);
     const { data: k } = await sb.from("hop_comptes").select("pro_jusqu").eq("email", em).maybeSingle();
-    const pro = (!!k?.pro_jusqu && new Date(k.pro_jusqu).getTime() > Date.now()) || em === "juryjeremy@gmail.com";
+    const pro = (!!k?.pro_jusqu && new Date(k.pro_jusqu).getTime() > Date.now()) || await jeremyPro(em);
     if (!pro) return J({ ok: false, raison: "pro" }, 403);
     const { data: ls } = await sb.from("hop_links").select("code").eq("compte", em).limit(300);
     const codes = (ls || []).map((x) => x.code);
@@ -301,10 +411,10 @@ Deno.serve(async (req) => {
       for (const x of rat) await sb.from("hop_links").update({ compte: em }).eq("code", x.code).eq("cle", x.cle).is("compte", null);
     }
     const { data: k } = await sb.from("hop_comptes").select("pro_jusqu,pro_demande,gid,gr_sub").eq("email", em).maybeSingle();
-    const pro = !!k?.pro_jusqu && new Date(k.pro_jusqu).getTime() > Date.now();
+    const pro = (!!k?.pro_jusqu && new Date(k.pro_jusqu).getTime() > Date.now()) || await jeremyPro(em);
     const attente = !!k?.pro_demande && Date.now() - new Date(k.pro_demande).getTime() < 30 * 864e5;
     const { data: ab } = await sb.from("hop_abonnes").select("confirme,actif").eq("email", em).maybeSingle();
-    return J({ ok: true, email: em, gid: k?.gid || null, gr_sub: k?.gr_sub || null, pro, pro_jusqu: pro ? k!.pro_jusqu : null, pro_attente: attente && !pro, nl: !!(ab?.confirme && ab.actif), liens: await mesLiens(em) });
+    return J({ ok: true, email: em, gid: k?.gid || null, gr_sub: k?.gr_sub || null, pro, pro_jusqu: pro ? k?.pro_jusqu || null : null, pro_attente: attente && !pro, nl: !!(ab?.confirme && ab.actif), liens: await mesLiens(em) });
   }
 
   if (b.action !== "creer") return J({ ok: false }, 400);
