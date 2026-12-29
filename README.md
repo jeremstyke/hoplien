@@ -127,3 +127,10 @@ Hoplien est édité par un développeur indépendant français, également édit
 
 ## Fermé le 7 décembre 2026
 Décision de Jeremy : Hoplien est fermé. L'accueil, les guides, l'IA, l'appli, Pro et la newsletter redirigent vers https://pdfdemarches.fr/?src=hoplien. Les liens courts existants (404.html, pages de liens_jeremy.py) continuent de fonctionner, et /compte/ reste ouvert pour que chacun puisse gérer ou supprimer son compte (RGPD). Plus aucune publication.
+
+## Fermé le 29 déc 2026 (décision de Jeremy)
+Hoplien est fermé : plus de création de liens ni de comptes. hoplien.fr ne sert plus qu'à faire marcher les liens courts déjà publiés :
+- les liens de Jeremy (dossiers à la racine) renvoient tout de suite vers leur page, avec l'aperçu de la page de destination ;
+- les autres codes passent par 404.html (fonction SQL hop_go) ;
+- toute autre adresse renvoie vers https://jdjweb.app/.
+Les sources de l'ancien site restent dans site/ pour mémoire. Garder le domaine hoplien.fr tant que des liens publiés circulent.
