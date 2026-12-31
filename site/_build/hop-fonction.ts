@@ -72,6 +72,7 @@ async function alerte(sujet: string, lignes: string[]) {
 
 // Comptes sans mot de passe : jeton signé envoyé par e-mail
 const SECRET = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") || "x";
+const TEST_EMAIL = "test@hoplien.fr";
 const EMAIL = /^[^\s@<>"]{1,64}@[^\s@<>"]{1,190}\.[a-z]{2,24}$/i;
 const b64u = (x: string) => btoa(unescape(encodeURIComponent(x))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
 const deb64u = (x: string) => { try { return decodeURIComponent(escape(atob(x.replace(/-/g, "+").replace(/_/g, "/")))); } catch { return ""; } };
@@ -206,6 +207,9 @@ Deno.serve(async (req) => {
   if (b.action === "connexion") {
     const em = String(b.email || "").trim().toLowerCase().slice(0, 254);
     if (!EMAIL.test(em)) return J({ ok: false, raison: "email" }, 400);
+    // 1er janv. 2027 (Jeremy) : compte de démonstration pour la vérification Apple de l'appli iPhone (code fixe dans tm_cfg hop_test_code, aucun e-mail envoyé)
+    if (em === TEST_EMAIL) return J({ ok: true });
+    const en = b.lang === "en";
     const eh = await sha("hope|" + em), dep = new Date(Date.now() - 3600e3).toISOString();
     const { count: ni } = await sb.from("hop_envois").select("id", { count: "exact", head: true }).eq("ip_hash", ipH).gte("at", dep);
     const { count: ne } = await sb.from("hop_envois").select("id", { count: "exact", head: true }).eq("email_hash", eh).gte("at", dep);
@@ -214,12 +218,18 @@ Deno.serve(async (req) => {
     const code = String(100000 + (crypto.getRandomValues(new Uint32Array(1))[0] % 900000));
     await sb.from("hop_codes").upsert({ email: em, code_hash: await sha(`hopk|${em}|${code}|${SECRET}`), expire: new Date(Date.now() + 15 * 60e3).toISOString(), essais: 0 }, { onConflict: "email" });
     const html = `<!doctype html><html lang="fr"><body style="margin:0;background:#EDF1FF"><div style="font-family:Arial,Helvetica,sans-serif;max-width:520px;margin:0 auto;background:#fff;color:#12173A;padding:28px 24px"><p style="margin:0 0 18px;font-size:22px;font-weight:bold">hop<span style="color:#2F4BFF">/</span>lien</p><h1 style="font-size:22px;margin:0 0 12px">Votre code de connexion</h1><p style="font-size:15px;line-height:1.5;margin:0 0 16px">Entrez ce code sur Hoplien pour ouvrir votre compte :</p><p style="font-size:36px;font-weight:bold;letter-spacing:8px;margin:0 0 16px;color:#2F4BFF">${code}</p><p style="font-size:13px;color:#5A6185;line-height:1.5;margin:0">Ce code est valable 15 minutes. Vous n'avez rien demandé ? Ignorez ce message : sans le code, personne ne peut entrer.</p><p style="font-size:12px;color:#5A6185;margin:16px 0 0">Hoplien, raccourcisseur de liens gratuit (hoplien.fr), un service de l'éditeur de CVLibre. Cet e-mail est envoyé automatiquement, merci de ne pas y répondre. Un souci ? Écrivez à <a href="mailto:contact@hoplien.fr" style="color:#2F4BFF">contact@hoplien.fr</a>.</p></div></body></html>`;
-    const ok = await envoyer(em, `${code} : votre code de connexion Hoplien`, html, `Votre code de connexion Hoplien : ${code}\n\nValable 15 minutes. Vous n'avez rien demandé ? Ignorez ce message.\n\nE-mail automatique, merci de ne pas y répondre. Un souci ? contact@hoplien.fr`);
+    const ok = en ? await envoyer(em, `${code} is your Hoplien sign-in code`, `<!doctype html><html lang="en"><body style="margin:0;background:#EDF1FF"><div style="font-family:Arial,Helvetica,sans-serif;max-width:520px;margin:0 auto;background:#fff;color:#12173A;padding:28px 24px"><p style="margin:0 0 18px;font-size:22px;font-weight:bold">Hoplien</p><p style="margin:0 0 8px">Your sign-in code:</p><p style="margin:0 0 18px;font-size:34px;font-weight:bold;letter-spacing:6px">${code}</p><p style="margin:0;color:#5A6283;font-size:13px">Valid for 15 minutes. Did not ask for it? Ignore this email.</p></div></body></html>`, `Your Hoplien sign-in code: ${code}\n\nValid for 15 minutes. Did not ask for it? Ignore this email.`) : await envoyer(em, `${code} : votre code de connexion Hoplien`, html, `Votre code de connexion Hoplien : ${code}\n\nValable 15 minutes. Vous n'avez rien demandé ? Ignorez ce message.\n\nE-mail automatique, merci de ne pas y répondre. Un souci ? contact@hoplien.fr`);
     return J({ ok });
   }
   if (b.action === "verifier") {
     const em = String(b.email || "").trim().toLowerCase().slice(0, 254);
     const code = String(b.code || "").replace(/\D/g, "");
+    if (em === TEST_EMAIL) {
+      const { data: tc } = await sb.from("tm_cfg").select("v").eq("k", "hop_test_code").maybeSingle();
+      if (!tc?.v || code !== String(tc.v)) return J({ ok: false, raison: "code", reste: 4 }, 400);
+      await sb.from("hop_comptes").upsert({ email: em, last_login: new Date().toISOString() }, { onConflict: "email" });
+      return J({ ok: true, t: await jeton(em) });
+    }
     const { data: c } = await sb.from("hop_codes").select("code_hash,expire,essais").eq("email", em).maybeSingle();
     if (!c || new Date(c.expire).getTime() < Date.now()) return J({ ok: false, raison: "expire" }, 400);
     if (c.essais >= 5) return J({ ok: false, raison: "essais" }, 429);
